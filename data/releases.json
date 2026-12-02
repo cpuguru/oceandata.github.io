@@ -1,0 +1,4 @@
+{
+  "note": "To add a dataset, append an object to releases. Every value is plain text. download and related href values must be http or https URLs. Do not put HTML in any field.",
+  "releases": []
+}

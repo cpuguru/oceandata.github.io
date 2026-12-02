@@ -1,94 +1,161 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="keywords" content="World Ocean Circulation Experiment,WOCE,Data Information Unit,DIU,WOCE DIU,Oceanographic Data,Research Ship Information,Research Ship Schedules,UNOLS,ISOM">
-    <meta name="author" content="Doug White">
-    <meta name="reply-to" content="info (at) oceandata.org">
-    
-    <!-- Bootstrap CSS -->
-    <link href="bootstrap5/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-    <title>Welcome to OCEANIC</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="oceandata.org is an independent home for ocean data work by Doug White of CPU Guru LLC, with ResearchVessels.org, the Ocean Bytes archive, data releases, and the history of the Ocean Information Center.">
+  <meta name="author" content="Doug White">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>oceandata.org | Ocean data work by Doug White</title>
+  <link rel="canonical" href="https://www.oceandata.org/">
+  <meta property="og:site_name" content="oceandata.org">
+  <meta property="og:title" content="oceandata.org | Ocean data work by Doug White">
+  <meta property="og:description" content="An independent home for ocean data work by Doug White of CPU Guru LLC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.oceandata.org/">
+  <meta property="og:image" content="https://www.oceandata.org/og.png">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#102838"/>
+            <path d="M3 13c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#ffc3b3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 20.5c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#9cf6e4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          oceandata.org
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav-menu">
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="/index.html" aria-current="page">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/history.html">History</a></li>
+            <li class="nav-item"><a class="nav-link" href="/data.html">Data releases</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="sea" class="sea" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <p class="kicker">Independent ocean data</p>
+        <h1 id="hero-title">Ocean data, in the open.</h1>
+        <p class="lede">oceandata.org is an independent home for ocean data work by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>. Schedules, archives, and published datasets from a long run of ocean information systems.</p>
+        <div class="hero-actions">
+          <a class="btn-foam" href="/history.html">Read the history</a>
+          <a class="btn-ghost" href="/data.html">Browse data releases</a>
+        </div>
+      </div>
+      <div class="waves wave-back" aria-hidden="true">
+        <div class="wave-track">
+          <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false"><path fill="rgba(156,246,228,0.28)" d="M0 78c160-46 240-46 400 0s240 46 400 0 240-46 400 0 240 36 240 20v42H0Z"/></svg>
+          <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false"><path fill="rgba(156,246,228,0.28)" d="M0 78c160-46 240-46 400 0s240 46 400 0 240-46 400 0 240 36 240 20v42H0Z"/></svg>
+        </div>
+      </div>
+      <div class="waves" aria-hidden="true">
+        <div class="wave-track">
+          <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false"><path fill="#071018" d="M0 86c150-54 250-54 400 0s250 48 400 0 250-48 400 0 230 28 240 16v38H0Z"/></svg>
+          <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false"><path fill="#071018" d="M0 86c150-54 250-54 400 0s250 48 400 0 250-48 400 0 230 28 240 16v38H0Z"/></svg>
+        </div>
+      </div>
+    </section>
 
-    <style>
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-      .card {
-        margin-bottom: 20px;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
+    <div class="container feature-wrap">
+      <h2 class="visually-hidden">Featured work</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <a class="feature-card" href="https://researchvessels.org">
+            <span class="kicker">Ship schedules</span>
+            <span class="feature-title">ResearchVessels.org</span>
+            <span class="feature-copy">International research ship schedules and information pages. The database describes the ships and their past, present, and future sea-going programs.</span>
+            <span class="feature-go">Visit ResearchVessels.org</span>
+          </a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="feature-card" href="https://oceanbytes.org">
+            <span class="kicker">Archive</span>
+            <span class="feature-title">Ocean Bytes</span>
+            <span class="feature-copy">The blog archive from the College of Earth, Ocean, and Environment and the School of Marine Science and Policy, written to share technologies and lessons learned.</span>
+            <span class="feature-go">Visit the Ocean Bytes archive</span>
+          </a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="feature-card" href="/data.html">
+            <span class="kicker">Files</span>
+            <span class="feature-title">Data releases</span>
+            <span class="feature-copy">Datasets will be published here as they are cleared for public release.</span>
+            <span class="feature-go">See data releases</span>
+          </a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="feature-card" href="/history.html">
+            <span class="kicker">OCEANIC</span>
+            <span class="feature-title">History</span>
+            <span class="feature-copy">The Ocean Information Center at the University of Delaware, founded by Dr. Ferris Webster, and the projects hosted there.</span>
+            <span class="feature-go">Read the history</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="now-title">
+      <div class="container">
         <div class="row">
-            <a href="index.html">
-              <img class="img-fluid" alt="OCEANIC Logo" src="images/Oceanicheader.png">
-            </a> 
+          <div class="col-lg-8">
+            <h2 id="now-title">A public home for the work</h2>
+            <p>The name comes from the Ocean Information Center (OCEANIC) at the University of Delaware. The center's history, including the founding role of Dr. Ferris Webster, is on the <a href="/history.html">history page</a>. This site is now kept independently by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+            <p><a href="/about.html">About this site</a></p>
+          </div>
         </div>
-    </div>
-    <div class="container">
-        <div class="col-md-12 card bg-light p-3">
-            <strong><em>Mission Statement: </em></strong>
-            To research existing and emerging hardware & software technologies. To develop 
-            open and extensible solutions to real-world data modeling, computation, 
-            visualization, collaboration, storage and information mining opportunities 
-            for the scientific research community.
-        </div>
-        <!-- <div class="row p-3">
-            <div class="col-md-12 card bg-light p-3">
-                <h3>Current projects of the Ocean Information Center are:</h3>
-                <dl>
-                    <dt>Earth System Modeling Techniques, Strategies, Collaboration and Coordination</dt>
-                    <dd>This project will work with Centers in the Earth System Modeling space to understand the needs and constraints in fully coupling their systems for better predictions. It will work across lines in observing, ocean and atmosphere modeling, space weather, interoperability, high performance computing, Cloud solutions, use cases for autonomous systems and operational data exchanges for fully coupled Earth System models.<br>&nbsp;</dd>
-                    
-                </dl>
-            </div>
-            </div>  -->
-        </div>
-    </div>
-    <div class="container">
-        <div class="card bg-light p-3">
-            <h3>Projects completed and/or transferred:</h3>
-            <dl>
-                <dt><a href="https://www.nopp.org">National Oceanographic Partnership Program (NOPP)</a></dt>
-                <dd>The National Oceanographic Partnership Program (NOPP) facilitates partnerships between federal agencies, academia, and industry to advance ocean science research and education. Through this collaboration, federal agencies can leverage resources to invest in priorities that fall between agency missions or that are too large for any single agency to support.<br>&nbsp;</dd>
-                <dt><a href="https://www.researchvessels.org">International Research Ship Schedules and Information Pages</a></dt>
-                <dd>Some 800+ research ships from 56+ nations work individually and co-operatively for much of each year. This database describes these ships, their past, present and future sea-going programs together with relevant supporting information. Currently the most comprehensive information is available for the US research fleet but international input is actively sought.<br>&nbsp;</dd>
-                <dt><a href="https://www.oceanbytes.org">Ocean Bytes</a></dt>
-                <dd>The Ocean Bytes blog was created to allow those students, faculty and staff at the College of Earth, Ocean, and Environment as well as the School of Marine Science and Policy to post blogs about their research projects. It is intended as an outreach mechanism so that we can share our technologies and the lessons we've learned with others. We hope you enjoy it.<br>&nbsp;</dd>
-                <dt><a href="https://www.oceandata.org/oceanicinterns/index.html">OCEANIC Interns Blog Archive</a></dt>
-                <dd>The OCEANIC Interns blog is one that we set up to allow our interns to blog about the projects that they've worked on. It serves as a public log of the work they've accomplished and the lessons they've learned.</dd>
-                <dt><a href="https://www.unols.org">UNOLS Information Technology Infrastructure</a></dt>
-                <dd>The Ocean Information Center (OCEANIC) at the University of Delaware's College of Earth, Ocean, and Environment serves as a centralized location for the UNOLS information technology infrastructure, web server, mail servers, file repository and backend relational databases. We support UNOLS office activities to modernize their IT infrastructure and secure their data. We also continuously operate both public and secure web pages and applications in support of UNOLS activities. The location of these services at UD allows the UNOLS office to rotate to various institutions without the logistical and technological hurdles involved in moving the IT services and relational databases. <br>&nbsp; </dd>
-                <dt><a href="https://web.archive.org/web/20060207100425/http://www.gosic.org/">GOSIC - The Global Observing Systems Information Center </a></dt>
-                <dd>The Global Observing Systems Program is the focus for continuing international work to understand the terrestrial, oceanic and atmospheric components of global change. It provides global and regional data sets and analyses for research, for operational oceanographic and meteorological services; and for monitoring, detection of change, and prediction of future conditions. <br><br>GOSIC provides a direct route to the GCOS (Global Climate Observing System), GOOS (Global Ocean Observing System) and GTOS (Global Terrestrial Observing System) programs and their data. It describes the components in some detail and provides links to specific projects and their data. The completed prototype for this project has been transitioned to NOAA's NCDC and made operational.<br>&nbsp;</dd>
-                <dt><a href="https://www.nodc.noaa.gov/woce/wdiu/">WOCE - The World Ocean Circulation Experiment </a></dt>
-                <dd>The documentation of the planning and execution together with the data acquired during WOCE-(an experiment describing the dynamics and physical and chemical state of the global oceans in the 1990's)-has moved to its permanent archive at:&nbsp;
-                <a href="https://www.nodc.noaa.gov/woce/wdiu/">http://woce.nodc.noaa.gov/wdiu/
-                </a><br>&nbsp;</dd>
-                <dt><a href="http://www.ncdc.noaa.gov/oa/coare/index.html">TOGA - Coupled Ocean-Atmosphere Response Experiment </a></dt>
-                <dd>COARE, describing the coupling between the tropical ocean and global atmosphere has moved to its permanent archive at
-                <a href="http://www.ncdc.noaa.gov/oa/coare/index.html">https://www.nodc.noaa.gov/woce/wdiu/
-                </a>.<br></dd>
-            </dl>
-        </div>
-    </div><br>
-    <div class="container">
-        <div class="card bg-light p-3 text-center">
-            Ocean Information Center &nbsp;&diams;&nbsp;
-            PO Box 86 &nbsp;&diams;&nbsp;
-            Lewes, DE 19958 USA &nbsp;&diams;&nbsp;
-            Phone: &nbsp; 302-329-8772 &nbsp;&diams;&nbsp;
-            E-mail:&nbsp;info@oceandata.org
-        </div>
-    </div><br>
+      </div>
+    </section>
 
-    <!-- Optional JavaScript -->
-    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js" integrity="sha512-TPh2Oxlg1zp+kz3nFA0C5vVC6leG/6mm1z9+mA81MI5eaUVqasPLO8Cuk4gMF4gUfP5etR73rgU/8PNMsSesoQ==" crossorigin="anonymous"></script>
-    <script src="bootstrap5/js/bootstrap.min.js" type="text/javascript"></script>
-  </body>
+    <section class="section contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Write to the ships desk</h2>
+        <p><a class="mail-link" href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+        <p>Questions about the site, research vessel schedules, or a data release.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-md-7">
+          <p class="footer-brand">oceandata.org</p>
+          <ul class="footer-links">
+            <li><a href="/index.html" aria-current="page">Home</a></li>
+            <li><a href="/history.html">History</a></li>
+            <li><a href="/data.html">Data releases</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <p>Ocean data work by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <div class="col-md-5">
+          <p class="footer-meta"><a href="mailto:ships@oceandata.org">ships@oceandata.org</a></p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/site.js"></script>
+</body>
 </html>
