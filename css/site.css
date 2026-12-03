@@ -652,6 +652,148 @@ blockquote.mission p {
   color: var(--mist);
 }
 
+.provenance {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--phosphor-strong);
+  background: rgba(156, 246, 228, 0.06);
+}
+
+.provenance p {
+  margin: 0 0 0.65rem;
+  color: var(--foam);
+}
+
+.provenance p:last-child {
+  margin-bottom: 0;
+}
+
+.prose .photo-card {
+  margin: 0 0 1.35rem;
+  padding: 1.05rem 1.05rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #123244, #0c2230);
+}
+
+.prose .photo-card h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.65rem;
+}
+
+.photo-card figure {
+  margin: 0;
+}
+
+.photo-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.45rem;
+}
+
+.photo-card figcaption p {
+  margin: 0.8rem 0 0;
+}
+
+.roster-wrap {
+  overflow-x: auto;
+  margin-top: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(18, 50, 68, 0.72), rgba(12, 34, 48, 0.55));
+}
+
+.roster {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.roster th,
+.roster td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.roster tr:last-child td {
+  border-bottom: 0;
+}
+
+.roster th {
+  color: var(--phosphor);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.roster tbody th {
+  color: var(--foam);
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.roster td {
+  color: var(--mist);
+}
+
+@media (max-width: 640px) {
+  .roster thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .roster tr {
+    display: block;
+    padding: 0.85rem 0.9rem 0.95rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roster tr:last-child {
+    border-bottom: 0;
+  }
+
+  .roster tbody th,
+  .roster td {
+    display: block;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .roster td:nth-child(2) {
+    margin-top: 0.15rem;
+  }
+
+  .roster td:nth-child(2)::before {
+    content: "Years on archived pages: ";
+    color: var(--phosphor);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .roster td:nth-child(3):empty {
+    display: none;
+  }
+
+  .roster td:nth-child(3) {
+    margin-top: 0.2rem;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 2rem 0 2.4rem;
