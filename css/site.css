@@ -92,8 +92,7 @@ main:focus {
 h1,
 h2,
 h3,
-.navbar-brand,
-.kudos-name {
+.navbar-brand {
   font-family: var(--serif);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -514,36 +513,13 @@ a[href="https://cpu-guru.com"] {
 }
 
 .kudos h2 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.45rem;
 }
 
-.kudos-link {
-  color: var(--foam);
-  text-decoration: none;
-}
-
-.kudos-link:hover {
-  color: var(--foam);
-}
-
-.kudos-name {
-  display: block;
-  font-size: clamp(2.1rem, 5vw, 3.2rem);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.12em;
-}
-
-.kudos-source {
-  display: block;
-  margin-top: 0.45rem;
-  font-family: var(--sans);
-  font-size: 1rem;
+.kudos-cite {
+  margin: 0 0 0.9rem;
   font-weight: 700;
-  letter-spacing: 0;
-  color: var(--phosphor);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  color: var(--foam);
 }
 
 .timeline {
