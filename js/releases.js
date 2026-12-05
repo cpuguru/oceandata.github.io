@@ -53,7 +53,7 @@
     return anchor;
   }
 
-  var emptyMessage = "Datasets will be published here as they are cleared for public release.";
+  var emptyMessage = "Coming soon. Datasets will be published here as they are cleared for public release.";
 
   function addFact(dl, term, value) {
     if (!value) {
@@ -187,7 +187,7 @@
 
       if (count === 0) {
         showEmpty();
-        setStatus(emptyMessage);
+        setStatus("No datasets published yet.");
         return;
       }
       list.replaceChildren(fragment);
