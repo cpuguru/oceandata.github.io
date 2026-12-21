@@ -843,6 +843,21 @@ a[href="https://cpu-guru.com"] {
   padding-top: 0.2rem;
 }
 
+.project h3 a {
+  color: var(--phosphor);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.project h3 a:hover {
+  color: #ffffff;
+}
+
+.project h3 a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
 blockquote.mission {
   margin: 1rem 0;
   padding: 1rem 1.1rem;
