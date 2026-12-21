@@ -123,6 +123,10 @@ a[href="https://cpu-guru.com"] {
   outline-offset: 3px;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
 .skip-link {
   position: absolute;
   left: 0.75rem;
@@ -467,6 +471,178 @@ a[href="https://cpu-guru.com"] {
   margin: 0 0 0.8rem;
   font-size: clamp(2.4rem, 6vw, 4.4rem);
   max-width: 16ch;
+}
+
+.page-mast .expansion {
+  margin: 0 0 0.85rem;
+  color: var(--phosphor);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.gosic-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+.gosic-mast .lede {
+  max-width: 42rem;
+}
+
+.matrix-card {
+  margin: 0;
+  padding: 1.25rem 1.3rem;
+  background: rgba(8, 28, 39, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.matrix-card ol {
+  list-style: none;
+  margin: 1rem 0 0.7rem;
+  padding: 0 0 0 0.45rem;
+}
+
+.matrix-card li {
+  position: relative;
+  padding: 0 0 0.85rem 1.35rem;
+  border-left: 1px solid #628b8e;
+  color: var(--mist);
+}
+
+.matrix-card li::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -0.33rem;
+  width: 0.53rem;
+  height: 0.53rem;
+  border: 1px solid var(--phosphor-strong);
+  background: #081c27;
+  border-radius: 50%;
+}
+
+.matrix-card li:last-child {
+  border-color: transparent;
+  color: var(--phosphor-strong);
+  font-weight: 700;
+  padding-bottom: 0;
+}
+
+.matrix-card li:last-child::before {
+  background: var(--phosphor-strong);
+}
+
+.matrix-card a {
+  display: inline-block;
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.container.prose.gosic-prose {
+  max-width: 52rem;
+}
+
+.cites {
+  white-space: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cites a {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.15rem 0.2rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cites a:hover {
+  text-decoration: underline;
+}
+
+.ref:target {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.routes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.route {
+  padding: 1.15rem 1.15rem 1.05rem;
+  background: linear-gradient(180deg, #123244, #0c2230);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+
+.route h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.route p {
+  margin: 0.7rem 0 0;
+}
+
+.archives {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.2rem 0.6rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+
+.archives h2 {
+  margin-top: 0;
+}
+
+.archive-links {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.archive-links li + li {
+  border-top: 1px solid var(--line);
+}
+
+.archive-links a {
+  display: block;
+  padding: 0.65rem 0;
+}
+
+.source-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.ref {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.ref b {
+  color: var(--coral);
+  margin-right: 0.4rem;
+}
+
+.ref small {
+  display: block;
+  margin-top: 0.15rem;
+  color: #bad4d1;
+  font-size: 0.92rem;
 }
 
 .container.prose {
@@ -882,6 +1058,13 @@ blockquote.mission p {
   }
 }
 
+@media (max-width: 800px) {
+  .gosic-mast,
+  .routes {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -923,6 +1106,9 @@ blockquote.mission p {
   .kudos,
   .release,
   .contact-band,
+  .matrix-card,
+  .route,
+  .archives,
   .site-footer {
     background: #ffffff !important;
     color: #111111 !important;
