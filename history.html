@@ -45,7 +45,19 @@
         <div class="collapse navbar-collapse" id="nav-menu">
           <ul class="navbar-nav ms-lg-auto">
             <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="/history.html" aria-current="page">History</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle active" type="button" id="history-menu" data-bs-toggle="dropdown" aria-expanded="false">History</button>
+              <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="history-menu">
+                <li><a class="dropdown-item active" href="/history.html" aria-current="page">History overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
+                <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
+                <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
+                <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>
+                <li><a class="dropdown-item" href="/coare.html">TOGA COARE</a></li>
+              </ul>
+            </li>
             <li class="nav-item"><a class="nav-link" href="/people.html">People</a></li>
             <li class="nav-item"><a class="nav-link" href="/data.html">Data releases</a></li>
             <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
@@ -62,6 +74,20 @@
         <p class="lede">OCEANIC, in Lewes, Delaware. A past-tense record of the systems hosted there.</p>
       </div>
     </header>
+    <nav class="history-jump" aria-label="In History">
+      <div class="container">
+        <p class="kicker">In History</p>
+        <ul class="history-jump-list">
+          <li><a href="/history.html" aria-current="page">Overview</a></li>
+          <li><a href="/oceanic.html">OCEANIC</a></li>
+          <li><a href="/woce.html">WOCE DIU</a></li>
+          <li><a href="/gosic.html">GOSIC</a></li>
+          <li><a href="/ship-schedules.html">Ship schedules</a></li>
+          <li><a href="/unols.html">UNOLS IT</a></li>
+          <li><a href="/coare.html">TOGA COARE</a></li>
+        </ul>
+      </div>
+    </nav>
     <div class="container prose">
       <nav aria-label="On this page">
         <ul class="toc">
