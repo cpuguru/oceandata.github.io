@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How a command on a mail network led researchers to ship schedules at the University of Delaware, and how to read a cruise plan without mistaking it for a data record.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Doug White">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>SONIC and research ship schedules | oceandata.org</title>
+  <link rel="canonical" href="https://www.oceandata.org/ship-schedules.html">
+  <meta property="og:site_name" content="oceandata.org">
+  <meta property="og:title" content="SONIC and research ship schedules | oceandata.org">
+  <meta property="og:description" content="How a command on a mail network led researchers to ship schedules at the University of Delaware, and how to read a cruise plan without mistaking it for a data record.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.oceandata.org/ship-schedules.html">
+  <meta property="og:image" content="https://www.oceandata.org/og.png">
+  <meta property="og:image:alt" content="Dark card with the heading Ocean data, in the open. and the line An independent home for ocean data work.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#102838"/>
+            <path d="M3 13c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#ffc3b3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 20.5c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#9cf6e4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          oceandata.org
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav-menu">
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/history.html" aria-current="page">History</a></li>
+            <li class="nav-item"><a class="nav-link" href="/people.html">People</a></li>
+            <li class="nav-item"><a class="nav-link" href="/data.html">Data releases</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-mast">
+      <div class="container woce-mast">
+        <div>
+          <p class="kicker">OCEANIC / Project history</p>
+          <h1>SONIC and research ship schedules</h1>
+          <p class="expansion">How researchers found a ship going their way</p>
+          <p class="lede">By March 1988, a researcher signed on to Omnet/Telemail could type <code class="text-reset">goto SONIC</code> to reach a ship schedule database at the University of Delaware. The UNOLS Advisory Council minutes describe a searchable service with plans from several fleets. <span class="cites"><a href="#S01" aria-label="Source S01">S01</a> <a href="#S02" aria-label="Source S02">S02</a></span></p>
+        </div>
+        <aside class="matrix-card" aria-label="Reading a schedule">
+          <p class="kicker">A schedule in practice</p>
+          <ol>
+            <li>Which ship?</li>
+            <li>Which ports?</li>
+            <li>Transit or science?</li>
+          </ol>
+          <a href="https://www.unols.org/sites/default/files/cape_henlopen_94.pdf#page=1" target="_blank" rel="noopener">Read a 1994 schedule<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </aside>
+      </div>
+    </header>
+    <div class="container prose woce-prose">
+      <nav aria-label="On this page">
+        <ul class="toc">
+          <li><a href="#lew">Lewes</a></li>
+          <li><a href="#sonic">SONIC</a></li>
+          <li><a href="#intl">Other fleets</a></li>
+          <li><a href="#example">Cape Henlopen</a></li>
+          <li><a href="#office">UNOLS</a></li>
+          <li><a href="#web">Ship pages</a></li>
+          <li><a href="#after">After WOCE</a></li>
+          <li><a href="#today">Today</a></li>
+          <li><a href="#routes">Follow a schedule</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#archives">Archive</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+
+      <article aria-label="SONIC and research ship schedules">
+        <section id="lew" aria-labelledby="lew-title">
+          <h2 id="lew-title">Why Delaware kept a schedule</h2>
+          <p>A scientist planning observations needed to know who would be working in the same waters and when. The people following up after a cruise needed much the same information. Which ship had gone there? Who led the work? Where would the measurements go? <span class="cites"><a href="#S04" aria-label="Source S04">S04</a> <a href="#S05" aria-label="Source S05">S05</a> <a href="#S07" aria-label="Source S07">S07</a></span></p>
+          <p>At the College of Marine Studies in Lewes, the University of Delaware ran the Data Information Unit (DIU) for the <a href="/woce.html">World Ocean Circulation Experiment (WOCE)</a>. Ferris Webster directed the work. OCEANIC, the Ocean Network Information Center (later the Ocean Information Center), helped the DIU keep track of planned work, observations and the locations of data held by other centers. <span class="cites"><a href="#S02" aria-label="Source S02">S02</a> <a href="#S03" aria-label="Source S03">S03</a> <a href="#S04" aria-label="Source S04">S04</a> <a href="#S05" aria-label="Source S05">S05</a> <a href="#S19" aria-label="Source S19">S19</a> <a href="#S21" aria-label="Source S21">S21</a></span></p>
+          <p>A schedule could help someone find a cruise before there was a dataset to point to. In 1992 the university described a schedule that gave cruise dates, the chief scientist, the region and the proposed science, alongside a separate directory of datasets. <span class="cites"><a href="#S05" aria-label="Source S05">S05</a></span></p>
+        </section>
+
+        <section id="sonic" aria-labelledby="sonic-title">
+          <h2 id="sonic-title">What the command meant</h2>
+          <p>In 1988 James Churgin explained how the Delaware service started. NASA’s Ocean Processes Branch funded the installation of network nodes at oceanographic centers to create SPAN:OCEAN on the Space Physics Analysis Network (SPAN). The Delaware service was called SONIC, short for SPAN:Ocean Network Information Center. <span class="cites"><a href="#S02" aria-label="Source S02">S02</a></span></p>
+          <p>On Omnet/Telemail, typing <code class="text-reset">goto SONIC</code> at the mail system’s command prompt took a user to the Delaware service. Other routes included SPAN and a direct dial-up connection. As the service extended to other networks and covered more information, the wider system became OCEANIC. The SPAN service kept the SONIC name. <span class="cites"><a href="#S02" aria-label="Source S02">S02</a></span></p>
+          <p>The University-National Oceanographic Laboratory System (UNOLS) was supplying schedules to Delaware by March 1988. Bill Barbee told the UNOLS Advisory Council that the schedule database was operating. The minutes describe SONIC as searchable and say it appeared to meet most users’ needs. Barbee recommended improving the connection between the UNOLS schedule bulletins and SONIC to avoid duplicating the database. <span class="cites"><a href="#S01" aria-label="Source S01">S01</a> <a href="#S20" aria-label="Source S20">S20</a></span></p>
+          <p>UNOLS users were also discussing a separate proposal with OMNET for a searchable database of ship-time requests. Asking for time at sea and finding a ship already scheduled to sail were different jobs. <span class="cites"><a href="#S01" aria-label="Source S01">S01</a></span></p>
+        </section>
+
+        <section id="intl" aria-labelledby="intl-title">
+          <h2 id="intl-title">Why an outline from another fleet mattered</h2>
+          <p>At an international ship operators meeting in Washington in October 1989, James Crease welcomed the operators’ support for extending Delaware’s WOCE work. Two parts of OCEANIC mattered especially to the operators. The ship particulars told them what a vessel could do. The schedule told them where it might be available. <span class="cites"><a href="#S06" aria-label="Source S06">S06</a> <a href="#S07" aria-label="Source S07">S07</a></span></p>
+          <p>Crease explained that schedules were most useful when they covered a long span of time. Germany had supplied outline plans for METEOR through 1993/94. Hinde said the United Kingdom had only bar-chart outlines beyond March 1991. Crease said even those would help. Provisional plans from other countries would make the database more useful. <span class="cites"><a href="#S06" aria-label="Source S06">S06</a></span></p>
+          <p>A separate National Science Foundation award for schedule maintenance began in September 1989. It described gathering plans from operators in different countries and making them searchable by such details as dates, ports and area. The 1993 award also described plans to distribute a printed copy twice a year. <span class="cites"><a href="#S07" aria-label="Source S07">S07</a> <a href="#S08" aria-label="Source S08">S08</a></span></p>
+        </section>
+
+        <section id="example" aria-labelledby="example-title">
+          <h2 id="example-title">Reading a four-day stretch of a schedule</h2>
+          <p>The University of Delaware’s final 1994 schedule for R/V Cape Henlopen shows a transit from Lewes to Cambridge on March 9. The next entry lists two days in the Chesapeake, March 10 and 11, with Kemp as investigator and Cambridge at both ends. March 12 shows the transit back to Lewes. <span class="cites"><a href="#S10" aria-label="Source S10">S10</a></span></p>
+          <p>Counting the whole stretch as four days of Chesapeake sampling would turn two transit entries into science days. Even the two days in the middle tell us the scheduled purpose. To find out what was actually measured we would need a cruise report or data record. <span class="cites"><a href="#S10" aria-label="Source S10">S10</a> <a href="#S04" aria-label="Source S04">S04</a></span></p>
+          <p>The message carrying that schedule was dated February 16, 1995. The UNOLS Office sent it to Delaware, including the OCEANIC ship schedulers list. A search by the year of the message alone would miss the year of the work. <span class="cites"><a href="#S10" aria-label="Source S10">S10</a></span></p>
+        </section>
+
+        <section id="office" aria-labelledby="office-title">
+          <h2 id="office-title">From a bulletin board to a web page</h2>
+          <p>In October 1994 UNOLS ship operators were preparing for the shutdown of OMNET, an electronic communication service. By 1995 UNOLS reported that OCEANIC had been serving schedules, information about small vessels and group addresses. With Delaware’s help the office was also posting newsletters and meeting papers through Gopher, a menu system, and the World Wide Web. The UNOLS newsletter credited Al Maybach of the UNOLS Office and Walt Dabell of OCEANIC for helping make those services available. <span class="cites"><a href="#S09" aria-label="Source S09">S09</a> <a href="#S11" aria-label="Source S11">S11</a> <a href="#S12" aria-label="Source S12">S12</a> <a href="#S20" aria-label="Source S20">S20</a></span></p>
+          <p>The instructions for the September 1996 scheduling meeting show how this worked in practice. Operators were asked to put schedules on the OCEANIC bulletin board and send cost figures separately to the UNOLS Office. <span class="cites"><a href="#S13" aria-label="Source S13">S13</a></span></p>
+          <p>The schedule awards trace the work of maintaining vessel particulars alongside cruise plans. Ferris Webster was principal investigator. The records also name James Crease, Katherine Bouton and, on the later award, Douglas White. The 1999 award described access to both UNOLS and international schedules. <span class="cites"><a href="#S07" aria-label="Source S07">S07</a> <a href="#S08" aria-label="Source S08">S08</a> <a href="#S14" aria-label="Source S14">S14</a> <a href="#S15" aria-label="Source S15">S15</a></span></p>
+        </section>
+
+        <section id="web" aria-labelledby="web-title">
+          <h2 id="web-title">Two ships on one screen</h2>
+          <p>Doug White hosted and managed ResearchVessels.org at Delaware. OceanData’s History page dates the domain registration to September 13, 2001. The schedule service was already years old. <span class="cites"><a href="#S21" aria-label="Source S21">S21</a> <a href="#S01" aria-label="Source S01">S01</a></span></p>
+          <p>A saved copy from August 2002 shows what visitors could do. They could look up a ship’s specifications and contacts, search schedules and compare two ships on one calendar. OCEANIC invited operators to send updates. That last step was essential for a directory built from many fleets’ changing plans. <span class="cites"><a href="#S16" aria-label="Source S16">S16</a></span></p>
+        </section>
+
+        <section id="after" aria-labelledby="after-title">
+          <h2 id="after-title">What continued after WOCE</h2>
+          <p>The Delaware team marked the end of the WOCE DIU mission in July 2003. An October copy of OCEANIC’s home page pointed readers to the archived WOCE material and still offered the international ship service. <span class="cites"><a href="#S17" aria-label="Source S17">S17</a> <a href="#S18" aria-label="Source S18">S18</a></span></p>
+          <p>Hosting UNOLS computing services was related work with its own history. A 2012 award to Delaware with Douglas White as principal investigator described continued support for web and mail servers, files and databases. ResearchVessels.org dates the end of the later subcontract to April 30, 2019. <span class="cites"><a href="#S19" aria-label="Source S19">S19</a> <a href="#S20" aria-label="Source S20">S20</a></span></p>
+        </section>
+
+        <section id="today" aria-labelledby="today-title">
+          <h2 id="today-title">Following a schedule today</h2>
+          <p>ResearchVessels.org carries on the work of putting schedules from different operators within reach of one search. On its Schedules page, international listings include a link to the publisher. Where machine translation is provided, readers can compare it with the original wording. <span class="cites"><a href="#S20" aria-label="Source S20">S20</a> <a href="#S22" aria-label="Source S22">S22</a></span></p>
+          <p>If a row says “transit”, start there. Look for a separate cruise record before treating the voyage as a sampling program. That distinction is as useful now as it was on Cape Henlopen’s schedule. <span class="cites"><a href="#S10" aria-label="Source S10">S10</a> <a href="#S22" aria-label="Source S22">S22</a></span></p>
+        </section>
+
+        <section id="routes" aria-labelledby="routes-title">
+          <h2 id="routes-title">Follow a schedule</h2>
+          <div class="routes">
+            <div class="route"><h3><a href="https://www.unols.org/sites/default/files/cape_henlopen_94.pdf#page=1" target="_blank" rel="noopener">Read the Cape Henlopen schedule<span class="visually-hidden"> (opens in a new tab)</span></a></h3><p>Compare the date in the message header with the dates down the left side of the page. <span class="cites"><a href="#S10" aria-label="Source S10">S10</a></span></p></div>
+            <div class="route"><h3><a href="https://web.archive.org/web/20020802135954/http://www.researchvessels.org/" target="_blank" rel="noopener">Explore the 2002 ship page<span class="visually-hidden"> (opens in a new tab)</span></a></h3><p>Look for the two-ship comparison. A saved form may no longer run a search. <span class="cites"><a href="#S16" aria-label="Source S16">S16</a></span></p></div>
+            <div class="route"><h3><a href="https://researchvessels.org/schedule.html" target="_blank" rel="noopener">Find a schedule today<span class="visually-hidden"> (opens in a new tab)</span></a></h3><p>Choose a year and check the publisher for the latest plan. <span class="cites"><a href="#S22" aria-label="Source S22">S22</a></span></p></div>
+          </div>
+        </section>
+      </article>
+
+      <section id="timeline" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">Timeline</h2>
+        <ol class="timeline">
+          <li>
+            <span class="when">By March 1988</span>
+            UNOLS supplied schedules to Delaware. Council minutes described the SONIC database as searchable. <span class="cites"><a href="#S01" aria-label="Source S01">S01</a></span>
+          </li>
+          <li>
+            <span class="when"><time datetime="1989">1989</time></span>
+            Dedicated support for schedules began. International operators discussed sharing outline plans. <span class="cites"><a href="#S07" aria-label="Source S07">S07</a> <a href="#S06" aria-label="Source S06">S06</a></span>
+          </li>
+          <li>
+            <span class="when"><time datetime="1992">1992</time></span>
+            Delaware described the fields in the ship schedule. <span class="cites"><a href="#S05" aria-label="Source S05">S05</a></span>
+          </li>
+          <li>
+            <span class="when">1994 to 1996</span>
+            UNOLS documented the move to web access and the posting instructions. <span class="cites"><a href="#S09" aria-label="Source S09">S09</a> <a href="#S11" aria-label="Source S11">S11</a> <a href="#S12" aria-label="Source S12">S12</a> <a href="#S13" aria-label="Source S13">S13</a></span>
+          </li>
+          <li>
+            <span class="when"><time datetime="1999">1999</time></span>
+            The maintenance award covered international and UNOLS schedules. <span class="cites"><a href="#S15" aria-label="Source S15">S15</a></span>
+          </li>
+          <li>
+            <span class="when">2001 and 2002</span>
+            Domain registration was followed by a surviving view of the two-ship comparison. <span class="cites"><a href="#S21" aria-label="Source S21">S21</a> <a href="#S16" aria-label="Source S16">S16</a></span>
+          </li>
+          <li>
+            <span class="when"><time datetime="2003">2003</time></span>
+            The WOCE directory went into the archive. The ship pages continued. <span class="cites"><a href="#S17" aria-label="Source S17">S17</a> <a href="#S18" aria-label="Source S18">S18</a></span>
+          </li>
+          <li>
+            <span class="when">2012 to 2019</span>
+            An award documented IT support. The project history records the later end of the subcontract. <span class="cites"><a href="#S19" aria-label="Source S19">S19</a> <a href="#S20" aria-label="Source S20">S20</a></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="archives" id="archives" aria-labelledby="archives-title">
+        <h2 id="archives-title">From the archive</h2>
+        <ul class="archive-links">
+          <li><a href="https://www.unols.org/sites/default/files/198803acncmi.pdf#page=3" target="_blank" rel="noopener">UNOLS council record, PDF p. 3<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://oceanrep.geomar.de/id/eprint/56637/1/IAMSLIC%201988.pdf#page=98" target="_blank" rel="noopener">How SONIC got its name, PDF p. 98<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://irso.info/wp-content/uploads/IRSO-1989-Meeting-Minutes-FINAL.pdf#page=3" target="_blank" rel="noopener">International discussion, PDF p. 3<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.unols.org/sites/default/files/199609sscmi_searchable_lo_res.pdf#page=14" target="_blank" rel="noopener">Instructions to operators, PDF p. 14<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://web.archive.org/web/20031024060432/http://diu.cms.udel.edu/" target="_blank" rel="noopener">Delaware links in October 2003<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <p>Source numbers also identify the records in the research notes. Dates for archived web pages identify the saved copy.</p>
+        <ul class="source-list">
+          <li class="ref" tabindex="-1" id="S01"><b>S01</b> <a href="https://www.unols.org/sites/default/files/198803acncmi.pdf#page=3" target="_blank" rel="noopener">UNOLS Advisory Council meeting, Ship Scheduling<span class="visually-hidden"> (opens in a new tab)</span></a><small>UNOLS. March 3 and 4, 1988.</small></li>
+          <li class="ref" tabindex="-1" id="S02"><b>S02</b> <a href="https://oceanrep.geomar.de/id/eprint/56637/1/IAMSLIC%201988.pdf#page=98" target="_blank" rel="noopener">Ocean Network Information Center (OCEANIC) Developing an Online Ocean Information System<span class="visually-hidden"> (opens in a new tab)</span></a><small>James Churgin, College of Marine Studies, University of Delaware, IAMSLIC proceedings. 1988. Access diagram on printed p. 213 and network history on p. 214 (PDF pp. 97 and 98).</small></li>
+          <li class="ref" tabindex="-1" id="S03"><b>S03</b> <a href="https://api.nsf.gov/services/v1/awards/8801041.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 8801041, WOCE Data Management Unit<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 04/01/1988 to 09/30/1990.</small></li>
+          <li class="ref" tabindex="-1" id="S04"><b>S04</b> <a href="https://web.archive.org/web/20010126034400/http://diu.cms.udel.edu/woce/DIU/PERSONNEL/wdiu.htm" target="_blank" rel="noopener">WOCE Data Information Unit<span class="visually-hidden"> (opens in a new tab)</span></a><small>WOCE Data Information Unit, University of Delaware. Capture 2001-01-26.</small></li>
+          <li class="ref" tabindex="-1" id="S05"><b>S05</b> <a href="https://www1.udel.edu/PR/Messenger/92/3/23.html" target="_blank" rel="noopener">Going with the flow<span class="visually-hidden"> (opens in a new tab)</span></a><small>University of Delaware, Messenger. Spring 1992.</small></li>
+          <li class="ref" tabindex="-1" id="S06"><b>S06</b> <a href="https://irso.info/wp-content/uploads/IRSO-1989-Meeting-Minutes-FINAL.pdf#page=3" target="_blank" rel="noopener">Third International Ship Operators Meeting, Washington, DC<span class="visually-hidden"> (opens in a new tab)</span></a><small>International ship operators, IRSO meeting archive. October 10, 1989.</small></li>
+          <li class="ref" tabindex="-1" id="S07"><b>S07</b> <a href="https://api.nsf.gov/services/v1/awards/8914027.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 8914027, Maintenance of Database of Research Ship Schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 09/01/1989 to 08/31/1993.</small></li>
+          <li class="ref" tabindex="-1" id="S08"><b>S08</b> <a href="https://api.nsf.gov/services/v1/awards/9310660.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 9310660, Maintenance of a Database of Research Ship Schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 06/15/1993 to 05/31/1997.</small></li>
+          <li class="ref" tabindex="-1" id="S09"><b>S09</b> <a href="https://www.unols.org/sites/default/files/199410rvocmi_searchable_lo_res.pdf#page=4" target="_blank" rel="noopener">Research Vessel Operator’s Committee, Summary Report of the 1994 Annual Meeting<span class="visually-hidden"> (opens in a new tab)</span></a><small>UNOLS. October 25 to 27, 1994.</small></li>
+          <li class="ref" tabindex="-1" id="S10"><b>S10</b> <a href="https://www.unols.org/sites/default/files/cape_henlopen_94.pdf#page=1" target="_blank" rel="noopener">R/V Cape Henlopen 1994, University of Delaware Final Schedule<span class="visually-hidden"> (opens in a new tab)</span></a><small>University of Delaware, transmitted by UNOLS Office. February 16, 1995.</small></li>
+          <li class="ref" tabindex="-1" id="S11"><b>S11</b> <a href="https://www.unols.org/sites/default/files/1995fall_unolsnews.pdf#page=13" target="_blank" rel="noopener">UNOLS Reaches Out on the World Wide Web<span class="visually-hidden"> (opens in a new tab)</span></a><small>UNOLS News. Fall 1995.</small></li>
+          <li class="ref" tabindex="-1" id="S12"><b>S12</b> <a href="https://www.unols.org/sites/default/files/1995winter_unolsnews.pdf#page=1" target="_blank" rel="noopener">UNOLS News, volume 12, number 2<span class="visually-hidden"> (opens in a new tab)</span></a><small>UNOLS. December 1995.</small></li>
+          <li class="ref" tabindex="-1" id="S13"><b>S13</b> <a href="https://www.unols.org/sites/default/files/199609sscmi_searchable_lo_res.pdf#page=14" target="_blank" rel="noopener">UNOLS Ship Scheduling Committee, Report of Meeting (agenda appendix)<span class="visually-hidden"> (opens in a new tab)</span></a><small>UNOLS. September 9, 1996.</small></li>
+          <li class="ref" tabindex="-1" id="S14"><b>S14</b> <a href="https://api.nsf.gov/services/v1/awards/9613934.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 9613934, Maintenance of a Database of Research Ship Schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 08/15/1996 to 01/31/2001.</small></li>
+          <li class="ref" tabindex="-1" id="S15"><b>S15</b> <a href="https://api.nsf.gov/services/v1/awards/9981771.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 9981771, A database of research ship schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 08/15/1999 to 07/31/2003.</small></li>
+          <li class="ref" tabindex="-1" id="S16"><b>S16</b> <a href="https://web.archive.org/web/20020802135954/http://www.researchvessels.org/" target="_blank" rel="noopener">Research Ship Information and Schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>OCEANIC, University of Delaware. Capture 2002-08-02.</small></li>
+          <li class="ref" tabindex="-1" id="S17"><b>S17</b> <a href="https://web.archive.org/web/20031228100131/http://www.wocediu.org/" target="_blank" rel="noopener">Site Moved to NODC<span class="visually-hidden"> (opens in a new tab)</span></a><small>OCEANIC, University of Delaware. Capture 2003-12-28.</small></li>
+          <li class="ref" tabindex="-1" id="S18"><b>S18</b> <a href="https://web.archive.org/web/20031024060432/http://diu.cms.udel.edu/" target="_blank" rel="noopener">Welcome to OCEANIC<span class="visually-hidden"> (opens in a new tab)</span></a><small>OCEANIC, University of Delaware. Capture 2003-10-24.</small></li>
+          <li class="ref" tabindex="-1" id="S19"><b>S19</b> <a href="https://api.nsf.gov/services/v1/awards/1242072.json?printFields=id,title,abstractText,startDate,expDate,piFirstName,piLastName,awardeeName,coPDPI" target="_blank" rel="noopener">NSF 1242072, UNOLS IT Infrastructure Support<span class="visually-hidden"> (opens in a new tab)</span></a><small>National Science Foundation. 09/15/2012 to 08/31/2013.</small></li>
+          <li class="ref" tabindex="-1" id="S20"><b>S20</b> <a href="https://researchvessels.org/about.html" target="_blank" rel="noopener">About ResearchVessels.org<span class="visually-hidden"> (opens in a new tab)</span></a><small>ResearchVessels.org. Undated.</small></li>
+          <li class="ref" tabindex="-1" id="S21"><b>S21</b> <a href="/history.html">History</a><small>oceandata.org, Doug White. Undated.</small></li>
+          <li class="ref" tabindex="-1" id="S22"><b>S22</b> <a href="https://researchvessels.org/schedule.html" target="_blank" rel="noopener">Schedules<span class="visually-hidden"> (opens in a new tab)</span></a><small>ResearchVessels.org. Undated.</small></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-md-7">
+          <p class="footer-brand">oceandata.org</p>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/history.html" aria-current="page">History</a></li>
+            <li><a href="/people.html">People</a></li>
+            <li><a href="/data.html">Data releases</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <p>Ocean data work by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <div class="col-md-5">
+          <p class="footer-meta"><a href="mailto:info@oceandata.org">info@oceandata.org</a></p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/site.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8013f744be6443bfa36713a80acd8c1e"}'></script>
+</body>
+</html>
