@@ -17,6 +17,18 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://www.oceandata.org/oceanic.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/coare.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/unols.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://www.oceandata.org/data.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
@@ -27,5 +39,9 @@
   <url>
     <loc>https://www.oceandata.org/people.html</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/ship-schedules.html</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
