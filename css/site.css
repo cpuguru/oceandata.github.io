@@ -482,14 +482,16 @@ a[href="https://cpu-guru.com"] {
   line-height: 1.28;
 }
 
-.gosic-mast {
+.gosic-mast,
+.woce-mast {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 17.5rem;
   gap: 2.4rem;
   align-items: center;
 }
 
-.gosic-mast .lede {
+.gosic-mast .lede,
+.woce-mast .lede {
   max-width: 42rem;
 }
 
@@ -544,7 +546,8 @@ a[href="https://cpu-guru.com"] {
   border-top: 1px solid var(--line);
 }
 
-.container.prose.gosic-prose {
+.container.prose.gosic-prose,
+.container.prose.woce-prose {
   max-width: 52rem;
 }
 
@@ -1060,6 +1063,7 @@ blockquote.mission p {
 
 @media (max-width: 800px) {
   .gosic-mast,
+  .woce-mast,
   .routes {
     grid-template-columns: 1fr;
   }
