@@ -22,8 +22,15 @@
   }
 
   function safeUrl(href) {
+    if (typeof href !== "string") {
+      return null;
+    }
+    var trimmed = href.trim();
+    if (!trimmed) {
+      return null;
+    }
     try {
-      var url = new URL(href, window.location.origin);
+      var url = new URL(trimmed, window.location.origin);
       if (url.protocol !== "https:" && url.protocol !== "http:") {
         return null;
       }
@@ -115,13 +122,13 @@
       article.appendChild(facts);
     }
 
-    var download = makeLink(text(item.download), text(item.downloadLabel) || "Download");
+    var download = makeLink(item.download, text(item.downloadLabel) || "Download");
     if (download) {
       download.className = "btn-foam";
       article.appendChild(download);
       var urlLine = document.createElement("p");
       urlLine.className = "file-url";
-      var urlLink = makeLink(text(item.download), text(item.download));
+      var urlLink = makeLink(item.download, text(item.download));
       if (urlLink) {
         urlLine.appendChild(urlLink);
       }
@@ -135,7 +142,7 @@
         if (!entry || typeof entry !== "object") {
           return;
         }
-        var link = makeLink(text(entry.href), text(entry.label));
+        var link = makeLink(entry.href, text(entry.label));
         if (!link) {
           return;
         }
@@ -157,43 +164,65 @@
     }
   }
 
-  setStatus("Loading data releases.");
+  function showError() {
+    var panel = document.createElement("div");
+    var copy = document.createElement("p");
+    var retry = document.createElement("button");
+    panel.className = "empty-state";
+    copy.textContent = "The data release list could not be loaded.";
+    retry.type = "button";
+    retry.className = "btn-foam";
+    retry.textContent = "Retry";
+    retry.addEventListener("click", function () {
+      loadReleases();
+    });
+    panel.appendChild(copy);
+    panel.appendChild(retry);
+    list.replaceChildren(panel);
+  }
 
-  fetch("data/releases.json", { credentials: "same-origin" })
-    .then(function (response) {
-      if (!response.ok) {
-        throw new Error("Could not load data releases.");
-      }
-      return response.json();
-    })
-    .then(function (data) {
-      var releases = data && Array.isArray(data.releases) ? data.releases : null;
-      if (!releases) {
-        throw new Error("Data releases file is not in the expected shape.");
-      }
+  function loadReleases() {
+    setStatus("Loading data releases.");
 
-      var fragment = document.createDocumentFragment();
-      var count = 0;
-      releases.forEach(function (item) {
-        if (!item || typeof item !== "object") {
+    fetch("data/releases.json", { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Could not load data releases.");
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        var releases = data && Array.isArray(data.releases) ? data.releases : null;
+        if (!releases) {
+          throw new Error("Data releases file is not in the expected shape.");
+        }
+
+        var fragment = document.createDocumentFragment();
+        var count = 0;
+        releases.forEach(function (item) {
+          if (!item || typeof item !== "object") {
+            return;
+          }
+          var card = renderRelease(item);
+          if (card) {
+            fragment.appendChild(card);
+            count += 1;
+          }
+        });
+
+        if (count === 0) {
+          showEmpty();
+          setStatus("No datasets published yet.");
           return;
         }
-        var card = renderRelease(item);
-        if (card) {
-          fragment.appendChild(card);
-          count += 1;
-        }
+        list.replaceChildren(fragment);
+        setStatus(count === 1 ? "Showing 1 data release." : "Showing " + count + " data releases.");
+      })
+      .catch(function () {
+        showError();
+        setStatus("The data release list could not be loaded.");
       });
+  }
 
-      if (count === 0) {
-        showEmpty();
-        setStatus("No datasets published yet.");
-        return;
-      }
-      list.replaceChildren(fragment);
-      setStatus(count === 1 ? "Showing 1 data release." : "Showing " + count + " data releases.");
-    })
-    .catch(function () {
-      setStatus("The data release list could not be loaded.");
-    });
+  loadReleases();
 })();

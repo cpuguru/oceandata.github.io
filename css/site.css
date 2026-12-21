@@ -193,6 +193,16 @@ a[href="https://cpu-guru.com"] {
   box-shadow: none;
 }
 
+.site-nav .navbar-toggler:focus-visible,
+.site-nav .nav-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.site-nav .nav-link[aria-current="page"]:focus-visible {
+  box-shadow: inset 0 -2px 0 var(--phosphor-strong);
+}
+
 .navbar-toggler-icon {
   background-image: none;
   width: 1.15rem;
@@ -406,6 +416,7 @@ a[href="https://cpu-guru.com"] {
   font-size: 1.7rem;
   line-height: 1.1;
   color: var(--foam);
+  overflow-wrap: anywhere;
 }
 
 .feature-copy {
@@ -416,6 +427,7 @@ a[href="https://cpu-guru.com"] {
 .feature-go {
   color: var(--phosphor);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .section {
@@ -778,7 +790,7 @@ blockquote.mission p {
   }
 
   .roster td:nth-child(2)::before {
-    content: "Years on archived pages: ";
+    content: "Archive capture dates: ";
     color: var(--phosphor);
     font-weight: 700;
     font-size: 0.82rem;
