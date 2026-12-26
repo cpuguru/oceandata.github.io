@@ -1,4 +1,25 @@
 {
   "note": "To add a dataset, append an object to releases. Every value is plain text. download and related href values must be http or https URLs. Do not put HTML in any field.",
-  "releases": []
+  "releases": [
+    {
+      "title": "Research vessel cruise summaries",
+      "label": "Version 1.0.0",
+      "description": "This dataset links 8,480 cruises across 49 research vessels to archive records, citations and dataset identifiers. The release contains 27,300 claims that passed the project's source checks. Each entry in claims[].cites[] retains only its passage identifier (pid) and HTTPS source link (url). The release omits the quote field and its verbatim third-party excerpts. Summaries and labels may share wording with sources.",
+      "format": "ZIP with JSON Lines and a Markdown README",
+      "license": "Doug White and CPU Guru LLC release these cruise records and the accompanying README under CC BY 4.0. Linked source records and data retain their own terms.",
+      "citation": "White, D. (2026, December 25). Research vessel cruise summaries (Version 1.0.0) [Data set]. CPU Guru LLC. https://doi.org/10.5281/zenodo.25643722",
+      "download": "https://www.oceandata.org/releases/cruise-records/versions/1.0.0/#download",
+      "downloadLabel": "View version and download details",
+      "related": [
+        {
+          "href": "https://www.oceandata.org/releases/cruise-records/methodology/",
+          "label": "Methods"
+        },
+        {
+          "href": "https://researchvessels.org/",
+          "label": "Browse by vessel"
+        }
+      ]
+    }
+  ]
 }

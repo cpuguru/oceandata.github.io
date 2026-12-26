@@ -1,0 +1,61 @@
+/* Release pages supplement the OceanData site stylesheet and Bootstrap 5.3.3. */
+.actions, .local-nav, .snippet-tools {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.25rem;
+}
+a { color: var(--phosphor); text-underline-offset: .2em; }
+a:hover { color: white; text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 6.5rem; }
+.mast-layout { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 2rem; }
+.page-mast { padding: clamp(2rem, 6vw, 4.5rem) 0 2.65rem; }
+.page-mast .lede { max-width: 50ch; margin-bottom: 1rem; }
+.kicker { color: var(--coral); margin: 0 0 .85rem; }
+.byline { font-size: 1rem; margin-bottom: 1.6rem; }
+.measures { margin: 0; padding: .3rem 1.45rem; background: rgba(7,16,24,.74); border-block: 2px solid var(--phosphor-strong); }
+.measures div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 1rem 0; }
+.measures div + div { border-top: 1px solid var(--line); }
+.measures dd { color: var(--phosphor-strong); font: 600 clamp(1.55rem,3.9vw,2.4rem)/1.12 var(--serif); margin: 0; }
+.measures dt { line-height: 1.25; max-width: 14ch; }
+.local-nav { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.local-nav a, .actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.local-nav [aria-current] { color: var(--coral); font-weight: bold; }
+main { overflow-wrap: anywhere; }
+main section { padding: 2.1rem 0; border-bottom: 1px solid var(--line); }
+h2 { margin: 0 0 1.2rem; font-size: clamp(1.75rem,3vw,2.25rem); }
+h3 { font-size: 1.35rem; margin: 1.5rem 0 .5rem; }
+section p, section li { max-width: 74ch; }
+aside { padding: 1rem 1.25rem; background: var(--panel-2); border-left: 3px solid var(--coral); margin: 1.2rem 0; }
+table { width: 100%; text-align: left; border-collapse: collapse; font-size: 1rem; }
+.numeric { font-variant-numeric: tabular-nums; }
+th, td { padding: .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: var(--phosphor-strong); background: var(--panel); }
+tbody th { color: var(--foam); }
+tbody tr:nth-child(even) { background: var(--panel-2); }
+.scroll { max-width: 100%; overflow-x: auto; margin-bottom: 1rem; }
+.scroll table { min-width: 38rem; }
+.files th:first-child { width: 31%; }
+.fields th:first-child { width: 26%; }
+code { color: var(--phosphor); font: .92em/1.55 ui-monospace, Consolas, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .8rem; }
+summary { cursor: pointer; font-weight: bold; color: var(--phosphor); padding: .75rem 0; }
+main button, .primary { font: inherit; font-weight: bold; color: var(--phosphor); background: var(--panel); border: 1px solid var(--phosphor-strong); border-radius: .38rem; padding: .5rem 1rem; min-height:44px; cursor:pointer; text-decoration:none; }
+main button:hover, .primary:hover { background: var(--foam); color: var(--ink); }
+[aria-selected=true], .primary { background: var(--phosphor-strong); color: var(--ink-deep); }
+.snippet { margin-top: .7rem; background: var(--panel-2); padding: 1.2rem; border: 1px solid var(--line); }
+.snippet h3 { margin: 0 0 1rem; }
+.feedback { color: var(--gold); }
+@media (max-width: 62rem) {
+  [id] { scroll-margin-top: 1rem; }
+  .mast-layout { grid-template-columns: 1fr; }
+  .measures { padding-inline: 1rem; }
+  .measures dt { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .site-header, .site-footer, .actions, .local-nav, button, .snippet-tools { display: none !important; }
+  body.site, body.site * { background: white !important; color: black !important; }
+  .scroll { overflow: visible; }
+  .scroll table { min-width: 0; font-size: 9pt; }
+  tr { break-inside: avoid; }
+}
