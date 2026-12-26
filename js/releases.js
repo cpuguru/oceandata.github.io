@@ -60,7 +60,7 @@
     return anchor;
   }
 
-  var emptyMessage = "Coming soon. Datasets will be published here as they are cleared for public release.";
+  var emptyMessage = "No datasets are listed on this page.";
 
   function addFact(dl, term, value) {
     if (!value) {
