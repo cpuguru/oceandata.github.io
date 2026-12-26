@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this dataset version and the original records you use. Doug White and CPU Guru LLC release these cruise records and the accompanying README under CC BY 4.0. Linked source records and data retain their own terms."
+type: dataset
+title: "Research vessel cruise summaries"
+authors:
+  - family-names: "White"
+    given-names: "Doug"
+    affiliation: "CPU Guru LLC"
+    orcid: "https://orcid.org/0009-0006-1977-4868"
+version: "1.0.0"
+doi: "10.5281/zenodo.25643722"
+date-released: "2026-12-25"
+url: "https://www.oceandata.org/releases/cruise-records/versions/1.0.0/"
+license: CC-BY-4.0
+abstract: "This dataset links 8,480 cruises across 49 research vessels to archive records, citations and dataset identifiers. Source release e62b51c0ea58dbb8. Each entry in claims[].cites[] retains only its passage identifier (pid) and HTTPS source link (url). The release omits the quote field and its verbatim third-party excerpts. Summaries and labels may share wording with sources. Doug White and CPU Guru LLC release these cruise records and the accompanying README under CC BY 4.0. Linked source records and data retain their own terms."
+keywords:
+  - "research vessels"
+  - "oceanography"
+  - "cruise summaries"
+  - "marine data"
+  - "provenance"
+  - "Rolling Deck to Repository"

@@ -44,4 +44,16 @@
     <loc>https://www.oceandata.org/ship-schedules.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/versions/1.0.0/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/methodology/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>
