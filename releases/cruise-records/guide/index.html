@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quick-start guide for OceanData v1.0.0, Research vessel cruise summaries, covering 8,480 cruises on 49 vessels.">
+  <meta name="author" content="Doug White">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>OceanData v1.0.0: a quick-start guide | OceanData.org</title>
+  <link rel="canonical" href="https://www.oceandata.org/releases/cruise-records/guide/">
+  <meta property="og:site_name" content="oceandata.org">
+  <meta property="og:title" content="OceanData v1.0.0: a quick-start guide | OceanData.org">
+  <meta property="og:description" content="A quick-start guide for OceanData v1.0.0, Research vessel cruise summaries, covering 8,480 cruises on 49 vessels.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.oceandata.org/releases/cruise-records/guide/">
+  <meta property="og:image" content="https://www.oceandata.org/og.png">
+  <meta property="og:image:alt" content="Dark card with the heading Ocean data, in the open. and the line An independent home for ocean data work.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/releases/cruise-records/versions/1.0.0/styles.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#102838"/>
+            <path d="M3 13c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#ffc3b3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 20.5c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#9cf6e4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          oceandata.org
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav-menu">
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" id="history-menu" data-bs-toggle="dropdown" aria-expanded="false">History</button>
+              <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="history-menu">
+                <li><a class="dropdown-item" href="/history.html">History overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
+                <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
+                <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
+                <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>
+                <li><a class="dropdown-item" href="/coare.html">TOGA COARE</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="/people.html">People</a></li>
+            <li class="nav-item"><a class="nav-link" href="/data.html" aria-current="page">Data releases</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main id="main" tabindex="-1">
+<header class="page-mast"><div class="container mast-layout">
+<div><p class="kicker">Quick-start / Version 1.0.0</p><h1>OceanData v1.0.0: a quick-start guide</h1>
+<p class="lede">For researchers and librarians. This dataset helps you find out what a research cruise did and where its data went.</p><p class="byline">Douglas White, CPU Guru LLC · ORCID <a href="https://orcid.org/0009-0006-1977-4868">0009-0006-1977-4868</a></p>
+<div class="actions"><a class="primary" href="https://doi.org/10.5281/zenodo.25643722">Download from Zenodo</a><a href="https://researchvessels.org">Browse by ship</a></div></div>
+<dl class="measures"><div><dt>Cruises</dt><dd>8,480</dd></div><div><dt>Kept claims</dt><dd>27,300</dd></div><div><dt>Citation entries</dt><dd>47,463</dd></div><div><dt>R2R filesets</dt><dd>56,027</dd></div></dl>
+</div></header>
+<div class="container">
+<nav class="local-nav" aria-label="Cruise records"><a href="/releases/cruise-records/">Overview</a><a href="/releases/cruise-records/versions/1.0.0/">Version 1.0.0</a><a href="/releases/cruise-records/methodology/">Methods</a><a href="/releases/cruise-records/guide/" aria-current="page">Quick-Start</a><a href="/releases/cruise-records/faq/">FAQ</a><a href="/releases/cruise-records/policy/">Policy</a><a href="/releases/cruise-records/roadmap/">2027 Roadmap</a></nav>
+<section>
+<p>OceanData v1.0.0 helps you find out what a research cruise did and where its data went. The dataset, titled <em>Research vessel cruise summaries</em>, covers 8,480 cruises on 49 vessels. It was published on December 25, 2026, and it's free to reuse under CC BY 4.0.</p>
+<p>It's a finding aid. It contains links to data, not the measurements themselves.</p>
+</section>
+<section id="download"><h2>1. Download it</h2>
+<ol>
+<li>Go to <a href="https://doi.org/10.5281/zenodo.25643722">https://doi.org/10.5281/zenodo.25643722</a>.</li>
+<li>Download <code>researchvessels-cruises-1.0.0.zip</code> (about 1.5 MB).</li>
+<li>Extract it. You'll get two files:
+<ul>
+<li><code>DATASET_README.md</code>, the documentation</li>
+<li><code>canonical_cruises_v1.jsonl</code>, the data (about 23 MB)</li>
+</ul>
+</li>
+</ol>
+<p>To confirm your copy is intact, run this in PowerShell:</p>
+<div class="snippet"><h3>Windows PowerShell</h3><pre><code>Get-FileHash -Algorithm SHA256 .\canonical_cruises_v1.jsonl</code></pre></div>
+<p>The result should be the following. PowerShell shows it in capital letters, which is fine.</p>
+<div class="snippet"><pre><code>78855ccbe01ba20685b860390231e1b3cc322fc9c5eb6cbd9768ebe646d04bed</code></pre></div>
+<p>On a Mac, use <code>shasum -a 256</code> with the filename. On Linux, use <code>sha256sum</code>.</p>
+</section>
+<section id="lookup"><h2>2. Look up a cruise</h2>
+<p>The data file is in JSON Lines format: plain text, with one cruise on each line. You can search it in a text editor by cruise ID, such as <code>COOK14MV</code>. Or save this Python script beside the data file and run it:</p>
+<div class="snippet"><h3>Python</h3><pre><code>import json
+
+with open("canonical_cruises_v1.jsonl", encoding="utf-8") as f:
+    cruises = {c["cruise_id"]: c for c in map(json.loads, f)}
+
+c = cruises["COOK14MV"]
+print(c["cruise_name"], c["depart_date"], c["status"])
+for claim in c["claims"]:
+    print(claim["field"], claim.get("label") or claim.get("value"))
+print("R2R filesets:", len(c["archived_datasets"]))</code></pre></div>
+<p>If you'd rather browse by ship, start at <a href="https://researchvessels.org">https://researchvessels.org</a>.</p>
+</section>
+<section id="status"><h2>3. Read the status label</h2>
+<p>Every cruise has one of three labels in its <code>status</code> field.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Cruise status labels"><table class="numeric">
+<thead><tr><th scope="col">Label</th><th scope="col">Cruises</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>complete</code></th><td>6,220</td><td>At least one claim beyond a written summary, such as a dataset or an activity</td></tr>
+<tr><th scope="row"><code>summary_only</code></th><td>2,059</td><td>Written summary claims, and nothing else</td></tr>
+<tr><th scope="row"><code>limited_archive_record</code></th><td>201</td><td>No claims kept</td></tr>
+</tbody></table></div>
+<p>The labels describe this catalog, not the cruise. "Complete" doesn't mean that every dataset has been found. "Limited" doesn't mean that the cruise produced nothing: 174 of those 201 cruises still have archived filesets listed. Check both lists described below before you decide a cruise has no data.</p>
+</section>
+<section id="links"><h2>4. Know the two kinds of data links</h2>
+<p>Each cruise record can point to data in two separate places.</p>
+<p><strong>Cited dataset claims</strong> are in the <code>claims</code> list, marked <code>"field": "dataset"</code>. These are datasets that the source records connect to the cruise. Each claim has its own citations, so you can see where the connection came from. Of these, 3,512 include a DOI. Others have only a web link.</p>
+<p><strong>Structured R2R filesets</strong> are in the <code>archived_datasets</code> list. R2R is Rolling Deck to Repository, which archives data from instruments on US research ships. There are 56,027 of these filesets, each with its own DOI, on 6,355 cruises. Each one is typically labeled with a device or type of file.</p>
+<p>No DOI appears in both lists, so check both. But don't add the two numbers and call the result a count of unique datasets. Different DOIs can still cover some of the same measurements.</p>
+<p><code>COOK14MV</code> shows why this matters. Its claims include three datasets with DOIs, but its fileset list is empty. If you looked only at filesets, you'd miss them.</p>
+</section>
+<section id="evidence"><h2>5. Check the evidence</h2>
+<p>The dataset has 27,300 kept claims, supported by 47,463 HTTPS citations. Each citation gives a link to the source and a short ID for the passage used.</p>
+<p>Keep these limits in mind:</p>
+<ul>
+<li>AI assistants drafted the claims, and automated checks tested them against the evidence. No independent accuracy estimate is available yet.</li>
+<li>A claim about a possible activity is a lead. It doesn't prove that the work took place.</li>
+<li>Links can change after publication.</li>
+</ul>
+<p>Always check the original record before drawing a scientific conclusion.</p>
+</section>
+<section id="cite"><h2>6. Cite the right DOI</h2>
+<p>There are two DOIs, and they do different jobs.</p>
+<ul>
+<li><strong>Version DOI: 10.5281/zenodo.25643722.</strong> This always means v1.0.0. Use it in papers, data statements and anything someone may need to reproduce.</li>
+<li><strong>Concept DOI: 10.5281/zenodo.25643721.</strong> This stands for the dataset as a whole, across all versions. Use it when you mean the project in general, such as in a library guide.</li>
+</ul>
+<p>A suggested citation:</p>
+<aside><p>White, Douglas. (2026). <em>Research vessel cruise summaries</em> (Version 1.0.0) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25643722">https://doi.org/10.5281/zenodo.25643722</a></p></aside>
+<p>Please also cite the original archive records and datasets you use. They keep their own terms.</p>
+</section>
+<section id="questions"><h2>Questions or corrections</h2>
+<p>The release page is <a href="/releases/cruise-records/versions/1.0.0/">https://www.oceandata.org/releases/cruise-records/versions/1.0.0/</a>.</p>
+<p>If something looks wrong, send the cruise ID, the claim ID and a link to the correct source to Douglas White, CPU Guru LLC: <a href="mailto:dw@cpu-guru.com">dw@cpu-guru.com</a> (ORCID 0009-0006-1977-4868).</p>
+</section>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-md-7">
+          <p class="footer-brand">oceandata.org</p>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/history.html">History</a></li>
+            <li><a href="/people.html">People</a></li>
+            <li><a href="/data.html" aria-current="page">Data releases</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <p>Ocean data work by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <div class="col-md-5">
+          <p class="footer-meta"><a href="mailto:info@oceandata.org">info@oceandata.org</a></p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/site.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8013f744be6443bfa36713a80acd8c1e"}'></script>
+</body>
+</html>

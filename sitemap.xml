@@ -56,4 +56,20 @@
     <loc>https://www.oceandata.org/releases/cruise-records/methodology/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/guide/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/faq/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/policy/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.oceandata.org/releases/cruise-records/roadmap/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>

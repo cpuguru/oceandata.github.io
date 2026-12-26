@@ -16,6 +16,22 @@
           "label": "Methods"
         },
         {
+          "href": "https://www.oceandata.org/releases/cruise-records/guide/",
+          "label": "Quick-start guide"
+        },
+        {
+          "href": "https://www.oceandata.org/releases/cruise-records/faq/",
+          "label": "FAQ"
+        },
+        {
+          "href": "https://www.oceandata.org/releases/cruise-records/policy/",
+          "label": "Data policy"
+        },
+        {
+          "href": "https://www.oceandata.org/releases/cruise-records/roadmap/",
+          "label": "2027 Roadmap"
+        },
+        {
           "href": "https://researchvessels.org/",
           "label": "Browse by vessel"
         }
