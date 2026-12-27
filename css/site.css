@@ -1133,6 +1133,10 @@ blockquote.mission p {
   margin: 0;
 }
 
+.footer-meta a[href="https://paypal.me/theCPUGuru"] {
+  white-space: nowrap;
+}
+
 .lost {
   padding: 4rem 0 5rem;
 }
