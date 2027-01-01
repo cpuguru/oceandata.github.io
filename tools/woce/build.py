@@ -894,9 +894,9 @@ def expected_comparison(counts):
         "with_aliases": 1005,
         "with_dois": 180,
         "with_ports": 14,
-        "high_confidence_vessel_links": 947,
+        "high_confidence_vessel_links": 948,
         "probable_vessel_links": 340,
-        "unlinked_vessel": 33,
+        "unlinked_vessel": 32,
         "with_dvd_2002_hydrography": 289,
     }
     diffs = []
@@ -1160,13 +1160,13 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
     counts = counts_of(rows, tracks)
     expected, diffs = expected_comparison(counts)
     reasons = {}
-    if counts["high_confidence_vessel_links"] != 947:
+    if counts["high_confidence_vessel_links"] != 948:
         reasons["high_confidence_vessel_links"] = (
-            "The approved baseline is 947 high confidence vessel links. "
-            "The earlier figure of 938 is historical only."
+            "The approved baseline is 948 high confidence vessel links. "
+            "The earlier figure of 947 is historical only."
         )
-    if counts.get("unlinked_vessel") != 33:
-        reasons["unlinked_vessel"] = "Expected 33 cruises with no vessel link."
+    if counts.get("unlinked_vessel") != 32:
+        reasons["unlinked_vessel"] = "Expected 32 cruises with no vessel link."
     if counts.get("probable_vessel_links") != 340:
         reasons["probable_vessel_links"] = (
             "Expected 340 probable links from cruise_links_final.csv."
@@ -1238,7 +1238,7 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
         "sha256": sha256_file(TOOLS / "cruise_links_final.csv"),
         "note": (
             "Per-cruise researchvessels.org links added to the index. "
-            "365 high and 340 probable. Probable links carry the label probable ship."
+            "366 high and 340 probable. Probable links carry the label probable ship."
         ),
     }
 

@@ -23,9 +23,9 @@ CCHDO cruises with no start date left out: 48.
 - with_dois: 180
 - with_ports: 14
 - with_license: 9
-- high_confidence_vessel_links: 947
+- high_confidence_vessel_links: 948
 - probable_vessel_links: 340
-- unlinked_vessel: 33
+- unlinked_vessel: 32
 - with_dvd_2002_hydrography: 289
 - with_cchdo_current_parsed: 1320
 - with_cchdo_bottle_or_ctd: 1207
@@ -73,8 +73,8 @@ All expected counts matched.
 ### cruise_links
 
 - url: attached cruise_links_final.csv
-- sha256: 5674890c76be9c2dfffd67d36ab4754bc8a7678e602194a2780d18e970a242c7
-- note: Per-cruise researchvessels.org links added to the index. 365 high and 340 probable. Probable links carry the label probable ship.
+- sha256: 747b72c6529d8a72fa6c166ee4e6a0468cd0266876c93437f9422b2f8df0142d
+- note: Per-cruise researchvessels.org links added to the index. 366 high and 340 probable. Probable links carry the label probable ship.
 
 ### noaa_whp_inventory
 
@@ -87,7 +87,7 @@ All expected counts matched.
 ### vessel_matches
 
 - url: attached vessel_matches_final.csv
-- sha256: 97d021945486327751d310b9efa3490ee0ae538880bd87024aba718909a75fd5
+- sha256: d641096a97329ec4eb7c0320b0e1bd3739e16b7aaac56c07fbb7afb513e42afc
 - note: Approved replacement for vessel_matches.csv. High confidence rows are used for cruises not listed in cruise_links_final.csv. Moana Wave links to MV-0051. Canonical vessel URL form is https://researchvessels.org/vessels/MV-####.html.
 
 ## Failed fetches
@@ -109,12 +109,12 @@ All expected counts matched.
 ## Sizes
 
 - alias_collisions.json: 2603 bytes uncompressed, 819 bytes gzip
-- cruises.json: 2297020 bytes uncompressed, 182317 bytes gzip
+- cruises.json: 2297218 bytes uncompressed, 182319 bytes gzip
 - inventory_matches.json: 35782 bytes uncompressed, 3554 bytes gzip
 - later_line_cruises.json: 80301 bytes uncompressed, 8046 bytes gzip
 - parameters.json: 2696884 bytes uncompressed, 236806 bytes gzip
 - quality_flags.json: 5603 bytes uncompressed, 1136 bytes gzip
-- search.json: 1366659 bytes uncompressed, 109900 bytes gzip
+- search.json: 1366712 bytes uncompressed, 109903 bytes gzip
 - tracks.json: 1076610 bytes uncompressed, 354531 bytes gzip
 
 ## Checks
