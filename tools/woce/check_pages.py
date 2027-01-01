@@ -139,6 +139,14 @@ def main() -> int:
     if "https://researchvessels.org/vessels/MV-0177.html" not in cape:
         fail("BIOS19930309 missing Cape Hatteras vessel URL")
 
+    marion = read(SITE / "cruise" / "35MF71JADE_1" / "index.html")
+    if "https://researchvessels.org/vessels/MV-1567.html" not in marion:
+        fail("35MF71JADE_1 missing Marion Dufresne (1972) vessel URL")
+    if "probable ship" not in marion:
+        fail("35MF71JADE_1 missing probable ship label")
+    if "MARION DUFRESNE" not in marion:
+        fail("35MF71JADE_1 display ship name changed")
+
     belgica = read(SITE / "cruise" / "11BG20220517" / "index.html")
     if "https://researchvessels.org/vessels/MV-1215.html" not in belgica:
         fail("11BG20220517 must link the 2020 Belgica MV-1215")

@@ -23,9 +23,9 @@ CCHDO cruises with no start date left out: 48.
 - with_dois: 180
 - with_ports: 14
 - with_license: 9
-- high_confidence_vessel_links: 924
-- probable_vessel_links: 336
-- unlinked_vessel: 60
+- high_confidence_vessel_links: 938
+- probable_vessel_links: 337
+- unlinked_vessel: 45
 - with_dvd_2002_hydrography: 289
 - with_cchdo_current_parsed: 1320
 - with_cchdo_bottle_or_ctd: 1207
@@ -81,14 +81,14 @@ All expected counts matched.
 ### vessel_matches
 
 - url: attached vessel_matches_final.csv
-- sha256: a1862b5e67bdcd03e18f29cc191899b0efdad359032e8821bac92ca96a0f7264
+- sha256: 014e6b6b6698e0f99aa57a0be9f4c15610463ee570f87e5b58b6de29c80b5f9c
 - note: Approved replacement for vessel_matches.csv. High confidence rows are used for cruises not listed in cruise_links_final.csv. Moana Wave links to MV-0051. Canonical vessel URL form is https://researchvessels.org/vessels/MV-####.html.
 
 ### cruise_links
 
 - url: attached cruise_links_final.csv
-- sha256: 18bf71208341b4859a2ba563f109c864eb0bcd57c6758fab834ce45e10f7739e
-- note: Per-cruise researchvessels.org links added to the index. 341 high and 336 probable. Probable BIOS links carry the label probable ship.
+- sha256: 635307b14391ae32c5b3480bf7a00a354421e94e3cbf8560a6f728dd021df32e
+- note: Per-cruise researchvessels.org links added to the index. 356 high and 337 probable. Probable links carry the label probable ship.
 
 ## Failed fetches
 
@@ -109,12 +109,12 @@ All expected counts matched.
 ## Sizes
 
 - alias_collisions.json: 2603 bytes uncompressed, 819 bytes gzip
-- cruises.json: 2291529 bytes uncompressed, 182055 bytes gzip
+- cruises.json: 2294508 bytes uncompressed, 182217 bytes gzip
 - inventory_matches.json: 35782 bytes uncompressed, 3554 bytes gzip
 - later_line_cruises.json: 80301 bytes uncompressed, 8046 bytes gzip
 - parameters.json: 2696884 bytes uncompressed, 236806 bytes gzip
 - quality_flags.json: 5603 bytes uncompressed, 1136 bytes gzip
-- search.json: 1365168 bytes uncompressed, 109825 bytes gzip
+- search.json: 1365978 bytes uncompressed, 109888 bytes gzip
 - tracks.json: 1076610 bytes uncompressed, 354531 bytes gzip
 
 ## Checks
