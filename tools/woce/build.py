@@ -47,7 +47,10 @@ from woce_common import (
     sha256_file,
     ship_code_of,
     verify_cruise_page_copies,
+    alias_key,
+    write_text_lf,
 )
+import tempfile
 
 PAGE_DIR = resolve_cruise_page_dir()
 
@@ -119,23 +122,72 @@ def license_value(cruise):
     return value
 
 
-def track_coords(cruise):
+def haversine_km(a, b):
+    lon1, lat1 = math.radians(a[0]), math.radians(a[1])
+    lon2, lat2 = math.radians(b[0]), math.radians(b[1])
+    dlon = lon2 - lon1
+    dlat = lat2 - lat1
+    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(h)))
+
+
+def track_coords(cruise, warnings=None):
     geometry = cruise.get("geometry") or {}
     track = geometry.get("track") or {}
     coords = track.get("coordinates") or []
     points = []
-    for pair in coords:
+    expocode = cruise.get("expocode")
+    for index, pair in enumerate(coords):
         if not isinstance(pair, (list, tuple)) or len(pair) < 2:
+            if warnings is not None:
+                warnings.append({"expocode": expocode, "index": index, "issue": "skipped_point", "detail": pair})
             continue
         try:
             lon = float(pair[0])
             lat = float(pair[1])
         except (TypeError, ValueError):
+            if warnings is not None:
+                warnings.append({"expocode": expocode, "index": index, "issue": "non_numeric_coordinate", "detail": pair})
             continue
         if not (math.isfinite(lon) and math.isfinite(lat)):
+            if warnings is not None:
+                warnings.append({"expocode": expocode, "index": index, "issue": "non_finite_coordinate", "detail": pair})
+            continue
+        if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+            if warnings is not None:
+                warnings.append({"expocode": expocode, "index": index, "issue": "out_of_range_coordinate", "detail": [lon, lat]})
             continue
         points.append([lon, lat])
     return points
+
+
+def quality_flags(cruise, points, warnings):
+    flags = []
+    start = blank_to_none(cruise.get("startDate"))
+    end = blank_to_none(cruise.get("endDate"))
+    if start and end and end < start:
+        flags.append("reversed_date_range")
+    if any(item.get("issue") == "skipped_point" for item in warnings):
+        flags.append("skipped_track_point")
+    if any(item.get("issue") in {"non_numeric_coordinate", "non_finite_coordinate", "out_of_range_coordinate"} for item in warnings):
+        flags.append("rejected_track_point")
+    if points:
+        for index, point in enumerate(points):
+            if point == [0.0, 0.0] or point == [0, 0]:
+                left = points[index - 1] if index else None
+                right = points[index + 1] if index + 1 < len(points) else None
+                if left and right and haversine_km(left, point) > 500 and haversine_km(point, right) > 500:
+                    flags.append("isolated_zero_point")
+                    break
+        for left, right in zip(points, points[1:]):
+            if abs(right[0] - left[0]) > 180:
+                flags.append("antimeridian_crossing")
+                break
+        for left, right in zip(points, points[1:]):
+            if haversine_km(left, right) > 1000:
+                flags.append("large_track_gap")
+                break
+    return flags or None
 
 
 def bbox_of(points):
@@ -329,34 +381,74 @@ def dvd_details(rows):
     return out
 
 
-def extract_jsonld(html: str):
+def _catalogs_from_obj(data):
+    found = []
+    if isinstance(data, dict):
+        if data.get("@type") == "DataCatalog":
+            found.append(data)
+        for item in data.get("@graph") or []:
+            found.extend(_catalogs_from_obj(item))
+    elif isinstance(data, list):
+        for item in data:
+            found.extend(_catalogs_from_obj(item))
+    return found
+
+
+def extract_jsonld(html: str, expocode: str):
     candidates = []
     for match in JSONLD_RE.finditer(html):
         candidates.append(match.group(1).strip())
-    if not candidates:
-        for match in SCRIPT_RE.finditer(html):
-            body = match.group(1).strip()
-            if body.startswith("{") and "DataCatalog" in body:
-                candidates.append(body)
+    for match in SCRIPT_RE.finditer(html):
+        body = match.group(1).strip()
+        if body.startswith("{") or body.startswith("["):
+            candidates.append(body)
+    expected = CCHDO_CRUISE_URL.format(expocode=expocode)
+    matched = []
+    mismatched = []
     for body in candidates:
         try:
             data = json.loads(body)
         except json.JSONDecodeError:
             continue
-        if isinstance(data, dict) and data.get("@type") == "DataCatalog":
-            return data
-    return None
+        for catalog in _catalogs_from_obj(data):
+            ident = str(catalog.get("@id") or "")
+            if ident.rstrip("/") == expected:
+                matched.append(catalog)
+            else:
+                mismatched.append(ident or None)
+    if matched:
+        return matched[0], None
+    if mismatched:
+        return None, "Cruise page catalog id did not match the requested cruise."
+    return None, "Cruise page snapshot had no readable DataCatalog JSON-LD."
+
+
+def dataset_kind(dataset):
+    ident = str(dataset.get("@id") or "")
+    fragment = ident.rsplit("#", 1)[-1].lower() if "#" in ident else ""
+    if fragment in {"bottle", "ctd"}:
+        return fragment, None
+    text = ((dataset.get("name") or "") + " " + (dataset.get("description") or "")).lower()
+    bottle = "bottle" in text
+    ctd = bool(re.search(r"\bctd\b", text))
+    if bottle and ctd:
+        return None, "ambiguous_dataset_kind"
+    if bottle:
+        return "bottle", None
+    if ctd:
+        return "ctd", None
+    return None, None
 
 
 def parse_cruise_page(html: str, expocode: str):
-    data = extract_jsonld(html)
+    data, error = extract_jsonld(html, expocode)
     if data is None:
         return {
             "status": "unparsed",
             "data_types": None,
             "bottle": None,
             "ctd": None,
-            "note": "Cruise page snapshot had no readable DataCatalog JSON-LD.",
+            "note": error,
         }
     result = {
         "status": "parsed",
@@ -364,35 +456,43 @@ def parse_cruise_page(html: str, expocode: str):
         "data_types": [],
         "bottle": None,
         "ctd": None,
+        "warnings": [],
     }
+    seen = set()
     for dataset in data.get("dataset") or []:
-        ident = str(dataset.get("@id") or "")
-        name = (dataset.get("name") or "") + " " + (dataset.get("description") or "")
-        kind = None
-        if ident.endswith("#bottle") or "bottle" in name.lower():
-            kind = "bottle"
-        elif ident.endswith("#ctd") or re.search(r"\bctd\b", name.lower()):
-            kind = "ctd"
+        kind, problem = dataset_kind(dataset)
+        if problem:
+            result["warnings"].append(problem)
+            continue
         if kind is None:
             continue
+        if kind in seen:
+            result["warnings"].append("duplicate_" + kind)
+            result["status"] = "unparsed"
+            result["note"] = "Cruise page listed more than one " + kind + " dataset."
+            return result
+        seen.add(kind)
         parameters = []
         pressure = None
         for variable in dataset.get("variableMeasured") or []:
             pname = blank_to_none(variable.get("name"))
             if not pname:
                 continue
+            unit = blank_to_none(variable.get("unitText"))
             entry = {
                 "name": pname,
-                "unit": blank_to_none(variable.get("unitText")),
+                "unit": unit,
                 "min": variable.get("minValue") if "minValue" in variable else None,
                 "max": variable.get("maxValue") if "maxValue" in variable else None,
             }
             parameters.append(entry)
             if pname == "pressure":
+                if unit is None:
+                    result["warnings"].append("missing_pressure_unit")
                 pressure = {
                     "min": entry["min"],
                     "max": entry["max"],
-                    "unit": entry["unit"] or "dbar",
+                    "unit": unit,
                     "quantity": "pressure",
                 }
         formats = []
@@ -412,11 +512,15 @@ def parse_cruise_page(html: str, expocode: str):
         }
         result[kind] = block
         result["data_types"].append(kind)
+    if result["warnings"]:
+        result["note"] = "Parser warnings: " + ", ".join(result["warnings"])
     if not result["data_types"]:
         result["data_types"] = None
-        result["note"] = "Cruise page listed no bottle or CTD dataset in JSON-LD."
+        result["note"] = result.get("note") or "Cruise page listed no bottle or CTD dataset in JSON-LD."
     else:
         result["data_types"] = sorted(set(result["data_types"]))
+    if not result.get("warnings"):
+        result.pop("warnings", None)
     return result
 
 
@@ -454,12 +558,12 @@ def load_page(expocode: str):
     return html, path
 
 
-def require_cruise_page_copies(page_dir: Path | None = None) -> Path:
+def require_cruise_page_copies(page_dir: Path | None = None, selected_expocodes: list[str] | None = None) -> Path:
     folder = page_dir or PAGE_DIR
     if not cruise_page_copies_available(folder):
         raise BuildError(MISSING_PAGE_COPIES + f" Looked in {folder}.")
     try:
-        verify_cruise_page_copies(folder, load_cruise_page_fingerprints())
+        verify_cruise_page_copies(folder, load_cruise_page_fingerprints(), selected_expocodes)
     except RuntimeError as err:
         raise BuildError(str(err)) from err
     return folder
@@ -474,10 +578,15 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
     bad = []
     missing_pages = []
     unparsed_pages = []
+    warning_ledger = []
+    quality = {}
     for cruise in selected:
         expocode = cruise["expocode"]
         try:
-            points = track_coords(cruise)
+            point_warnings = []
+            points = track_coords(cruise, point_warnings)
+            warning_ledger.extend(point_warnings)
+            flags = quality_flags(cruise, points, point_warnings)
             html, page_path = load_page(expocode)
             current = None
             if html is None:
@@ -510,6 +619,8 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
                 "vessel": resolve_vessel(cruise, vessel_matches, cruise_links),
                 "vessel_link_confidence": None,
                 "probable_ship_label": None,
+                "display_ship_name": None,
+                "quality_flags": flags,
                 "dvd_2002": dvd_details(inventory_attached.get(expocode) or []),
                 "cchdo_current": None
                 if current is None
@@ -542,6 +653,11 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
             if record["vessel"]:
                 record["vessel_link_confidence"] = record["vessel"].get("vessel_link_confidence")
                 record["probable_ship_label"] = record["vessel"].get("probable_ship_label")
+                record["display_ship_name"] = record["vessel"].get("name")
+            else:
+                record["display_ship_name"] = record.get("ship")
+            if flags:
+                quality[expocode] = flags
             if record["cchdo_current"] and record["cchdo_current"].get("note") is None:
                 record["cchdo_current"].pop("note", None)
             rows.append(record)
@@ -560,28 +676,37 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
             bad.append({"expocode": expocode, "error": str(err)})
     require(not bad, "Bad cruise records were not dropped; build stopped: " + json.dumps(bad[:20]))
     rows.sort(key=lambda item: (item["start"] or "", item["expocode"]))
-    return rows, tracks, parameters, missing_pages, unparsed_pages
+    require(not missing_pages, "Missing cruise page copies: " + ", ".join(missing_pages[:20]))
+    require(not unparsed_pages, "Unparsed cruise pages: " + ", ".join(unparsed_pages[:20]))
+    return rows, tracks, parameters, missing_pages, unparsed_pages, warning_ledger, quality
 
 
 def alias_collisions(rows, raw):
     selected = {row["expocode"] for row in rows}
     current_all = {cruise["expocode"] for cruise in raw}
     alias_owners = defaultdict(set)
+    alias_spellings = defaultdict(set)
+    current_by_key = {alias_key(code): code for code in current_all}
     for row in rows:
         for alias in row.get("aliases") or []:
-            alias_owners[alias["value"]].add(row["expocode"])
+            key = alias_key(alias["value"])
+            alias_owners[key].add(row["expocode"])
+            alias_spellings[key].add(alias["value"])
     shared = []
     equals_other = []
-    for alias, owners in sorted(alias_owners.items()):
+    for key, owners in sorted(alias_owners.items()):
+        spellings = sorted(alias_spellings[key])
         if len(owners) > 1:
-            shared.append({"alias": alias, "cruises": sorted(owners)})
-        if alias in current_all and owners != {alias}:
+            shared.append({"alias": key, "spellings": spellings, "cruises": sorted(owners)})
+        current = current_by_key.get(key)
+        if current and owners != {current}:
             equals_other.append(
                 {
-                    "alias": alias,
+                    "alias": key,
+                    "spellings": spellings,
                     "listed_by": sorted(owners),
-                    "current_expocode": alias,
-                    "current_in_index": alias in selected,
+                    "current_expocode": current,
+                    "current_in_index": current in selected,
                 }
             )
     return {
@@ -676,14 +801,27 @@ def later_line_cruises(raw, rows):
     return dict(sorted(later.items()))
 
 
+def dedupe_aliases(aliases):
+    out = []
+    seen = set()
+    for item in aliases or []:
+        key = alias_key(item.get("value"))
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(item.get("value"))
+    return out
+
+
 def search_record(row):
     dvd = row.get("dvd_2002") or {}
     current = row.get("cchdo_current") or {}
     vessel = row.get("vessel") or {}
     return {
         "expocode": row["expocode"],
-        "aliases": [item["value"] for item in (row.get("aliases") or [])] or None,
+        "aliases": dedupe_aliases(row.get("aliases")) or None,
         "ship": row.get("ship"),
+        "display_ship_name": row.get("display_ship_name"),
         "ship_code": row.get("ship_code"),
         "country": row.get("country"),
         "start": row.get("start"),
@@ -753,8 +891,9 @@ def expected_comparison(counts):
         "with_aliases": 1005,
         "with_dois": 180,
         "with_ports": 14,
-        "high_confidence_vessel_links": 601,
+        "high_confidence_vessel_links": 924,
         "probable_vessel_links": 336,
+        "unlinked_vessel": 60,
         "with_dvd_2002_hydrography": 289,
     }
     diffs = []
@@ -770,9 +909,9 @@ def write_outputs(folder: Path, files: dict):
     for name, obj in files.items():
         path = folder / name
         if name.endswith(".md"):
-            path.write_text(obj, encoding="utf-8")
+            write_text_lf(path, obj)
         else:
-            path.write_text(dump_json(obj) if name != "build_report.json" else dump_json(obj, indent=2), encoding="utf-8")
+            write_text_lf(path, dump_json(obj) if name != "build_report.json" else dump_json(obj, indent=2))
 
 
 def gzip_size(path: Path) -> int:
@@ -963,21 +1102,44 @@ def move_path(src: Path, dest: Path) -> None:
     shutil.move(str(src), str(dest))
 
 
+def resolved(path: Path) -> Path:
+    return path.expanduser().resolve()
+
+
+def protected_paths():
+    paths = [ROOT, TOOLS, SNAPSHOTS, DATA_OUT, TOOLS / "snapshots"]
+    out = []
+    for path in paths:
+        resolved_path = resolved(path)
+        out.append(resolved_path)
+        out.extend(resolved_path.parents)
+    return set(out)
+
+
+def validate_custom_destination(path: Path) -> Path:
+    require(path is not None, "Custom output requires an explicit destination")
+    dest = resolved(path)
+    require(not dest.exists(), "Custom output destination already exists: " + str(dest))
+    require(dest not in protected_paths(), "Refusing to write a custom output over a protected path: " + str(dest))
+    require(not path.exists() or not path.is_symlink(), "Refusing a symlink custom output")
+    return dest
+
+
 def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Path | None = None):
     global PAGE_DIR
     PAGE_DIR = resolve_cruise_page_dir(snapshot_dir)
-    require_cruise_page_copies(PAGE_DIR)
     manifest = load_manifest()
     raw = load_json_path(SNAPSHOTS / "cchdo_cruise_all.json.gz")
     inventory_text = read_maybe_gzip(SNAPSHOTS / "whp_inventory.txt.gz").decode("latin1")
     selected, rule = select_cruises(raw)
+    require_cruise_page_copies(PAGE_DIR, [cruise["expocode"] for cruise in selected])
     require(len({c["expocode"] for c in selected}) == len(selected), "Duplicate selected expocodes")
 
     inventory_rows, repaired = parse_inventory(inventory_text)
     inventory_matches, attached, method_counts = match_inventory(inventory_rows, raw)
 
     page_failures = []
-    rows, tracks, parameters, missing_pages, unparsed_pages = build_records(
+    rows, tracks, parameters, missing_pages, unparsed_pages, warning_ledger, quality = build_records(
         raw,
         selected,
         rule,
@@ -995,14 +1157,13 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
     counts = counts_of(rows, tracks)
     expected, diffs = expected_comparison(counts)
     reasons = {}
-    if counts["high_confidence_vessel_links"] != 601:
+    if counts["high_confidence_vessel_links"] != 924:
         reasons["high_confidence_vessel_links"] = (
-            "The original expected 601 high links came from an earlier match table. "
-            "Doug White approved vessel_matches_final.csv and cruise_links_final.csv "
-            "on December 31, 2026. High links now include the previously high set "
-            "plus 341 verified upgrades, including Moana Wave to MV-0051. "
-            "Probable BIOS links are counted separately."
+            "The approved baseline is 924 high confidence vessel links. "
+            "The earlier figure of 601 is historical only."
         )
+    if counts.get("unlinked_vessel") != 60:
+        reasons["unlinked_vessel"] = "Expected 60 cruises with no vessel link."
     if counts.get("probable_vessel_links") != 336:
         reasons["probable_vessel_links"] = (
             "Expected 336 probable BIOS links from cruise_links_final.csv."
@@ -1094,12 +1255,8 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
 
     comparison_dir = output_dir or DATA_OUT
     comparison_dir.parent.mkdir(parents=True, exist_ok=True)
-    tmp_parent = Path(
-        comparison_dir.parent / f".woce-build-{os.getpid()}"
-    )
-    if tmp_parent.exists():
-        shutil.rmtree(tmp_parent)
-    tmp_parent.mkdir(parents=True, exist_ok=False)
+    tmp_holder = tempfile.TemporaryDirectory(prefix=".woce-build-", dir=comparison_dir.parent)
+    tmp_parent = Path(tmp_holder.name)
     tmp = tmp_parent / "out"
     try:
         files = {
@@ -1110,6 +1267,11 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
             "later_line_cruises.json": later,
             "alias_collisions.json": collisions,
             "inventory_matches.json": match_rows,
+            "quality_flags.json": {
+                "note": "Source dates and coordinates are unchanged. These flags are warnings for later rendering.",
+                "cruises": quality,
+                "warnings": warning_ledger,
+            },
         }
         write_outputs(tmp, files)
         for path in tmp.glob("*.json"):
@@ -1171,8 +1333,8 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
         }
         compare_previous(comparison_dir, counts, rows)
         report_md = render_report_md(report)
-        (tmp / "build_report.json").write_text(dump_json(report, indent=2), encoding="utf-8")
-        (tmp / "build_report.md").write_text(report_md, encoding="utf-8")
+        write_text_lf(tmp / "build_report.json", dump_json(report, indent=2))
+        write_text_lf(tmp / "build_report.md", report_md)
         email_hits = scan_outputs_for_emails(tmp)
         require(not email_hits, "Email addresses found in report outputs: " + json.dumps(email_hits))
         for path in tmp.glob("*.json"):
@@ -1189,43 +1351,39 @@ def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Pa
             for path in sorted(tmp.iterdir())
             if path.is_file() and not path.name.startswith("build_report.")
         }
-        (tmp / "build_report.json").write_text(dump_json(report, indent=2), encoding="utf-8")
-        (tmp / "build_report.md").write_text(render_report_md(report), encoding="utf-8")
+        write_text_lf(tmp / "build_report.json", dump_json(report, indent=2))
+        write_text_lf(tmp / "build_report.md", render_report_md(report))
 
         if replace:
-            previous = TOOLS / "previous_build"
-            backup = TOOLS / ".previous-backup"
             dest = comparison_dir
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if dest.exists() and any(dest.iterdir()):
-                if previous.exists():
-                    move_path(previous, backup)
-                try:
+            previous = TOOLS / "previous_build"
+            backup = Path(tempfile.mkdtemp(prefix=".woce-previous-", dir=TOOLS))
+            try:
+                if dest.exists() and any(dest.iterdir()):
                     if previous.exists():
-                        shutil.rmtree(previous)
+                        move_path(previous, backup / "previous_build")
                     move_path(dest, previous)
                     move_path(tmp, dest)
-                except Exception:
-                    if not dest.exists() and previous.exists():
-                        move_path(previous, dest)
-                    if backup.exists() and not previous.exists():
-                        move_path(backup, previous)
-                    raise
+                else:
+                    if dest.exists():
+                        dest.rmdir()
+                    move_path(tmp, dest)
+            except Exception:
+                if not dest.exists() and previous.exists():
+                    move_path(previous, dest)
+                raise
+            finally:
                 if backup.exists():
                     shutil.rmtree(backup)
-            else:
-                if dest.exists():
-                    dest.rmdir()
-                move_path(tmp, dest)
         else:
             target = output_dir
-            if target.exists():
-                shutil.rmtree(target)
+            require(target is not None, "Custom output requires an explicit destination")
+            require(not target.exists(), "Custom output destination already exists: " + str(target))
             move_path(tmp, target)
         return report
     finally:
-        if tmp_parent.exists():
-            shutil.rmtree(tmp_parent)
+        tmp_holder.cleanup()
 
 
 def main(argv=None) -> int:
@@ -1239,9 +1397,16 @@ def main(argv=None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.no_replace and args.output is None:
+            raise BuildError("Custom output requires an explicit --output destination")
+        output = args.output
+        replace = args.output is None and not args.no_replace
+        if output is not None:
+            output = validate_custom_destination(output)
+            replace = False
         report = build(
-            output_dir=args.output,
-            replace=not args.no_replace and args.output is None,
+            output_dir=output,
+            replace=replace,
             snapshot_dir=args.snapshot_dir,
         )
     except BuildError as err:

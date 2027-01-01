@@ -22,12 +22,15 @@ python3 tools/woce/check.py
 
 `--snapshot-dir` does the same job as `WOCE_SNAPSHOT_DIR`. If the page copies
 are absent, `build.py` stops with a message that explains how to point at them
-or refetch. `check.py` still validates the committed `data/woce` outputs, and
-skips the rebuild when the page copies are absent.
+or refetch. `check.py` always validates the committed `data/woce` outputs. The private
+rebuild is a separate step:
 
-`build.py` writes `data/woce/`. It does not fetch live sources. When page
-copies are present, `check.py` verifies them against `cruise_pages.sha256.json`
-and then rebuilds and compares output hashes.
+```
+python3 tools/woce/check.py --rebuild --snapshot-dir /path/to/cruise_pages
+```
+
+That rebuild verifies the page copies against `cruise_pages.sha256.json` and
+compares output hashes.
 
 ## Refresh sources
 

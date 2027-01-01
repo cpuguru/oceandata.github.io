@@ -1,26 +1,18 @@
 {
   "alias_collisions": {
     "alias_equals_other_expocode": 5,
-    "shared_aliases": 18
+    "shared_aliases": 19
   },
   "checks": {
     "email_hits": 0,
     "json_valid": true,
     "none_string_hits": 0,
-    "search_bytes": 1283650,
-    "search_gzip_bytes": 106259,
+    "search_bytes": 1328158,
+    "search_gzip_bytes": 108950,
     "search_gzip_under_150kb": true
   },
-  "count_difference_reasons": {
-    "high_confidence_vessel_links": "The original expected 601 high links came from an earlier match table. Doug White approved vessel_matches_final.csv and cruise_links_final.csv on December 31, 2026. High links now include the previously high set plus 341 verified upgrades, including Moana Wave to MV-0051. Probable BIOS links are counted separately."
-  },
-  "count_differences": [
-    {
-      "actual": 924,
-      "expected": 601,
-      "field": "high_confidence_vessel_links"
-    }
-  ],
+  "count_difference_reasons": {},
+  "count_differences": [],
   "counts": {
     "cruises": 1320,
     "era_1990_2002": 1146,
@@ -41,9 +33,10 @@
   },
   "expected_counts": {
     "cruises": 1320,
-    "high_confidence_vessel_links": 601,
+    "high_confidence_vessel_links": 924,
     "probable_vessel_links": 336,
     "tracks": 1210,
+    "unlinked_vessel": 60,
     "with_aliases": 1005,
     "with_dois": 180,
     "with_dvd_2002_hydrography": 289,
@@ -106,12 +99,13 @@
     "Nothing on the public site links to these files in milestone 1."
   ],
   "output_sha256": {
-    "alias_collisions.json": "4c8f82dff715ec63c1ab7acc90ff75c15d8498285033001bef77c03f581e630d",
-    "cruises.json": "65aef273bf0f9da95db2ac9202ff3d4485ade8770a93022a04eb0394a9557f14",
+    "alias_collisions.json": "82cc62ccec7a3550c324c2299bcdaf2c2c0fb954dda975597550f262f3393dbc",
+    "cruises.json": "8d55bf4b0e082fd3805520348f9f61f5fe631f7ceafc7722f3bcc8f482d51c49",
     "inventory_matches.json": "3e9eb4c7932540b6b19e11d9e513f746b43497d5c9716f169383ec856ddae067",
     "later_line_cruises.json": "41be6ba5df27cac7230513bdf4b223725ecad78466d8b966792ba5b3b112b98e",
     "parameters.json": "5b5822a8525e53befa37b22d85fad47c70d920a2d55706d174ceca93d46a0734",
-    "search.json": "edcc5cf848388b181dc90a9cd69a0e4108c5ce2307580320469e8af769710f61",
+    "quality_flags.json": "0afbffcd53472d223fccc01d7398f2d81fbdfc07468a850543f43e1bc182cdbe",
+    "search.json": "dfcb71ec74bd656fc2b82d494947763055a211f618ae8369a4af5fc843e2a62c",
     "tracks.json": "01304e00527a50baf46df562f9a20dd4f2c52efdeef32e80d91de58ea21f3771"
   },
   "pages": {
@@ -131,12 +125,12 @@
   },
   "sizes": {
     "alias_collisions.json": {
-      "bytes": 1930,
-      "gzip_bytes": 651
+      "bytes": 2603,
+      "gzip_bytes": 819
     },
     "cruises.json": {
-      "bytes": 2143283,
-      "gzip_bytes": 174837
+      "bytes": 2219189,
+      "gzip_bytes": 180312
     },
     "inventory_matches.json": {
       "bytes": 35782,
@@ -150,9 +144,13 @@
       "bytes": 2696884,
       "gzip_bytes": 236806
     },
+    "quality_flags.json": {
+      "bytes": 5603,
+      "gzip_bytes": 1136
+    },
     "search.json": {
-      "bytes": 1283650,
-      "gzip_bytes": 106259
+      "bytes": 1328158,
+      "gzip_bytes": 108950
     },
     "tracks.json": {
       "bytes": 1076610,

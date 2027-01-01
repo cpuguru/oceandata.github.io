@@ -34,7 +34,13 @@ from woce_common import (
     sha256_bytes,
     sha256_file,
     write_gzip,
+    write_text_lf,
+    load_cruise_page_fingerprints,
+    CRUISE_PAGE_FINGERPRINTS,
 )
+from urllib.parse import urlparse, quote
+import tempfile
+import shutil
 
 MAX_CONSECUTIVE_ERRORS = 5
 PAGE_INTERVAL_SEC = 1.0
@@ -70,43 +76,58 @@ class FetchError(Exception):
         self.body = body
 
 
-def robots_allows_cruise_pages(robots_text: str) -> tuple[bool, str]:
-    """Return whether /cruise/ and the cruise list API are allowed."""
-    ua_star = False
-    disallows = []
-    allows = []
-    applies = False
+def robots_groups(robots_text: str) -> dict:
+    groups = {}
+    current = []
     for raw_line in robots_text.splitlines():
         line = raw_line.split("#", 1)[0].strip()
-        if not line:
-            continue
-        if ":" not in line:
+        if not line or ":" not in line:
             continue
         key, value = line.split(":", 1)
         key = key.strip().lower()
         value = value.strip()
         if key == "user-agent":
-            applies = value == "*"
-            if applies:
-                ua_star = True
+            current = [value]
+            groups.setdefault(value, {"allow": [], "disallow": []})
             continue
-        if not applies:
+        if not current:
             continue
-        if key == "disallow":
-            disallows.append(value)
-        elif key == "allow":
-            allows.append(value)
-    blocked = []
-    for path in ("/cruise/", "/cruise/3175MB93", "/api/v1/cruise/all"):
-        for rule in disallows:
-            if rule and path.startswith(rule):
-                blocked.append({"path": path, "rule": rule})
-    note = (
-        "User-agent * Disallow is empty, so nothing is disallowed."
-        if ua_star and not any(disallows)
-        else "Parsed robots.txt rules for User-agent *."
-    )
-    return (not blocked), note if not blocked else f"Blocked paths: {blocked}"
+        for agent in current:
+            if key == "disallow":
+                groups[agent]["disallow"].append(value)
+            elif key == "allow":
+                groups[agent]["allow"].append(value)
+    return groups
+
+
+def robots_allows_url(robots_text: str, url: str, user_agent: str) -> bool:
+    groups = robots_groups(robots_text)
+    agent_token = user_agent.split("/", 1)[0]
+    rules = groups.get(agent_token) or groups.get("*") or {"allow": [], "disallow": []}
+    path = urlparse(url).path or "/"
+    best = None
+    decision = True
+    for kind, prefixes in (("allow", rules["allow"]), ("disallow", rules["disallow"])):
+        for prefix in prefixes:
+            if prefix == "":
+                continue
+            if path.startswith(prefix) and (best is None or len(prefix) > best):
+                best = len(prefix)
+                decision = kind == "allow"
+    return decision
+
+
+def robots_allows_cruise_pages(robots_text: str, urls: list[str] | None = None) -> tuple[bool, str]:
+    """Return whether the actual fetch URLs are allowed for this user agent."""
+    check_urls = urls or [
+        CCHDO_ROBOTS_URL,
+        CCHDO_LIST_URL,
+        "https://cchdo.ucsd.edu/cruise/3175MB93",
+    ]
+    blocked = [url for url in check_urls if not robots_allows_url(robots_text, url, USER_AGENT)]
+    if blocked:
+        return False, "Blocked URLs: " + ", ".join(blocked[:8])
+    return True, "robots.txt allows the requested URLs for this user agent."
 
 
 def record_source(manifest: dict, key: str, **fields) -> None:
@@ -115,7 +136,7 @@ def record_source(manifest: dict, key: str, **fields) -> None:
 
 def save_manifest(manifest: dict) -> None:
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)
-    (SNAPSHOTS / "manifest.json").write_text(dump_json(manifest, indent=2), encoding="utf-8")
+    write_text_lf(SNAPSHOTS / "manifest.json", dump_json(manifest, indent=2))
 
 
 def fetch_robots(manifest: dict, failures: list) -> str:
@@ -136,7 +157,7 @@ def fetch_robots(manifest: dict, failures: list) -> str:
     path = SNAPSHOTS / "cchdo_robots.txt"
     path.write_bytes(data)
     text = data.decode("utf-8", "replace")
-    allowed, note = robots_allows_cruise_pages(text)
+    allowed, note = robots_allows_cruise_pages(text, [CCHDO_LIST_URL, CCHDO_ROBOTS_URL])
     record_source(
         manifest,
         "cchdo_robots",
@@ -319,7 +340,7 @@ def write_cruise_page_fingerprints(page_records: list[dict], pages_dir: Path) ->
         ),
         "pages": pages,
     }
-    CRUISE_PAGE_FINGERPRINTS.write_text(dump_json(payload, indent=2), encoding="utf-8")
+    write_text_lf(CRUISE_PAGE_FINGERPRINTS, dump_json(payload, indent=2))
 
 
 def fetch_cruise_pages(
@@ -331,6 +352,11 @@ def fetch_cruise_pages(
 ) -> None:
     pages_dir = resolve_cruise_page_dir(snapshot_dir)
     pages_dir.mkdir(parents=True, exist_ok=True)
+    write_dir = pages_dir
+    staging_dir = None
+    if force:
+        staging_dir = Path(tempfile.mkdtemp(prefix=".woce-fetch-", dir=pages_dir.parent))
+        write_dir = staging_dir
     previous_pages = {
         item.get("expocode"): item
         for item in ((manifest.get("sources") or {}).get("cchdo_cruise_pages") or {}).get("pages") or []
@@ -342,9 +368,17 @@ def fetch_cruise_pages(
     cached = 0
     last_request = 0.0
     for expocode in expocodes:
-        path = pages_dir / page_snapshot_name(expocode)
+        path = write_dir / page_snapshot_name(expocode)
+        cached_path = pages_dir / page_snapshot_name(expocode)
         url = CCHDO_CRUISE_URL.format(expocode=expocode)
-        if path.exists() and not force:
+        if cached_path.exists() and not force:
+            path = cached_path
+            digest = sha256_bytes(path.read_bytes())
+            expected = None
+            if CRUISE_PAGE_FINGERPRINTS.exists():
+                expected = (load_cruise_page_fingerprints().get("pages") or {}).get(expocode, {}).get("sha256")
+            if expected and digest != expected:
+                raise SystemExit(f"Cached cruise page {expocode} does not match the committed fingerprint")
             cached += 1
             previous = dict(previous_pages.get(expocode) or {})
             previous.update(
@@ -353,12 +387,14 @@ def fetch_cruise_pages(
                     "url": url,
                     "cached": True,
                     "snapshot": f"cruise_pages/{path.name}",
-                    "snapshot_sha256": sha256_bytes(path.read_bytes()),
+                    "snapshot_sha256": digest,
                     "status": previous.get("status") or 200,
                 }
             )
             page_records.append(previous)
             continue
+        if not robots_allows_url((SNAPSHOTS / "cchdo_robots.txt").read_text(encoding="utf-8"), url, USER_AGENT):
+            raise SystemExit("robots.txt disallows " + url)
         wait = PAGE_INTERVAL_SEC - (time.monotonic() - last_request)
         if last_request and wait > 0:
             time.sleep(wait)
@@ -458,7 +494,24 @@ def fetch_cruise_pages(
         user_agent=USER_AGENT,
         interval_seconds=PAGE_INTERVAL_SEC,
     )
-    write_cruise_page_fingerprints(page_records, pages_dir)
+    failed = [p for p in page_records if p.get("error")]
+    names = [page_snapshot_name(code) for code in expocodes]
+    if len(names) != len(set(names)):
+        raise SystemExit("Two expocodes normalize to the same cruise page file name")
+    complete = (
+        not failed
+        and len(page_records) == len(expocodes)
+        and all((write_dir / page_snapshot_name(code)).exists() for code in expocodes)
+    )
+    if complete and not manifest.get("partial_run"):
+        if staging_dir is not None:
+            for code in expocodes:
+                shutil.move(str(write_dir / page_snapshot_name(code)), str(pages_dir / page_snapshot_name(code)))
+        write_cruise_page_fingerprints(page_records, pages_dir)
+    else:
+        manifest["fingerprint_promoted"] = False
+    if staging_dir is not None and staging_dir.exists():
+        shutil.rmtree(staging_dir)
 
 
 def main(argv=None) -> int:
@@ -474,10 +527,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)
+    previous_manifest_text = None
+    if (SNAPSHOTS / "manifest.json").exists():
+        previous_manifest_text = (SNAPSHOTS / "manifest.json").read_text(encoding="utf-8")
     manifest = {"started_at": utc_now(), "user_agent": USER_AGENT, "sources": {}, "failures": []}
-    if (SNAPSHOTS / "manifest.json").exists() and not args.force:
+    if previous_manifest_text and not args.force:
         try:
-            previous = json.loads((SNAPSHOTS / "manifest.json").read_text(encoding="utf-8"))
+            previous = json.loads(previous_manifest_text)
             manifest["sources"] = previous.get("sources") or {}
         except json.JSONDecodeError:
             pass
@@ -495,10 +551,19 @@ def main(argv=None) -> int:
     expocodes = [c["expocode"] for c in selected]
     if args.limit_pages:
         expocodes = expocodes[: args.limit_pages]
+        manifest["partial_run"] = True
     if not args.skip_pages:
         fetch_cruise_pages(manifest, failures, expocodes, args.force, snapshot_dir=args.snapshot_dir)
     manifest["finished_at"] = utc_now()
-    save_manifest(manifest)
+    if manifest.get("partial_run") or manifest.get("fingerprint_promoted") is False:
+        staging = SNAPSHOTS / ".partial-fetch"
+        staging.mkdir(parents=True, exist_ok=True)
+        write_text_lf(staging / "manifest.json", dump_json(manifest, indent=2))
+        if previous_manifest_text is not None:
+            write_text_lf(SNAPSHOTS / "manifest.json", previous_manifest_text)
+        print("Partial or failed fetch did not replace the production manifest or fingerprints.")
+    else:
+        save_manifest(manifest)
     print(json.dumps({"selected": rule, "failures": len(failures)}, indent=2))
     return 0
 

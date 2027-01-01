@@ -99,6 +99,15 @@ def dump_json(obj, *, indent=None) -> str:
     return json.dumps(obj, ensure_ascii=False, allow_nan=False, indent=indent, sort_keys=True) + "\n"
 
 
+def write_text_lf(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def alias_key(value: str) -> str:
+    return str(value or "").strip().casefold()
+
+
 def load_json_path(path: Path):
     return json.loads(read_maybe_gzip(path).decode("utf-8"))
 
@@ -362,13 +371,33 @@ def load_cruise_page_fingerprints(path: Path = CRUISE_PAGE_FINGERPRINTS) -> dict
     return data
 
 
-def verify_cruise_page_copies(page_dir: Path, fingerprints: dict | None = None) -> None:
+def verify_cruise_page_copies(
+    page_dir: Path,
+    fingerprints: dict | None = None,
+    selected_expocodes: list[str] | None = None,
+) -> None:
     fingerprints = fingerprints or load_cruise_page_fingerprints()
     pages = fingerprints["pages"]
+    if selected_expocodes is not None:
+        selected = list(selected_expocodes)
+        if len(selected) != len(set(selected)):
+            raise RuntimeError("Selected expocodes are not unique")
+        if set(pages) != set(selected):
+            missing_keys = sorted(set(selected) - set(pages))
+            extra_keys = sorted(set(pages) - set(selected))
+            raise RuntimeError(
+                "Fingerprint keys do not match the selected cruise set: "
+                f"missing {missing_keys[:8]}, extra {extra_keys[:8]}"
+            )
+    names = []
     missing = []
     mismatched = []
     for expocode, meta in pages.items():
-        path = page_dir / meta["file"]
+        expected_name = page_snapshot_name(expocode)
+        if meta.get("file") != expected_name:
+            raise RuntimeError(f"Non-canonical fingerprint file name for {expocode}: {meta.get('file')}")
+        names.append(expected_name)
+        path = page_dir / expected_name
         if not path.exists():
             missing.append(expocode)
             continue
@@ -376,8 +405,10 @@ def verify_cruise_page_copies(page_dir: Path, fingerprints: dict | None = None) 
         digest = sha256_bytes(data)
         if len(data) != meta["bytes"] or digest != meta["sha256"]:
             mismatched.append(expocode)
+    if len(names) != len(set(names)):
+        raise RuntimeError("Two expocodes normalize to the same cruise page file name")
     extra = sorted(
-        p.name for p in page_dir.glob("*.html.gz") if p.name not in {m["file"] for m in pages.values()}
+        p.name for p in page_dir.glob("*.html.gz") if p.name not in set(names)
     )
     if missing or mismatched or extra:
         raise RuntimeError(

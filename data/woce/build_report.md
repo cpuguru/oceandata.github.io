@@ -36,8 +36,7 @@ CCHDO cruises with no start date left out: 48.
 
 ## Expected count comparison
 
-- high_confidence_vessel_links: expected 601, actual 924.
-  Reason: The original expected 601 high links came from an earlier match table. Doug White approved vessel_matches_final.csv and cruise_links_final.csv on December 31, 2026. High links now include the previously high set plus 341 verified upgrades, including Moana Wave to MV-0051. Probable BIOS links are counted separately.
+All expected counts matched.
 
 ## Sources
 
@@ -109,12 +108,13 @@ CCHDO cruises with no start date left out: 48.
 
 ## Sizes
 
-- alias_collisions.json: 1930 bytes uncompressed, 651 bytes gzip
-- cruises.json: 2143283 bytes uncompressed, 174837 bytes gzip
+- alias_collisions.json: 2603 bytes uncompressed, 819 bytes gzip
+- cruises.json: 2219189 bytes uncompressed, 180312 bytes gzip
 - inventory_matches.json: 35782 bytes uncompressed, 3554 bytes gzip
 - later_line_cruises.json: 80301 bytes uncompressed, 8046 bytes gzip
 - parameters.json: 2696884 bytes uncompressed, 236806 bytes gzip
-- search.json: 1283650 bytes uncompressed, 106259 bytes gzip
+- quality_flags.json: 5603 bytes uncompressed, 1136 bytes gzip
+- search.json: 1328158 bytes uncompressed, 108950 bytes gzip
 - tracks.json: 1076610 bytes uncompressed, 354531 bytes gzip
 
 ## Checks
