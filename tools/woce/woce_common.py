@@ -6,12 +6,15 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = Path(__file__).resolve().parent
 SNAPSHOTS = TOOLS / "snapshots"
+DEFAULT_CRUISE_PAGE_DIR = SNAPSHOTS / "cruise_pages"
+CRUISE_PAGE_FINGERPRINTS = SNAPSHOTS / "cruise_pages.sha256.json"
 DATA_OUT = ROOT / "data" / "woce"
 VESSEL_MATCHES = TOOLS / "vessel_matches_final.csv"
 CRUISE_LINKS = TOOLS / "cruise_links_final.csv"
@@ -320,6 +323,67 @@ def resolve_vessel(cruise: dict, matches: list[dict], cruise_links: dict[str, di
 def page_snapshot_name(expocode: str) -> str:
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", expocode)
     return f"{safe}.html.gz"
+
+
+MISSING_PAGE_COPIES = (
+    "CCHDO cruise page copies are not in this repository. "
+    "Set WOCE_SNAPSHOT_DIR or pass --snapshot-dir to the private folder that holds "
+    "the .html.gz page copies, or run python3 tools/woce/fetch.py to refetch them "
+    "politely after checking robots.txt."
+)
+
+
+def resolve_cruise_page_dir(explicit: str | Path | None = None) -> Path:
+    if explicit:
+        path = Path(explicit)
+    elif os.environ.get("WOCE_SNAPSHOT_DIR"):
+        path = Path(os.environ["WOCE_SNAPSHOT_DIR"])
+    else:
+        path = DEFAULT_CRUISE_PAGE_DIR
+    if path.is_dir() and path.name != "cruise_pages" and (path / "cruise_pages").is_dir():
+        return path / "cruise_pages"
+    return path
+
+
+def cruise_page_copies_available(page_dir: Path | None = None) -> bool:
+    folder = page_dir or resolve_cruise_page_dir()
+    if not folder.is_dir():
+        return False
+    return any(folder.glob("*.html.gz"))
+
+
+def load_cruise_page_fingerprints(path: Path = CRUISE_PAGE_FINGERPRINTS) -> dict:
+    if not path.exists():
+        raise RuntimeError(f"Missing cruise page fingerprint list: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    pages = data.get("pages")
+    if not isinstance(pages, dict) or not pages:
+        raise RuntimeError("cruise_pages.sha256.json has no pages object")
+    return data
+
+
+def verify_cruise_page_copies(page_dir: Path, fingerprints: dict | None = None) -> None:
+    fingerprints = fingerprints or load_cruise_page_fingerprints()
+    pages = fingerprints["pages"]
+    missing = []
+    mismatched = []
+    for expocode, meta in pages.items():
+        path = page_dir / meta["file"]
+        if not path.exists():
+            missing.append(expocode)
+            continue
+        data = path.read_bytes()
+        digest = sha256_bytes(data)
+        if len(data) != meta["bytes"] or digest != meta["sha256"]:
+            mismatched.append(expocode)
+    extra = sorted(
+        p.name for p in page_dir.glob("*.html.gz") if p.name not in {m["file"] for m in pages.values()}
+    )
+    if missing or mismatched or extra:
+        raise RuntimeError(
+            "Cruise page copies do not match cruise_pages.sha256.json: "
+            f"missing {missing[:8]}, mismatched {mismatched[:8]}, extra {extra[:8]}"
+        )
 
 
 def find_emails(text: str) -> list[str]:

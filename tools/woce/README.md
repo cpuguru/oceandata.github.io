@@ -8,14 +8,26 @@ Do not create a `woce/` folder. On the live site, `/woce` already serves
 
 ## Rebuild from saved snapshots
 
+The committed files in `tools/woce/snapshots/` are the CCHDO cruise list,
+robots.txt, NOAA inventory, and `cruise_pages.sha256.json`. The 1,320 CCHDO
+cruise page copies are kept privately and are not stored in this repository.
+
+Point the build at those page copies:
+
 ```
+export WOCE_SNAPSHOT_DIR=/path/to/cruise_pages
 python3 tools/woce/build.py
 python3 tools/woce/check.py
 ```
 
-`build.py` reads `tools/woce/snapshots/` and writes `data/woce/`. It does not
-fetch live sources. `check.py` rebuilds from the same snapshots and compares
-output hashes.
+`--snapshot-dir` does the same job as `WOCE_SNAPSHOT_DIR`. If the page copies
+are absent, `build.py` stops with a message that explains how to point at them
+or refetch. `check.py` still validates the committed `data/woce` outputs, and
+skips the rebuild when the page copies are absent.
+
+`build.py` writes `data/woce/`. It does not fetch live sources. When page
+copies are present, `check.py` verifies them against `cruise_pages.sha256.json`
+and then rebuilds and compares output hashes.
 
 ## Refresh sources
 
@@ -31,7 +43,9 @@ python3 tools/woce/check.py
 once, the NOAA 2002 DVD hydrography inventory, and each selected public CCHDO
 cruise page. Cruise pages are read one at a time, no faster than one per
 second, with a clear user agent. Cached snapshots are reused. HTTP 429 or
-repeated errors stop the run.
+repeated errors stop the run. Refetched page copies are written to
+`tools/woce/snapshots/cruise_pages/` unless `WOCE_SNAPSHOT_DIR` or
+`--snapshot-dir` names another folder. That folder is gitignored.
 
 Saved CCHDO snapshots redact email addresses. The original live SHA-256 values
 are recorded in the snapshot manifest and the build report.

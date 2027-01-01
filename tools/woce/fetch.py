@@ -21,6 +21,7 @@ from woce_common import (
     CCHDO_LIST_URL,
     CCHDO_ROBOTS_URL,
     NOAA_INVENTORY_URL,
+    CRUISE_PAGE_FINGERPRINTS,
     SNAPSHOTS,
     USER_AGENT,
     dump_json,
@@ -28,8 +29,10 @@ from woce_common import (
     page_snapshot_name,
     redact_emails,
     redact_emails_in_obj,
+    resolve_cruise_page_dir,
     select_cruises,
     sha256_bytes,
+    sha256_file,
     write_gzip,
 )
 
@@ -292,8 +295,41 @@ def fetch_inventory(manifest: dict, failures: list, force: bool) -> None:
     raise SystemExit(f"NOAA inventory fetch failed after retries: {last_error}")
 
 
-def fetch_cruise_pages(manifest: dict, failures: list, expocodes: list[str], force: bool) -> None:
-    pages_dir = SNAPSHOTS / "cruise_pages"
+def write_cruise_page_fingerprints(page_records: list[dict], pages_dir: Path) -> None:
+    pages = {}
+    for record in page_records:
+        expocode = record.get("expocode")
+        if not expocode or record.get("error"):
+            continue
+        name = page_snapshot_name(expocode)
+        path = pages_dir / name
+        if not path.exists():
+            continue
+        pages[expocode] = {
+            "file": name,
+            "bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+            "url": record.get("url"),
+            "fetched_at": record.get("retrieved_at"),
+        }
+    payload = {
+        "note": (
+            "Fingerprint list for the private CCHDO cruise page copies. "
+            "The page files themselves are not stored in this repository."
+        ),
+        "pages": pages,
+    }
+    CRUISE_PAGE_FINGERPRINTS.write_text(dump_json(payload, indent=2), encoding="utf-8")
+
+
+def fetch_cruise_pages(
+    manifest: dict,
+    failures: list,
+    expocodes: list[str],
+    force: bool,
+    snapshot_dir: Path | None = None,
+) -> None:
+    pages_dir = resolve_cruise_page_dir(snapshot_dir)
     pages_dir.mkdir(parents=True, exist_ok=True)
     previous_pages = {
         item.get("expocode"): item
@@ -422,6 +458,7 @@ def fetch_cruise_pages(manifest: dict, failures: list, expocodes: list[str], for
         user_agent=USER_AGENT,
         interval_seconds=PAGE_INTERVAL_SEC,
     )
+    write_cruise_page_fingerprints(page_records, pages_dir)
 
 
 def main(argv=None) -> int:
@@ -429,6 +466,11 @@ def main(argv=None) -> int:
     parser.add_argument("--force", action="store_true", help="Refetch even if snapshots exist")
     parser.add_argument("--skip-pages", action="store_true", help="Fetch list sources only")
     parser.add_argument("--limit-pages", type=int, default=0, help="Fetch only the first N cruise pages")
+    parser.add_argument(
+        "--snapshot-dir",
+        type=Path,
+        help="Folder for private CCHDO cruise page copies, or a parent that contains cruise_pages/",
+    )
     args = parser.parse_args(argv)
 
     SNAPSHOTS.mkdir(parents=True, exist_ok=True)
@@ -454,7 +496,7 @@ def main(argv=None) -> int:
     if args.limit_pages:
         expocodes = expocodes[: args.limit_pages]
     if not args.skip_pages:
-        fetch_cruise_pages(manifest, failures, expocodes, args.force)
+        fetch_cruise_pages(manifest, failures, expocodes, args.force, snapshot_dir=args.snapshot_dir)
     manifest["finished_at"] = utc_now()
     save_manifest(manifest)
     print(json.dumps({"selected": rule, "failures": len(failures)}, indent=2))

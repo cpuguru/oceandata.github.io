@@ -11,10 +11,10 @@ import argparse
 import gzip
 import json
 import math
+import os
 import re
 import shutil
 import sys
-import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
@@ -29,11 +29,16 @@ from woce_common import (
     blank_to_none,
     dump_json,
     find_emails,
+    CRUISE_PAGE_FINGERPRINTS,
+    MISSING_PAGE_COPIES,
     MUST_STAY_UNLINKED,
+    cruise_page_copies_available,
     lines_of,
     load_cruise_links,
+    load_cruise_page_fingerprints,
     load_json_path,
     load_vessel_matches,
+    resolve_cruise_page_dir,
     resolve_vessel,
     page_snapshot_name,
     programs_of,
@@ -41,7 +46,10 @@ from woce_common import (
     select_cruises,
     sha256_file,
     ship_code_of,
+    verify_cruise_page_copies,
 )
+
+PAGE_DIR = resolve_cruise_page_dir()
 
 JSONLD_RE = re.compile(
     r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -439,11 +447,22 @@ def doi_records(cruise):
 
 
 def load_page(expocode: str):
-    path = SNAPSHOTS / "cruise_pages" / page_snapshot_name(expocode)
+    path = PAGE_DIR / page_snapshot_name(expocode)
     if not path.exists():
         return None, path
     html = read_maybe_gzip(path).decode("utf-8", "replace")
     return html, path
+
+
+def require_cruise_page_copies(page_dir: Path | None = None) -> Path:
+    folder = page_dir or PAGE_DIR
+    if not cruise_page_copies_available(folder):
+        raise BuildError(MISSING_PAGE_COPIES + f" Looked in {folder}.")
+    try:
+        verify_cruise_page_copies(folder, load_cruise_page_fingerprints())
+    except RuntimeError as err:
+        raise BuildError(str(err)) from err
+    return folder
 
 
 def build_records(raw, selected, rule, matches_table, inventory_attached, inventory_matches, page_failures):
@@ -940,7 +959,14 @@ def load_manifest():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build(output_dir: Path | None = None, replace: bool = True):
+def move_path(src: Path, dest: Path) -> None:
+    shutil.move(str(src), str(dest))
+
+
+def build(output_dir: Path | None = None, replace: bool = True, snapshot_dir: Path | None = None):
+    global PAGE_DIR
+    PAGE_DIR = resolve_cruise_page_dir(snapshot_dir)
+    require_cruise_page_copies(PAGE_DIR)
     manifest = load_manifest()
     raw = load_json_path(SNAPSHOTS / "cchdo_cruise_all.json.gz")
     inventory_text = read_maybe_gzip(SNAPSHOTS / "whp_inventory.txt.gz").decode("latin1")
@@ -1066,7 +1092,14 @@ def build(output_dir: Path | None = None, replace: bool = True):
     if unparsed_pages:
         notes.append("Unparsed cruise pages: " + ", ".join(unparsed_pages[:20]))
 
-    tmp_parent = Path(tempfile.mkdtemp(prefix="woce-build-"))
+    comparison_dir = output_dir or DATA_OUT
+    comparison_dir.parent.mkdir(parents=True, exist_ok=True)
+    tmp_parent = Path(
+        comparison_dir.parent / f".woce-build-{os.getpid()}"
+    )
+    if tmp_parent.exists():
+        shutil.rmtree(tmp_parent)
+    tmp_parent.mkdir(parents=True, exist_ok=False)
     tmp = tmp_parent / "out"
     try:
         files = {
@@ -1136,7 +1169,6 @@ def build(output_dir: Path | None = None, replace: bool = True):
             "notes": notes,
             "snapshot_manifest_sha256": sha256_file(SNAPSHOTS / "manifest.json"),
         }
-        comparison_dir = output_dir or DATA_OUT
         compare_previous(comparison_dir, counts, rows)
         report_md = render_report_md(report)
         (tmp / "build_report.json").write_text(dump_json(report, indent=2), encoding="utf-8")
@@ -1167,29 +1199,29 @@ def build(output_dir: Path | None = None, replace: bool = True):
             dest.parent.mkdir(parents=True, exist_ok=True)
             if dest.exists() and any(dest.iterdir()):
                 if previous.exists():
-                    previous.rename(backup)
+                    move_path(previous, backup)
                 try:
                     if previous.exists():
                         shutil.rmtree(previous)
-                    dest.rename(previous)
-                    tmp.rename(dest)
+                    move_path(dest, previous)
+                    move_path(tmp, dest)
                 except Exception:
                     if not dest.exists() and previous.exists():
-                        previous.rename(dest)
+                        move_path(previous, dest)
                     if backup.exists() and not previous.exists():
-                        backup.rename(previous)
+                        move_path(backup, previous)
                     raise
                 if backup.exists():
                     shutil.rmtree(backup)
             else:
                 if dest.exists():
                     dest.rmdir()
-                tmp.rename(dest)
+                move_path(tmp, dest)
         else:
             target = output_dir
             if target.exists():
                 shutil.rmtree(target)
-            tmp.rename(target)
+            move_path(tmp, target)
         return report
     finally:
         if tmp_parent.exists():
@@ -1200,9 +1232,18 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write here instead of data/woce")
     parser.add_argument("--no-replace", action="store_true", help="Do not replace data/woce")
+    parser.add_argument(
+        "--snapshot-dir",
+        type=Path,
+        help="Folder of private CCHDO cruise page copies, or a parent that contains cruise_pages/",
+    )
     args = parser.parse_args(argv)
     try:
-        report = build(output_dir=args.output, replace=not args.no_replace and args.output is None)
+        report = build(
+            output_dir=args.output,
+            replace=not args.no_replace and args.output is None,
+            snapshot_dir=args.snapshot_dir,
+        )
     except BuildError as err:
         print(f"BUILD STOPPED: {err}", file=sys.stderr)
         return 1
