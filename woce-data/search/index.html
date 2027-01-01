@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search WOCE and successor hydrographic cruises by code, line, ship, dates, region, parameter, and pressure, then open CCHDO or NCEI.">
+  <meta name="author" content="Doug White">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Search WOCE cruises | oceandata.org</title>
+  <link rel="canonical" href="https://www.oceandata.org/woce-data/search/">
+  <meta property="og:site_name" content="oceandata.org">
+  <meta property="og:title" content="Search WOCE cruises | oceandata.org">
+  <meta property="og:description" content="Search WOCE and successor hydrographic cruises by code, line, ship, dates, region, parameter, and pressure, then open CCHDO or NCEI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.oceandata.org/woce-data/search/">
+  <meta property="og:image" content="https://www.oceandata.org/og.png">
+  <meta property="og:image:alt" content="Dark card with the heading Ocean data, in the open. and the line An independent home for ocean data work.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/woce-data/woce-data.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#102838"/>
+            <path d="M3 13c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#ffc3b3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 20.5c2.6-3.2 4.6-3.2 7.2 0s4.6 3.2 7.2 0 4.6-3.2 7.2 0 3.2 2.2 4.4 2.2" fill="none" stroke="#9cf6e4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          oceandata.org
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav-menu">
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" id="history-menu" data-bs-toggle="dropdown" aria-expanded="false">History</button>
+              <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="history-menu">
+                <li><a class="dropdown-item" href="/history.html">History overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
+                <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
+                <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
+                <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>
+                <li><a class="dropdown-item" href="/coare.html">TOGA COARE</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="/people.html">People</a></li>
+            <li class="nav-item"><a class="nav-link" href="/data.html">Data releases</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <nav class="woce-section-nav" aria-label="WOCE data section">
+    <div class="container">
+      <ul>
+        <li><a href="/woce-data/search/" aria-current="page">Find a cruise</a></li>
+        <li><a href="/woce.html">The WOCE story</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <header class="page-mast">
+      <div class="container">
+        <p class="kicker"><a href="/woce-data/">WOCE data</a></p>
+        <h1>Search cruises</h1>
+        <p class="lede">Results update when you press Search. Choices within a facet widen the search. Choices between facets narrow it. Unknown is never shown as none. Pressure is pressure in dbar, not depth.</p>
+      </div>
+    </header>
+    <div class="container section">
+      <noscript>
+        <div class="noscript-box">
+          <p>Search needs JavaScript to read the local cruise index. You can still open current cruise files at <a href="https://cchdo.ucsd.edu/">CCHDO</a> and the 2002 release at <a href="https://www.ncei.noaa.gov/archive/accession/0000841">NCEI accession 0000841</a>. The compact index is <a href="/data/woce/search.json">search.json</a>.</p>
+        </div>
+      </noscript>
+      <p id="search-status" class="facet-note" role="status" aria-live="polite">Loading the cruise index.</p>
+      <p class="facet-note"><span id="nopos-count">110</span> cruises have no positions. They stay in the index and can be shown when a region filter is on.</p>
+      <div class="search-actions mobile-only">
+        <button class="woce-btn filters-toggle" type="button" id="toggle-filters" aria-expanded="false" aria-controls="search-form">Filters</button>
+      </div>
+      <div class="woce-search-layout">
+        <form id="search-form" class="woce-filters woce-panel" action="/woce-data/search/" method="get">
+          <fieldset>
+            <legend>Code, ship, line, or scientist</legend>
+            <label for="q">Expocode, alias, line, ship, or scientist</label>
+            <input id="q" name="q" type="search" autocomplete="off">
+            <label for="ship">Ship name or code</label>
+            <input id="ship" name="ship" type="text" autocomplete="off">
+            <label for="line">WOCE line</label>
+            <input id="line" name="line" type="text" autocomplete="off">
+            <label for="scientist">Chief scientist name contains</label>
+            <input id="scientist" name="scientist" type="text" autocomplete="off">
+          </fieldset>
+          <fieldset>
+            <legend>Program</legend>
+            <p class="facet-note">Tagged WOCE is separate from cruises that started in 1990 to 2002.</p>
+            <label class="choice"><input type="checkbox" name="program" value="WOCE"> WOCE</label>
+            <label class="choice"><input type="checkbox" name="program" value="GO-SHIP"> GO-SHIP</label>
+            <label class="choice"><input type="checkbox" name="program" value="CLIVAR"> CLIVAR</label>
+            <label class="choice"><input type="checkbox" name="program" value="BATS"> BATS</label>
+            <label class="choice"><input type="checkbox" name="program" value="HOT"> HOT</label>
+            <label class="choice"><input type="checkbox" name="program" value="Hydrostation S"> Hydrostation S</label>
+            <label for="era">Program era</label>
+            <select id="era" name="era">
+              <option value="">Any era</option>
+              <option value="woce-tagged">Tagged WOCE</option>
+              <option value="1990-2002">Started 1990 to 2002</option>
+              <option value="later">Later repeat hydrography</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Dates</legend>
+            <p class="facet-note">Dates are inclusive.</p>
+            <label for="start">Start date</label>
+            <input id="start" name="start" type="date">
+            <label for="end">End date</label>
+            <input id="end" name="end" type="date">
+            <label for="decade">Decade shortcut</label>
+            <select id="decade" name="decade">
+              <option value="">Any decade</option>
+              <option value="1990">1990s</option>
+              <option value="2000">2000s</option>
+              <option value="2010">2010s</option>
+              <option value="2020">2020s</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Region</legend>
+            <p class="facet-note">A box may cross the date line. Enter west greater than east for that case. Matches are marked as position in box or extent overlaps.</p>
+            <label for="region">Named region</label>
+            <select id="region" name="region">
+              <option value="">Any region</option>
+              <option value="north-atlantic">North Atlantic</option>
+              <option value="south-atlantic">South Atlantic</option>
+              <option value="north-pacific">North Pacific</option>
+              <option value="south-pacific">South Pacific</option>
+              <option value="indian">Indian Ocean</option>
+              <option value="southern">Southern Ocean</option>
+              <option value="arctic">Arctic Ocean</option>
+              <option value="mediterranean">Mediterranean Sea</option>
+              <option value="date-line-pacific">Pacific date line box</option>
+            </select>
+            <div class="coord-grid">
+              <div>
+                <label for="west">West longitude</label>
+                <input id="west" name="west" type="number" step="any" min="-180" max="180">
+              </div>
+              <div>
+                <label for="east">East longitude</label>
+                <input id="east" name="east" type="number" step="any" min="-180" max="180">
+              </div>
+              <div>
+                <label for="south">South latitude</label>
+                <input id="south" name="south" type="number" step="any" min="-90" max="90">
+              </div>
+              <div>
+                <label for="north">North latitude</label>
+                <input id="north" name="north" type="number" step="any" min="-90" max="90">
+              </div>
+            </div>
+            <label class="choice"><input id="nopos" name="nopos" type="checkbox" value="1"> Show cruises without positions</label>
+          </fieldset>
+          <fieldset>
+            <legend>Data type and parameters</legend>
+            <p class="facet-note">Bottle and CTD stay apart. Parameter choices within this facet widen the search.</p>
+            <label class="choice"><input type="checkbox" name="dtype" value="bottle"> Bottle</label>
+            <label class="choice"><input type="checkbox" name="dtype" value="ctd"> CTD</label>
+            <label for="param_side">Parameter side</label>
+            <select id="param_side" name="param_side">
+              <option value="either">Bottle or CTD</option>
+              <option value="bottle">Bottle only</option>
+              <option value="ctd">CTD only</option>
+            </select>
+            <label class="choice"><input type="checkbox" name="parameter" value="temperature"> Temperature</label>
+            <label class="choice"><input type="checkbox" name="parameter" value="salinity"> Salinity</label>
+            <label class="choice"><input type="checkbox" name="parameter" value="oxygen"> Oxygen</label>
+            <label class="choice"><input type="checkbox" name="parameter" value="nutrients"> Nutrients</label>
+            <label class="choice"><input type="checkbox" name="parameter" value="cfcs"> CFCs</label>
+            <label class="choice"><input type="checkbox" name="parameter" value="carbon"> Carbon</label>
+          </fieldset>
+          <fieldset>
+            <legend>Pressure</legend>
+            <p class="facet-note">Pressure range in dbar. This is pressure, not depth, and it is never converted.</p>
+            <label for="pmin">Minimum pressure (dbar)</label>
+            <input id="pmin" name="pmin" type="number" step="any">
+            <label for="pmax">Maximum pressure (dbar)</label>
+            <input id="pmax" name="pmax" type="number" step="any">
+          </fieldset>
+          <fieldset>
+            <legend>Time series</legend>
+            <p class="facet-note">Bermuda and Hawaii time series cruises are grouped in the results unless you expand them.</p>
+            <label class="choice"><input type="checkbox" name="series" value="bermuda"> Bermuda time series</label>
+            <label class="choice"><input type="checkbox" name="series" value="hawaii"> Hawaii time series</label>
+            <label class="choice"><input id="expand" name="expand" type="checkbox" value="1"> Expand time series rows</label>
+          </fieldset>
+          <div class="search-actions">
+            <button class="woce-btn woce-btn-primary" type="submit">Search</button>
+            <button class="woce-btn" type="button" id="show-results">Show results</button>
+          </div>
+        </form>
+        <div class="results-column">
+          <div class="export-row">
+            <button class="woce-btn" type="button" id="copy-link">Copy link to this search</button>
+            <button class="woce-btn" type="button" id="export-csv">Export CSV</button>
+            <button class="woce-btn" type="button" id="export-urls">Export CCHDO URLs</button>
+            <button class="woce-btn" type="button" id="open-map" aria-expanded="false" aria-controls="map-panel">Show map</button>
+          </div>
+          <div id="alias-choice" class="woce-panel" hidden></div>
+          <div id="empty-explain" class="woce-panel" hidden></div>
+          <a class="skip-map" href="#results-heading">Skip map</a>
+          <section id="map-panel" class="woce-panel" hidden>
+            <h2>Cruise map</h2>
+            <p id="map-status" class="facet-note">The map uses a local coastline and self-hosted Leaflet. It loads tracks only after you open it. On a phone, open the map before drawing a box.</p>
+            <div id="map" role="application" aria-label="Cruise tracks on a local coastline"></div>
+          </section>
+          <h2 id="results-heading" tabindex="-1">Results</h2>
+          <div class="results-table-wrap">
+            <table class="results-table">
+              <caption>Matching cruises. Quality flags are warnings. Records stay visible.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Expocode</th>
+                  <th scope="col">Aliases</th>
+                  <th scope="col">Ship</th>
+                  <th scope="col">Dates</th>
+                  <th scope="col">Line</th>
+                  <th scope="col">Program</th>
+                  <th scope="col">Files and notes</th>
+                </tr>
+              </thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+          <div id="result-cards" class="result-cards"></div>
+        </div>
+      </div>
+      <p class="index-foot">Index of 1,320 cruises from the 1 January 2027 snapshot. Current files: CCHDO. 2002 release: NCEI accession 0000841. Map library: Leaflet 1.9.4, BSD 2-Clause, self-hosted. Coastline: Natural Earth 110m land, public domain.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-md-7">
+          <p class="footer-brand">oceandata.org</p>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/history.html">History</a></li>
+            <li><a href="/people.html">People</a></li>
+            <li><a href="/data.html">Data releases</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <p>Ocean data work by Doug White of <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
+        <div class="col-md-5">
+          <p class="footer-meta"><a href="mailto:info@oceandata.org">info@oceandata.org</a></p>
+          <p class="footer-meta"><a href="https://paypal.me/theCPUGuru" target="_blank" rel="noopener">Support this work (PayPal)<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/js/site.js"></script>
+  <script src="/woce-data/search-engine.js"></script>
+  <script src="/woce-data/search.js"></script>
+</body>
+</html>
