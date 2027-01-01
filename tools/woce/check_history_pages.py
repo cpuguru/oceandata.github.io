@@ -136,8 +136,12 @@ def main() -> int:
     ):
         if name not in wist:
             fail(f"WIST page missing poster author {name}")
-    if "designed and developed WIST" not in wist:
+    if "I designed and developed WIST and its backend" not in wist:
         fail("WIST page missing Doug White role")
+    if "I asked Conlon" not in wist or "I wrote that Conlon" not in wist:
+        fail("WIST page is not in Doug's first person")
+    if "White asked Conlon" in wist or "White wrote" in wist:
+        fail("WIST page still uses third person for Doug")
     if "wiring in the searches" not in wist:
         fail("WIST page missing intern role")
     if "About box" not in wist:
@@ -232,8 +236,11 @@ def main() -> int:
 
     if (ROOT / "woce.html").exists():
         woce = (ROOT / "woce.html").read_text(encoding="utf-8")
-        if "/woce-data/" in woce:
-            fail("woce.html was changed to link to the new section")
+        if 'href="/woce-data/">WOCE data</a>' not in woce:
+            fail("woce.html menu is missing the WOCE data entry")
+        story = woce.split("</header>", 1)[-1]
+        if "/woce-data/" in story:
+            fail("woce.html story body was changed to link to the new section")
 
     binary_hits = []
     for path in SITE.rglob("*"):

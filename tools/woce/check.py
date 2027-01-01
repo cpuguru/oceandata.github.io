@@ -17,6 +17,7 @@ from woce_common import (
     MISSING_PAGE_COPIES,
     ROOT,
     SNAPSHOTS,
+    TOOLS,
     alias_key,
     cruise_page_copies_available,
     find_emails,
@@ -51,6 +52,66 @@ def load_json(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as err:
         fail(f"Invalid JSON in {path}: {err}")
+
+
+def check_build_years(cruises: list[dict]) -> dict:
+    table = load_json(TOOLS / "vessel_build_years.json")
+    vessels = table.get("vessels") or {}
+    before = []
+    older = []
+    missing_year = []
+    missing_record = []
+    retired = []
+    for row in cruises:
+        vessel = row.get("vessel") or {}
+        vessel_id = vessel.get("id")
+        if not vessel_id:
+            continue
+        if vessel_id in {"MV-0850", "MV-0852", "MV-1442"}:
+            retired.append(f"{row['expocode']} {vessel_id}")
+        record = vessels.get(vessel_id)
+        if record is None:
+            missing_record.append(f"{row['expocode']} {vessel_id}")
+            continue
+        built = record.get("built")
+        start = row.get("start") or ""
+        if built is None or len(start) < 4:
+            missing_year.append(
+                {
+                    "expocode": row["expocode"],
+                    "ship": row.get("display_ship_name") or row.get("ship"),
+                    "start": start or None,
+                    "vessel_id": vessel_id,
+                    "build_year": built,
+                }
+            )
+            continue
+        start_year = int(start[:4])
+        item = {
+            "expocode": row["expocode"],
+            "ship": row.get("display_ship_name") or row.get("ship"),
+            "start": start,
+            "vessel_id": vessel_id,
+            "build_year": built,
+        }
+        if start_year < int(built):
+            item["reason"] = "start is before the vessel build year"
+            before.append(item)
+        elif start_year - int(built) > 45:
+            item["reason"] = "start is more than 45 years after the vessel build year"
+            older.append(item)
+    if retired:
+        fail("Retired vessel ids remain in the index: " + ", ".join(retired))
+    if missing_record:
+        fail("Linked vessel ids missing from vessel_build_years.json: " + ", ".join(missing_record))
+    if before:
+        fail("Linked cruises start before the vessel build year: " + json.dumps(before))
+    return {
+        "before_build_year": before,
+        "more_than_45_years_after_build": older,
+        "missing_build_year": missing_year,
+        "more_than_45_count": len(older),
+    }
 
 
 def coverage(cruises, tracks, parameters):
@@ -155,6 +216,13 @@ def check_tree(folder: Path) -> dict:
                 fail(f"Non-canonical vessel URL for {row['expocode']}")
         if row.get("ship_code") == "32MW" and (vessel.get("id") != "MV-0051" or item.get("display_ship_name") != "Moana Wave"):
             fail(f"Moana Wave display name missing for {row['expocode']}")
+        if row["expocode"] == "11BG20220517" and vessel.get("id") != "MV-1215":
+            fail("11BG20220517 must link to Belgica MV-1215")
+        if row["expocode"] == "BIOS19930309":
+            if vessel.get("id") != "MV-0177" or row.get("vessel_link_confidence") != "probable":
+                fail("BIOS19930309 must stay a probable Cape Hatteras link")
+            if row.get("probable_ship_reason") != "Cape Hatteras relieved Weatherbird II in early 1993.":
+                fail("BIOS19930309 is missing the documented probable match reason")
         if item.get("vessel_link_confidence") == "probable":
             if item.get("probable_ship_label") != "probable ship":
                 fail(f"Probable ship label missing for {row['expocode']}")
@@ -199,6 +267,7 @@ def check_tree(folder: Path) -> dict:
     search_gzip = len(gzip.compress((folder / "search.json").read_bytes(), compresslevel=9, mtime=0))
     if search_gzip >= 150 * 1024:
         fail(f"search.json gzip size {search_gzip} is not under 150 KB")
+    build_years = check_build_years(cruises)
     if (ROOT / "woce").exists():
         fail("A woce/ folder exists; /woce already serves woce.html")
     return {
@@ -210,6 +279,7 @@ def check_tree(folder: Path) -> dict:
         "search_gzip_bytes": search_gzip,
         "search_bytes": (folder / "search.json").stat().st_size,
         "report_counts": report_counts,
+        "build_year_check": build_years,
     }
 
 

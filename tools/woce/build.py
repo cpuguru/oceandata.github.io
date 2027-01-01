@@ -619,6 +619,7 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
                 "vessel": resolve_vessel(cruise, vessel_matches, cruise_links),
                 "vessel_link_confidence": None,
                 "probable_ship_label": None,
+                "probable_ship_reason": None,
                 "display_ship_name": None,
                 "quality_flags": flags,
                 "dvd_2002": dvd_details(inventory_attached.get(expocode) or []),
@@ -653,6 +654,7 @@ def build_records(raw, selected, rule, matches_table, inventory_attached, invent
             if record["vessel"]:
                 record["vessel_link_confidence"] = record["vessel"].get("vessel_link_confidence")
                 record["probable_ship_label"] = record["vessel"].get("probable_ship_label")
+                record["probable_ship_reason"] = record["vessel"].get("probable_ship_reason")
                 record["display_ship_name"] = record["vessel"].get("name")
             else:
                 record["display_ship_name"] = record.get("ship")
@@ -840,6 +842,7 @@ def search_record(row):
         "vessel_url": vessel.get("url"),
         "vessel_link_confidence": row.get("vessel_link_confidence"),
         "probable_ship_label": row.get("probable_ship_label"),
+        "probable_ship_reason": row.get("probable_ship_reason"),
         "dvd_2002_types": sorted(dvd.keys()) or None,
         "dvd_2002_pressure": {
             key: value.get("pressure") for key, value in dvd.items() if value.get("pressure")

@@ -131,6 +131,22 @@ def main() -> int:
     if "Weatherbird II" not in bios:
         fail("BIOS cruise missing display ship name")
 
+    cape = read(SITE / "cruise" / "BIOS19930309" / "index.html")
+    if "probable ship" not in cape:
+        fail("BIOS19930309 missing probable ship label")
+    if "Cape Hatteras relieved Weatherbird II in early 1993." not in cape:
+        fail("BIOS19930309 missing the documented probable match reason")
+    if "https://researchvessels.org/vessels/MV-0177.html" not in cape:
+        fail("BIOS19930309 missing Cape Hatteras vessel URL")
+
+    belgica = read(SITE / "cruise" / "11BG20220517" / "index.html")
+    if "https://researchvessels.org/vessels/MV-1215.html" not in belgica:
+        fail("11BG20220517 must link the 2020 Belgica MV-1215")
+    if "MV-1442.html" in belgica:
+        fail("11BG20220517 still links the 1884 Belgica MV-1442")
+    if "11BU20220517" not in belgica:
+        fail("11BG20220517 missing CCHDO alias 11BU20220517")
+
     p15_cruise = read(samples["P15S-cruise"])
     if "/woce-data/line/P15S/" not in p15_cruise:
         fail("P15S cruise page does not link to the P15S line page")
@@ -189,6 +205,58 @@ def main() -> int:
     landing = read(SITE / "index.html")
     if "/woce-data/line/" not in landing:
         fail("Landing page does not link to line pages")
+
+    ship_index = read(SITE / "ship" / "index.html")
+    check_page_basics(SITE / "ship" / "index.html", ship_index)
+    if "https://researchvessels.org/vessels/MV-0051.html" not in ship_index:
+        fail("Ship list is missing the Moana Wave vessel link")
+    if "Moana Wave" not in ship_index:
+        fail("Ship list is missing the Moana Wave display name")
+    if "probable ship" not in ship_index:
+        fail("Ship list is missing the probable ship label")
+    if "https://researchvessels.org/vessels/MV-1133.html" not in ship_index:
+        fail("Ship list is missing the Weatherbird II vessel link")
+    sogen_item = ship_index.split("SOGEN MARU", 1)
+    if len(sogen_item) < 2 or "researchvessels.org" in sogen_item[1].split("</li>", 1)[0]:
+        fail("SOGEN MARU must stay unlinked on the ship list")
+    if "wait for a later milestone" in ship_index:
+        fail("Ship list still says vessel links wait for a later milestone")
+
+    moana_ship = read(SITE / "ship" / "moana-wave" / "index.html")
+    check_page_basics(SITE / "ship" / "moana-wave" / "index.html", moana_ship)
+    if "https://researchvessels.org/vessels/MV-0051.html" not in moana_ship:
+        fail("Moana Wave ship page is missing MV-0051")
+    if "Moana Wave" not in moana_ship:
+        fail("Moana Wave ship page is missing the display name")
+
+    weatherbird = read(SITE / "ship" / "weatherbird-ii" / "index.html")
+    if "probable ship" not in weatherbird:
+        fail("Weatherbird II ship page is missing the probable ship label")
+    if "https://researchvessels.org/vessels/MV-1133.html" not in weatherbird:
+        fail("Weatherbird II ship page is missing MV-1133")
+
+    polarstern = read(SITE / "ship" / "polarstern" / "index.html")
+    if "/woce-data/ship/r-v-polarstern/" not in polarstern:
+        fail("Polarstern ship page is missing the checked spelling see-also link")
+
+    sogen_ship = read(SITE / "ship" / "sogen-maru" / "index.html")
+    if "researchvessels.org" in sogen_ship:
+        fail("SOGEN MARU ship page must not invent a vessel link")
+
+    multi = read(SITE / "cruise" / "90CT40_1" / "index.html")
+    if "https://researchvessels.org/vessels/MV-0851.html" not in multi:
+        fail("90CT40_1 must link the canonical MV-0851 vessel page")
+    if "MV-0850.html" in multi:
+        fail("90CT40_1 still links the retired MV-0850 vessel page")
+
+    shtokman = read(SITE / "cruise" / "90P431_1" / "index.html")
+    if "https://researchvessels.org/vessels/MV-1345.html" not in shtokman:
+        fail("90P431_1 must link the canonical MV-1345 vessel page")
+    if "MV-0852.html" in shtokman:
+        fail("90P431_1 still links the retired MV-0852 vessel page")
+
+    for path in [SITE / "ship" / "index.html", *sorted((SITE / "ship").glob("*/index.html"))]:
+        check_page_basics(path, read(path))
 
     cruise_bytes = sum(path.stat().st_size for path in cruise_pages)
     all_files = [path for path in SITE.rglob("*") if path.is_file()]

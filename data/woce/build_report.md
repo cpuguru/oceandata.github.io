@@ -81,13 +81,13 @@ All expected counts matched.
 ### vessel_matches
 
 - url: attached vessel_matches_final.csv
-- sha256: 1e23942b636a681cd7e215a2d6ec1e2e7c8a94c5f7af3c3f67a345a6ffeec49c
+- sha256: a1862b5e67bdcd03e18f29cc191899b0efdad359032e8821bac92ca96a0f7264
 - note: Approved replacement for vessel_matches.csv. High confidence rows are used for cruises not listed in cruise_links_final.csv. Moana Wave links to MV-0051. Canonical vessel URL form is https://researchvessels.org/vessels/MV-####.html.
 
 ### cruise_links
 
 - url: attached cruise_links_final.csv
-- sha256: 42ce93b3fab9c2fa4946af9af9108a5202826b3d70dc50985317c41e86cbef61
+- sha256: 18bf71208341b4859a2ba563f109c864eb0bcd57c6758fab834ce45e10f7739e
 - note: Per-cruise researchvessels.org links added to the index. 341 high and 336 probable. Probable BIOS links carry the label probable ship.
 
 ## Failed fetches
@@ -109,12 +109,12 @@ All expected counts matched.
 ## Sizes
 
 - alias_collisions.json: 2603 bytes uncompressed, 819 bytes gzip
-- cruises.json: 2219189 bytes uncompressed, 180312 bytes gzip
+- cruises.json: 2291529 bytes uncompressed, 182055 bytes gzip
 - inventory_matches.json: 35782 bytes uncompressed, 3554 bytes gzip
 - later_line_cruises.json: 80301 bytes uncompressed, 8046 bytes gzip
 - parameters.json: 2696884 bytes uncompressed, 236806 bytes gzip
 - quality_flags.json: 5603 bytes uncompressed, 1136 bytes gzip
-- search.json: 1328158 bytes uncompressed, 108950 bytes gzip
+- search.json: 1365168 bytes uncompressed, 109825 bytes gzip
 - tracks.json: 1076610 bytes uncompressed, 354531 bytes gzip
 
 ## Checks

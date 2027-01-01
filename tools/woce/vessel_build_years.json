@@ -1,0 +1,606 @@
+{
+  "note": "Build years from the researchvessels.org vessel registry, read 1 January 2027. A missing built value stays null and is not guessed.",
+  "source": "https://researchvessels.org/api/v1/vessels.json",
+  "vessels": {
+    "MV-0001": {
+      "name": "A. Von Humboldt",
+      "built": 1967,
+      "ices": "07AL"
+    },
+    "MV-0005": {
+      "name": "Academic Alexander Nesmeyanov",
+      "built": 1982,
+      "ices": null
+    },
+    "MV-0006": {
+      "name": "Academik M. A. Lavrentiev",
+      "built": 1984,
+      "ices": "RUAV"
+    },
+    "MV-0010": {
+      "name": "Aegaeo",
+      "built": 1985,
+      "ices": "36AE"
+    },
+    "MV-0011": {
+      "name": "Africana",
+      "built": 1982,
+      "ices": "91AG"
+    },
+    "MV-0013": {
+      "name": "S.A. Agulhas",
+      "built": 1977,
+      "ices": "91AA"
+    },
+    "MV-0020": {
+      "name": "Akademik Fedorov",
+      "built": 1987,
+      "ices": "RUQL"
+    },
+    "MV-0022": {
+      "name": "Akademik Ioffe",
+      "built": 1988,
+      "ices": "RUAI"
+    },
+    "MV-0028": {
+      "name": "Akademik Sergey Vavilov",
+      "built": 1988,
+      "ices": "RUSG"
+    },
+    "MV-0032": {
+      "name": "Akademik Shuleikin",
+      "built": 1982,
+      "ices": "90BR"
+    },
+    "MV-0033": {
+      "name": "Akademik Vernadsky",
+      "built": 1968,
+      "ices": "90VE"
+    },
+    "MV-0051": {
+      "name": "Alpha Crucis",
+      "built": 1974,
+      "ices": "32MW"
+    },
+    "MV-0052": {
+      "name": "Alpha Helix",
+      "built": 1966,
+      "ices": "31HX"
+    },
+    "MV-0060": {
+      "name": "\u00c1ngeles Alvari\u00f1o",
+      "built": 2012,
+      "ices": "29AJ"
+    },
+    "MV-0082": {
+      "name": "Aranda",
+      "built": 1989,
+      "ices": "34A3"
+    },
+    "MV-0112": {
+      "name": "Atlantis",
+      "built": 1997,
+      "ices": "33AT"
+    },
+    "MV-0118": {
+      "name": "Aurora Australis",
+      "built": null,
+      "ices": "09AR"
+    },
+    "MV-0126": {
+      "name": "Baruna Jaya I",
+      "built": 1989,
+      "ices": "42BJ"
+    },
+    "MV-0129": {
+      "name": "Baruna Jaya IV",
+      "built": 1995,
+      "ices": "42BR"
+    },
+    "MV-0149": {
+      "name": "Bjarni Saemundsson",
+      "built": 1970,
+      "ices": "46BS"
+    },
+    "MV-0177": {
+      "name": "Cape Hatteras",
+      "built": 1981,
+      "ices": "32KZ"
+    },
+    "MV-0184": {
+      "name": "Capitan Oca Balda",
+      "built": 1983,
+      "ices": "08BD"
+    },
+    "MV-0190": {
+      "name": "Celtic Explorer",
+      "built": 2002,
+      "ices": "45CE"
+    },
+    "MV-0196": {
+      "name": "Challenger",
+      "built": 1973,
+      "ices": "74CH"
+    },
+    "MV-0204": {
+      "name": "Chofu Maru",
+      "built": 1987,
+      "ices": "49TU"
+    },
+    "MV-0225": {
+      "name": "Columbus Iselin",
+      "built": null,
+      "ices": "32IC"
+    },
+    "MV-0232": {
+      "name": "Cornide de Saavedra",
+      "built": 1972,
+      "ices": "29CS"
+    },
+    "MV-0263": {
+      "name": "Discovery",
+      "built": 1962,
+      "ices": "74E3"
+    },
+    "MV-0277": {
+      "name": "Dr. Eduardo Holmberg",
+      "built": 1979,
+      "ices": "08EH"
+    },
+    "MV-0285": {
+      "name": "Edwin Link",
+      "built": 1982,
+      "ices": "33EL"
+    },
+    "MV-0288": {
+      "name": "El Austral",
+      "built": 1930,
+      "ices": "08AH"
+    },
+    "MV-0295": {
+      "name": "Endeavor",
+      "built": 1976,
+      "ices": "32EV"
+    },
+    "MV-0334": {
+      "name": "Franklin (sold to Tiger Marine Systems)",
+      "built": 1985,
+      "ices": "09FA"
+    },
+    "MV-0337": {
+      "name": "Fugro Gauss",
+      "built": 1980,
+      "ices": "06G2"
+    },
+    "MV-0344": {
+      "name": "G. O. Sars",
+      "built": 2003,
+      "ices": "58G2"
+    },
+    "MV-0390": {
+      "name": "Hakon Mosby",
+      "built": 1980,
+      "ices": "58AA"
+    },
+    "MV-0391": {
+      "name": "Hakuho Maru",
+      "built": 1989,
+      "ices": "49HH"
+    },
+    "MV-0398": {
+      "name": "Healy",
+      "built": 1999,
+      "ices": "33HQ"
+    },
+    "MV-0401": {
+      "name": "Heincke",
+      "built": 1990,
+      "ices": "06HK"
+    },
+    "MV-0408": {
+      "name": "Hesp\u00e9rides",
+      "built": 1990,
+      "ices": "29HE"
+    },
+    "MV-0437": {
+      "name": "Investigator",
+      "built": 2014,
+      "ices": "096U"
+    },
+    "MV-0456": {
+      "name": "James Clark Ross",
+      "built": 1991,
+      "ices": "74JC"
+    },
+    "MV-0458": {
+      "name": "James Cook",
+      "built": 2005,
+      "ices": "740H"
+    },
+    "MV-0470": {
+      "name": "Johan Hjort",
+      "built": 1990,
+      "ices": "58J3"
+    },
+    "MV-0476": {
+      "name": "John P. Tully (CCGS)",
+      "built": 1985,
+      "ices": "18DD"
+    },
+    "MV-0477": {
+      "name": "John V. Vickers",
+      "built": null,
+      "ices": "3220"
+    },
+    "MV-0497": {
+      "name": "Ka`imikai-O-Kanaloa",
+      "built": 1978,
+      "ices": "33KI"
+    },
+    "MV-0502": {
+      "name": "Kaiyo (JAMSTEC)",
+      "built": 1985,
+      "ices": "49Q2"
+    },
+    "MV-0503": {
+      "name": "Kaiyo Maru",
+      "built": 1991,
+      "ices": "490S"
+    },
+    "MV-0523": {
+      "name": "Kila",
+      "built": 1977,
+      "ices": "33KL"
+    },
+    "MV-0524": {
+      "name": "Kilo Moana",
+      "built": 2001,
+      "ices": "33KB"
+    },
+    "MV-0527": {
+      "name": "Knorr",
+      "built": 1970,
+      "ices": "316N"
+    },
+    "MV-0528": {
+      "name": "Kofu Maru",
+      "built": 1988,
+      "ices": "492C"
+    },
+    "MV-0544": {
+      "name": "L'Atalante",
+      "built": 1989,
+      "ices": "35A3"
+    },
+    "MV-0560": {
+      "name": "Laurence M. Gould",
+      "built": 1997,
+      "ices": "33LG"
+    },
+    "MV-0594": {
+      "name": "Malcolm Baldrige",
+      "built": null,
+      "ices": null
+    },
+    "MV-0600": {
+      "name": "Marcus G Langseth",
+      "built": 1991,
+      "ices": "33H3"
+    },
+    "MV-0602": {
+      "name": "Maria S. Merian",
+      "built": 2006,
+      "ices": "06M2"
+    },
+    "MV-0605": {
+      "name": "Marion Dufresne",
+      "built": 1995,
+      "ices": "35MV"
+    },
+    "MV-0611": {
+      "name": "Maurice Ewing",
+      "built": 1983,
+      "ices": "3230"
+    },
+    "MV-0620": {
+      "name": "Melville",
+      "built": 1969,
+      "ices": "318M"
+    },
+    "MV-0622": {
+      "name": "Meteor",
+      "built": 1986,
+      "ices": "06M3"
+    },
+    "MV-0632": {
+      "name": "Mirai",
+      "built": 1997,
+      "ices": "49NZ"
+    },
+    "MV-0677": {
+      "name": "Nathaniel B. Palmer",
+      "built": 1992,
+      "ices": "3206"
+    },
+    "MV-0695": {
+      "name": "New Horizon",
+      "built": 1978,
+      "ices": "32NM"
+    },
+    "MV-0729": {
+      "name": "OCEAN RESEARCHER",
+      "built": 1984,
+      "ices": "74OA"
+    },
+    "MV-0734": {
+      "name": "Ocean Titan",
+      "built": 1989,
+      "ices": "33V1"
+    },
+    "MV-0741": {
+      "name": "Oceanus",
+      "built": 1976,
+      "ices": "32OC"
+    },
+    "MV-0744": {
+      "name": "Oden",
+      "built": 1988,
+      "ices": "77DN"
+    },
+    "MV-0781": {
+      "name": "Parizeau (CCGS)",
+      "built": 1967,
+      "ices": "18PZ"
+    },
+    "MV-0788": {
+      "name": "Pelagia",
+      "built": 1990,
+      "ices": "64PE"
+    },
+    "MV-0817": {
+      "name": "Polar Sea",
+      "built": 1978,
+      "ices": "32L9"
+    },
+    "MV-0819": {
+      "name": "Polar Star",
+      "built": 1976,
+      "ices": "32PZ"
+    },
+    "MV-0822": {
+      "name": "Polarstern",
+      "built": 1982,
+      "ices": "06AQ"
+    },
+    "MV-0824": {
+      "name": "Poseidon",
+      "built": 1976,
+      "ices": "06PO"
+    },
+    "MV-0826": {
+      "name": "Pourquoi pas?",
+      "built": 2005,
+      "ices": "35PK"
+    },
+    "MV-0831": {
+      "name": "Priliv",
+      "built": 1969,
+      "ices": "90PI"
+    },
+    "MV-0844": {
+      "name": "PROFESSOR KHROMOV",
+      "built": 1983,
+      "ices": null
+    },
+    "MV-0851": {
+      "name": "PROFESSOR MULTANOVSKIY",
+      "built": 1983,
+      "ices": "RUCT"
+    },
+    "MV-0858": {
+      "name": "Puerto Deseado",
+      "built": 1976,
+      "ices": "08PD"
+    },
+    "MV-0893": {
+      "name": "Roger Revelle",
+      "built": 1996,
+      "ices": "33RR"
+    },
+    "MV-0894": {
+      "name": "Ronald H. Brown",
+      "built": 1997,
+      "ices": "33RO"
+    },
+    "MV-0901": {
+      "name": "Ryofu Maru",
+      "built": 1995,
+      "ices": "49UP"
+    },
+    "MV-0910": {
+      "name": "Sagar Sampada",
+      "built": 1984,
+      "ices": "41SS"
+    },
+    "MV-0919": {
+      "name": "Sarmiento de Gamboa",
+      "built": 2006,
+      "ices": "29AH"
+    },
+    "MV-0928": {
+      "name": "Scotia",
+      "built": 1998,
+      "ices": "748S"
+    },
+    "MV-0960": {
+      "name": "Seward Johnson",
+      "built": 1984,
+      "ices": "33SW"
+    },
+    "MV-0985": {
+      "name": "Shumpu Maru",
+      "built": 1974,
+      "ices": "49SU"
+    },
+    "MV-1003": {
+      "name": "Sonne",
+      "built": 1969,
+      "ices": "06BE"
+    },
+    "MV-1004": {
+      "name": "Sonne",
+      "built": 2013,
+      "ices": "06SN"
+    },
+    "MV-1005": {
+      "name": "Southern Surveyor",
+      "built": 1972,
+      "ices": "09SS"
+    },
+    "MV-1046": {
+      "name": "Takuyo",
+      "built": 1983,
+      "ices": "49TK"
+    },
+    "MV-1048": {
+      "name": "Tangaroa",
+      "built": 1991,
+      "ices": "61TG"
+    },
+    "MV-1060": {
+      "name": "Thalassa",
+      "built": 1996,
+      "ices": "35HT"
+    },
+    "MV-1063": {
+      "name": "Thomas G. Thompson",
+      "built": 1991,
+      "ices": "3250"
+    },
+    "MV-1065": {
+      "name": "Thomas Washington",
+      "built": 1965,
+      "ices": "31WT"
+    },
+    "MV-1083": {
+      "name": "Townsend Cromwell",
+      "built": 1963,
+      "ices": "31TC"
+    },
+    "MV-1098": {
+      "name": "Urania",
+      "built": 1992,
+      "ices": "48UR"
+    },
+    "MV-1105": {
+      "name": "Valdivia",
+      "built": 1961,
+      "ices": "06AZ"
+    },
+    "MV-1112": {
+      "name": "Vidal Gormaz",
+      "built": 1965,
+      "ices": "20VD"
+    },
+    "MV-1133": {
+      "name": "Weatherbird II",
+      "built": 1982,
+      "ices": "320G"
+    },
+    "MV-1134": {
+      "name": "Wecoma",
+      "built": 1976,
+      "ices": "32WC"
+    },
+    "MV-1155": {
+      "name": "Xiang Yang Hong No. 5",
+      "built": 1967,
+      "ices": "76XB"
+    },
+    "MV-1181": {
+      "name": "Discoverer",
+      "built": 1964,
+      "ices": "31DS"
+    },
+    "MV-1192": {
+      "name": "Kaimalino",
+      "built": null,
+      "ices": "33KA"
+    },
+    "MV-1193": {
+      "name": "Na'Ina",
+      "built": null,
+      "ices": "33NA"
+    },
+    "MV-1215": {
+      "name": "BELGICA",
+      "built": 2020,
+      "ices": "11BU"
+    },
+    "MV-1227": {
+      "name": "SIR WILFRID LAURIER",
+      "built": 1986,
+      "ices": "18LU"
+    },
+    "MV-1228": {
+      "name": "MARTHA L. BLACK",
+      "built": 1985,
+      "ices": "18MF"
+    },
+    "MV-1231": {
+      "name": "PIERRE RADISSON",
+      "built": 1978,
+      "ices": "18RD"
+    },
+    "MV-1235": {
+      "name": "OCEAN RESEARCHER I",
+      "built": 1984,
+      "ices": "21OR"
+    },
+    "MV-1345": {
+      "name": "PROFESSOR SHTOKMAN",
+      "built": 1979,
+      "ices": "RUPS"
+    },
+    "MV-1359": {
+      "name": "DAWSON",
+      "built": 1967,
+      "ices": "18DA"
+    },
+    "MV-1372": {
+      "name": "BOSEI MARU NO. 2",
+      "built": 1958,
+      "ices": "49EW"
+    },
+    "MV-1384": {
+      "name": "TYRO",
+      "built": 1967,
+      "ices": "64TR"
+    },
+    "MV-1407": {
+      "name": "DMITRY MENDELEYEV",
+      "built": 1968,
+      "ices": "90MD"
+    },
+    "MV-1424": {
+      "name": "Discovery",
+      "built": 2013,
+      "ices": "74EQ"
+    },
+    "MV-1502": {
+      "name": "Hudson",
+      "built": 1963,
+      "ices": "18HU"
+    },
+    "MV-1561": {
+      "name": "Ryofu Maru (1966)",
+      "built": 1966,
+      "ices": "49RY"
+    },
+    "MV-1565": {
+      "name": "Shirase (1982)",
+      "built": 1982,
+      "ices": "49ZS"
+    }
+  }
+}

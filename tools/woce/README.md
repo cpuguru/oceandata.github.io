@@ -84,6 +84,14 @@ That writes `/woce-data/cruise/{expocode}/`, `/woce-data/line/`,
 `/woce-data/year/`, and `/woce-data/ship/`. Pages work without scripts.
 CCHDO listed dates stay in the index. Verified date corrections from
 `date_corrections_final.csv` are shown beside those listed values.
+Ship list and ship pages link a researchvessels.org vessel page only when
+every cruise under that display name shares one recorded vessel URL.
+Probable matches keep the label `probable ship`. See-also links for ship
+name spelling variants come from `related_ships.json`, which is taken from
+the checked `cchdo_ship_names` values. Spellings are never guessed.
+`check.py` also flags a linked cruise whose start is before the vessel
+build year, or more than 45 years after that build year. Build years come
+from `vessel_build_years.json`.
 
 ## History, streams, documents, and cite
 
@@ -97,4 +105,6 @@ python3 tools/woce/check_history_pages.py
 That writes `/woce-data/streams/`, one page per Version 3 stream,
 `/woce-data/became/`, `/woce-data/wist/`, `/woce-data/documents/`, and
 `/woce-data/about/`. It also adds section links on the landing and search
-pages. It does not change `woce.html`, the site menu, CSP, or `/css/site.css`.
+pages. The site menu lists `WOCE data` under History, next to
+`WOCE Data Information Unit`. The generators do not change CSP or
+`/css/site.css`.

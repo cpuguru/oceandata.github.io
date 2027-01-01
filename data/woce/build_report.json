@@ -7,8 +7,8 @@
     "email_hits": 0,
     "json_valid": true,
     "none_string_hits": 0,
-    "search_bytes": 1328158,
-    "search_gzip_bytes": 108950,
+    "search_bytes": 1365168,
+    "search_gzip_bytes": 109825,
     "search_gzip_under_150kb": true
   },
   "count_difference_reasons": {},
@@ -100,12 +100,12 @@
   ],
   "output_sha256": {
     "alias_collisions.json": "82cc62ccec7a3550c324c2299bcdaf2c2c0fb954dda975597550f262f3393dbc",
-    "cruises.json": "8d55bf4b0e082fd3805520348f9f61f5fe631f7ceafc7722f3bcc8f482d51c49",
+    "cruises.json": "a19cb36cebe55c18985d58d4d752be79663ff0ec2ecd02b31b9f3f726fcec7a7",
     "inventory_matches.json": "3e9eb4c7932540b6b19e11d9e513f746b43497d5c9716f169383ec856ddae067",
     "later_line_cruises.json": "41be6ba5df27cac7230513bdf4b223725ecad78466d8b966792ba5b3b112b98e",
     "parameters.json": "5b5822a8525e53befa37b22d85fad47c70d920a2d55706d174ceca93d46a0734",
     "quality_flags.json": "0afbffcd53472d223fccc01d7398f2d81fbdfc07468a850543f43e1bc182cdbe",
-    "search.json": "dfcb71ec74bd656fc2b82d494947763055a211f618ae8369a4af5fc843e2a62c",
+    "search.json": "71bc15bc58511eaa1e8b61ae505ea5a078245afd9865804daa0b5c9bb56b833a",
     "tracks.json": "01304e00527a50baf46df562f9a20dd4f2c52efdeef32e80d91de58ea21f3771"
   },
   "pages": {
@@ -129,8 +129,8 @@
       "gzip_bytes": 819
     },
     "cruises.json": {
-      "bytes": 2219189,
-      "gzip_bytes": 180312
+      "bytes": 2291529,
+      "gzip_bytes": 182055
     },
     "inventory_matches.json": {
       "bytes": 35782,
@@ -149,8 +149,8 @@
       "gzip_bytes": 1136
     },
     "search.json": {
-      "bytes": 1328158,
-      "gzip_bytes": 108950
+      "bytes": 1365168,
+      "gzip_bytes": 109825
     },
     "tracks.json": {
       "bytes": 1076610,
@@ -193,7 +193,7 @@
     "cruise_links": {
       "note": "Per-cruise researchvessels.org links added to the index. 341 high and 336 probable. Probable BIOS links carry the label probable ship.",
       "path": "tools/woce/cruise_links_final.csv",
-      "sha256": "42ce93b3fab9c2fa4946af9af9108a5202826b3d70dc50985317c41e86cbef61",
+      "sha256": "18bf71208341b4859a2ba563f109c864eb0bcd57c6758fab834ce45e10f7739e",
       "url": "attached cruise_links_final.csv"
     },
     "noaa_whp_inventory": {
@@ -206,7 +206,7 @@
     "vessel_matches": {
       "note": "Approved replacement for vessel_matches.csv. High confidence rows are used for cruises not listed in cruise_links_final.csv. Moana Wave links to MV-0051. Canonical vessel URL form is https://researchvessels.org/vessels/MV-####.html.",
       "path": "tools/woce/vessel_matches_final.csv",
-      "sha256": "1e23942b636a681cd7e215a2d6ec1e2e7c8a94c5f7af3c3f67a345a6ffeec49c",
+      "sha256": "a1862b5e67bdcd03e18f29cc191899b0efdad359032e8821bac92ca96a0f7264",
       "url": "attached vessel_matches_final.csv"
     }
   }

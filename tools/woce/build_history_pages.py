@@ -15,7 +15,7 @@ N2 = "https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata
 NCEI = "https://www.ncei.noaa.gov/archive/accession/0000841"
 NCEI_GDR = "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:NODC-WOCE-GDR"
 DAC = N1 + "dac_table.htm"
-SEARCH_SHA = "dfcb71ec74bd656fc2b82d494947763055a211f618ae8369a4af5fc843e2a62c"
+SEARCH_SHA = "71bc15bc58511eaa1e8b61ae505ea5a078245afd9865804daa0b5c9bb56b833a"
 SOURCE_DATE = "1 January 2027"
 
 NAV_ITEMS = [
@@ -100,6 +100,7 @@ def chrome(title: str, description: str, canonical: str, current: str, body: str
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
                 <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/woce-data/">WOCE data</a></li>
                 <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
                 <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
                 <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>
@@ -476,7 +477,7 @@ def wist_page() -> str:
       <section class="woce-panel" aria-labelledby="credit-title">
         <h2 id="credit-title">Poster credit and roles</h2>
         <p>The November 2002 DIU poster credits four authors: Katherine A Bouton, James Crease, Ferris Webster and Douglas White.</p>
-        <p>Katherine A Bouton, James Crease and Ferris Webster were involved in the Version 3 search tool work with Doug White. Doug White designed and developed WIST and its backend. An undergraduate intern, Patrick Conlon, completed assigned implementation tasks, mainly wiring in the searches. On February 12, 2001, White asked Conlon whether he was interested in helping with Java query routines for the various WOCE datasets for the Version 3 discs, and Conlon accepted. On January 7, 2002, White wrote that Conlon would work full time on the Java search engine before the March meeting.</p>
+        <p>Katherine A Bouton, James Crease and Ferris Webster were involved in the Version 3 search tool work with me. I designed and developed WIST and its backend. An undergraduate intern, Patrick Conlon, completed assigned implementation tasks, mainly wiring in the searches. On February 12, 2001, I asked Conlon whether he was interested in helping with Java query routines for the various WOCE datasets for the Version 3 discs, and Conlon accepted. On January 7, 2002, I wrote that Conlon would work full time on the Java search engine before the March meeting.</p>
         <p>The original About box is left out of this site.</p>
       </section>
       <section class="woce-panel" aria-labelledby="what-title">

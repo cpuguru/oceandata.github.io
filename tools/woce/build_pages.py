@@ -19,6 +19,7 @@ YEAR_DIR = SITE / "year"
 SHIP_DIR = SITE / "ship"
 CORRECTIONS = TOOLS / "date_corrections_final.csv"
 RELATED = TOOLS / "related_lines.json"
+RELATED_SHIPS = TOOLS / "related_ships.json"
 NCEI_ACCESSION = "https://www.ncei.noaa.gov/archive/accession/0000841"
 NCEI_ARCHIVE = "https://www.nodc.noaa.gov/archive/arc0116/0000841/"
 CCHDO_CITATION = "https://cchdo.ucsd.edu/citation"
@@ -114,7 +115,73 @@ def vessel_html(cruise: dict) -> str:
         shown = esc(name)
     if label:
         shown += f' <span class="probable-ship">{esc(label)}</span>'
+    reason = vessel.get("probable_ship_reason") or cruise.get("probable_ship_reason")
+    if reason:
+        shown += f" {esc(reason)}"
     return shown
+
+
+def ship_link_info(cruises: list[dict]) -> dict:
+    urls = []
+    labels = []
+    unlinked = 0
+    for cruise in cruises:
+        vessel = cruise.get("vessel") or {}
+        url = vessel.get("url") or ""
+        if url and VESSEL_RE.match(url):
+            urls.append(url)
+            label = vessel.get("probable_ship_label") or cruise.get("probable_ship_label")
+            if label:
+                labels.append(label)
+        else:
+            unlinked += 1
+    unique_urls = sorted(set(urls))
+    unique_labels = sorted(set(labels))
+    reasons = []
+    for cruise in cruises:
+        vessel = cruise.get("vessel") or {}
+        reason = vessel.get("probable_ship_reason") or cruise.get("probable_ship_reason")
+        if reason:
+            reasons.append(reason)
+    unique_reasons = sorted(set(reasons))
+    info = {
+        "url": unique_urls[0] if len(unique_urls) == 1 and unlinked == 0 else "",
+        "urls": unique_urls,
+        "unlinked": unlinked,
+        "probable_ship_label": unique_labels[0] if len(unique_urls) == 1 and unlinked == 0 and unique_labels else "",
+        "probable_ship_reason": unique_reasons[0] if len(unique_urls) == 1 and unlinked == 0 and len(unique_reasons) == 1 else "",
+    }
+    return info
+
+
+def ship_vessel_html(name: str, info: dict) -> str:
+    shown = esc(name)
+    url = info.get("url") or ""
+    if url:
+        shown = ext_link(url, name)
+    label = info.get("probable_ship_label") or ""
+    if label:
+        shown += f' <span class="probable-ship">{esc(label)}</span>'
+    reason = info.get("probable_ship_reason") or ""
+    if reason:
+        shown += f" {esc(reason)}"
+    return shown
+
+
+def see_also_html(name: str, related: dict, ship_slugs: dict) -> str:
+    others = related.get("related", {}).get(name) or []
+    links = []
+    for other in others:
+        slug = ship_slugs.get(other)
+        if slug:
+            links.append(f'<a href="/woce-data/ship/{esc(slug)}/">{esc(other)}</a>')
+    if not links:
+        return ""
+    return (
+        "<p>See also the checked spelling variant: "
+        + ", ".join(links)
+        + ". Occupations stay listed under the exact recorded name.</p>"
+    )
 
 
 def flags_html(cruise: dict) -> str:
@@ -392,6 +459,7 @@ def chrome(title: str, description: str, canonical: str, current: str, body: str
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
                 <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/woce-data/">WOCE data</a></li>
                 <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
                 <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
                 <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>
@@ -559,15 +627,16 @@ def line_intro(label: str) -> str:
     return " ".join(bits)
 
 
-def occupation_table(cruises: list[dict], caption: str) -> str:
+def occupation_table(cruises: list[dict], caption: str, link_vessels: bool = False) -> str:
     rows = []
     for cruise in cruises:
+        ship_cell = vessel_html(cruise) if link_vessels else esc(ship_name(cruise) or "unknown")
         rows.append(
             "<tr>"
             f'<td><a href="/woce-data/cruise/{esc(cruise["expocode"])}/">{esc(cruise["expocode"])}</a></td>'
             f"<td>{esc(unknown(cruise.get('start')))}</td>"
             f"<td>{esc(unknown(cruise.get('end')))}</td>"
-            f"<td>{esc(ship_name(cruise) or 'unknown')}</td>"
+            f"<td>{ship_cell}</td>"
             f"<td>{esc(list_text(cruise.get('programs')))}</td>"
             "</tr>"
         )
@@ -727,21 +796,32 @@ def year_page(year: str, cruises: list[dict]) -> str:
     )
 
 
-def ship_index(ships: list[tuple[str, str, int]]) -> str:
-    items = "".join(
-        f'<li><a href="/woce-data/ship/{esc(slug)}/">{esc(name)}</a> ({count} cruises)</li>'
-        for name, slug, count in ships
-    )
+def ship_index(ships: list[tuple[str, str, int, dict]]) -> str:
+    items = []
+    for name, slug, count, info in ships:
+        vessel = ""
+        url = info.get("url") or ""
+        if url:
+            vessel = " " + ext_link(url, "vessel page")
+            label = info.get("probable_ship_label") or ""
+            if label:
+                vessel += f' <span class="probable-ship">{esc(label)}</span>'
+            reason = info.get("probable_ship_reason") or ""
+            if reason:
+                vessel += f" {esc(reason)}"
+        items.append(
+            f'<li><a href="/woce-data/ship/{esc(slug)}/">{esc(name)}</a> ({count} cruises){vessel}</li>'
+        )
     body = f"""
     <header class="page-mast">
       <div class="container">
         <p class="kicker"><a href="/woce-data/">WOCE data</a></p>
         <h1>Cruises by ship</h1>
-        <p class="lede">Plain lists by display ship name. Vessel links on this list wait for a later milestone. Cruise pages already carry canonical vessel links when a match is recorded.</p>
+        <p class="lede">Plain lists by display ship name. When the index records one vessel match for every cruise under that name, the list links the researchvessels.org vessel page. Probable matches keep the probable ship label. Unlinked names stay plain text.</p>
       </div>
     </header>
     <div class="container section">
-      <ul class="browse-list">{items}</ul>
+      <ul class="browse-list">{''.join(items)}</ul>
       <p class="index-foot">{INDEX_NOTE}</p>
     </div>
 """
@@ -754,7 +834,25 @@ def ship_index(ships: list[tuple[str, str, int]]) -> str:
     )
 
 
-def ship_page(name: str, slug: str, cruises: list[dict]) -> str:
+def ship_page(name: str, slug: str, cruises: list[dict], info: dict, related: dict, ship_slugs: dict) -> str:
+    vessel_bits = []
+    url = info.get("url") or ""
+    if url:
+        vessel_html_text = ship_vessel_html(name, info)
+        if not vessel_html_text.endswith("."):
+            vessel_html_text += "."
+        vessel_bits.append(f"<p>Vessel page: {vessel_html_text}</p>")
+    elif info.get("urls"):
+        vessel_bits.append(
+            "<p>This recorded name is linked to more than one vessel, or some cruises have no vessel link. "
+            "Each cruise row shows the vessel recorded for that cruise. Unlinked rows stay plain text.</p>"
+        )
+        for vessel_url in info.get("urls") or []:
+            vessel_id = vessel_url.rsplit("/", 1)[-1].removesuffix(".html")
+            vessel_bits.append(f"<p>Vessel page: {ext_link(vessel_url, vessel_id)}.</p>")
+    else:
+        vessel_bits.append("<p>No vessel page is recorded for this name. The ship name stays plain text.</p>")
+    see_also = see_also_html(name, related, ship_slugs)
     body = f"""
     <header class="page-mast">
       <div class="container">
@@ -764,7 +862,11 @@ def ship_page(name: str, slug: str, cruises: list[dict]) -> str:
       </div>
     </header>
     <div class="container section">
-      {occupation_table(cruises, f"Indexed cruises for {name}")}
+      <section class="woce-panel">
+        {''.join(vessel_bits)}
+        {see_also}
+      </section>
+      {occupation_table(cruises, f"Indexed cruises for {name}", link_vessels=True)}
       <p class="index-foot">{INDEX_NOTE} This page works without scripts.</p>
     </div>
 """
@@ -793,6 +895,7 @@ def build() -> dict:
     parameters = load_json(DATA_OUT / "parameters.json")
     later = load_json(DATA_OUT / "later_line_cruises.json")
     related = load_json(RELATED)
+    related_ships = load_json(RELATED_SHIPS)
     corrections = load_corrections()
     if len(cruises) != 1320:
         raise SystemExit("Expected 1320 cruises")
@@ -837,13 +940,20 @@ def build() -> dict:
 
     ship_rows = []
     used_slugs = {}
+    ship_slugs = {}
+    pending_ships = []
     for name in sorted(by_ship, key=lambda value: value.lower()):
         slug = "unknown" if name == "unknown" else ship_slug(name)
         if slug in used_slugs and used_slugs[slug] != name:
             slug = f"{slug}-{len(used_slugs)}"
         used_slugs[slug] = name
-        ship_rows.append((name if name != "unknown" else "unknown", slug, len(by_ship[name])))
-        write(SHIP_DIR / slug / "index.html", ship_page(name if name != "unknown" else "unknown", slug, by_ship[name]))
+        display = name if name != "unknown" else "unknown"
+        ship_slugs[display] = slug
+        pending_ships.append((display, slug, by_ship[name]))
+    for display, slug, cruises in pending_ships:
+        info = ship_link_info(cruises)
+        ship_rows.append((display, slug, len(cruises), info))
+        write(SHIP_DIR / slug / "index.html", ship_page(display, slug, cruises, info, related_ships, ship_slugs))
     write(SHIP_DIR / "index.html", ship_index(ship_rows))
 
     files = list(SITE.rglob("*"))
