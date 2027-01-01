@@ -7,8 +7,8 @@
     "email_hits": 0,
     "json_valid": true,
     "none_string_hits": 0,
-    "search_bytes": 1365978,
-    "search_gzip_bytes": 109888,
+    "search_bytes": 1366659,
+    "search_gzip_bytes": 109900,
     "search_gzip_under_150kb": true
   },
   "count_difference_reasons": {},
@@ -16,11 +16,11 @@
   "counts": {
     "cruises": 1320,
     "era_1990_2002": 1146,
-    "high_confidence_vessel_links": 938,
+    "high_confidence_vessel_links": 947,
     "later_repeat": 174,
-    "probable_vessel_links": 337,
+    "probable_vessel_links": 340,
     "tracks": 1210,
-    "unlinked_vessel": 45,
+    "unlinked_vessel": 33,
     "with_aliases": 1005,
     "with_cchdo_bottle_or_ctd": 1207,
     "with_cchdo_current_parsed": 1320,
@@ -33,10 +33,10 @@
   },
   "expected_counts": {
     "cruises": 1320,
-    "high_confidence_vessel_links": 938,
-    "probable_vessel_links": 337,
+    "high_confidence_vessel_links": 947,
+    "probable_vessel_links": 340,
     "tracks": 1210,
-    "unlinked_vessel": 45,
+    "unlinked_vessel": 33,
     "with_aliases": 1005,
     "with_dois": 180,
     "with_dvd_2002_hydrography": 289,
@@ -100,12 +100,12 @@
   ],
   "output_sha256": {
     "alias_collisions.json": "82cc62ccec7a3550c324c2299bcdaf2c2c0fb954dda975597550f262f3393dbc",
-    "cruises.json": "5a3a30be44468a81ea09001a6c06324eeb8bcff0d1721cac0f4c884a3a76e620",
+    "cruises.json": "beae9c33230ddf7afe1ca533bec6ae7f5724910d73b3a19ce752f12a75669f82",
     "inventory_matches.json": "3e9eb4c7932540b6b19e11d9e513f746b43497d5c9716f169383ec856ddae067",
     "later_line_cruises.json": "41be6ba5df27cac7230513bdf4b223725ecad78466d8b966792ba5b3b112b98e",
     "parameters.json": "5b5822a8525e53befa37b22d85fad47c70d920a2d55706d174ceca93d46a0734",
     "quality_flags.json": "0afbffcd53472d223fccc01d7398f2d81fbdfc07468a850543f43e1bc182cdbe",
-    "search.json": "e63a2b09e8d4c4222c3821ed342bbdd9cb63be906b8cd210e41b7daed6906b85",
+    "search.json": "31865b4b3bba5ebeffd7f01df40aeb1f926d7177f673d4269b1e1ab0a6647447",
     "tracks.json": "01304e00527a50baf46df562f9a20dd4f2c52efdeef32e80d91de58ea21f3771"
   },
   "pages": {
@@ -129,8 +129,8 @@
       "gzip_bytes": 819
     },
     "cruises.json": {
-      "bytes": 2294508,
-      "gzip_bytes": 182217
+      "bytes": 2297020,
+      "gzip_bytes": 182317
     },
     "inventory_matches.json": {
       "bytes": 35782,
@@ -149,8 +149,8 @@
       "gzip_bytes": 1136
     },
     "search.json": {
-      "bytes": 1365978,
-      "gzip_bytes": 109888
+      "bytes": 1366659,
+      "gzip_bytes": 109900
     },
     "tracks.json": {
       "bytes": 1076610,
@@ -191,9 +191,9 @@
       "url": "https://cchdo.ucsd.edu/robots.txt"
     },
     "cruise_links": {
-      "note": "Per-cruise researchvessels.org links added to the index. 356 high and 337 probable. Probable links carry the label probable ship.",
+      "note": "Per-cruise researchvessels.org links added to the index. 365 high and 340 probable. Probable links carry the label probable ship.",
       "path": "tools/woce/cruise_links_final.csv",
-      "sha256": "635307b14391ae32c5b3480bf7a00a354421e94e3cbf8560a6f728dd021df32e",
+      "sha256": "5674890c76be9c2dfffd67d36ab4754bc8a7678e602194a2780d18e970a242c7",
       "url": "attached cruise_links_final.csv"
     },
     "noaa_whp_inventory": {
@@ -206,7 +206,7 @@
     "vessel_matches": {
       "note": "Approved replacement for vessel_matches.csv. High confidence rows are used for cruises not listed in cruise_links_final.csv. Moana Wave links to MV-0051. Canonical vessel URL form is https://researchvessels.org/vessels/MV-####.html.",
       "path": "tools/woce/vessel_matches_final.csv",
-      "sha256": "014e6b6b6698e0f99aa57a0be9f4c15610463ee570f87e5b58b6de29c80b5f9c",
+      "sha256": "97d021945486327751d310b9efa3490ee0ae538880bd87024aba718909a75fd5",
       "url": "attached vessel_matches_final.csv"
     }
   }

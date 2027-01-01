@@ -15,7 +15,7 @@ N2 = "https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata
 NCEI = "https://www.ncei.noaa.gov/archive/accession/0000841"
 NCEI_GDR = "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:NODC-WOCE-GDR"
 DAC = N1 + "dac_table.htm"
-SEARCH_SHA = "e63a2b09e8d4c4222c3821ed342bbdd9cb63be906b8cd210e41b7daed6906b85"
+SEARCH_SHA = "31865b4b3bba5ebeffd7f01df40aeb1f926d7177f673d4269b1e1ab0a6647447"
 SOURCE_DATE = "1 January 2027"
 
 NAV_ITEMS = [
