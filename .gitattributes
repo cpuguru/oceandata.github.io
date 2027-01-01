@@ -1,0 +1,4 @@
+tools/woce/** text eol=lf
+data/woce/** text eol=lf
+tools/woce/**/*.gz binary
+data/woce/**/*.gz binary

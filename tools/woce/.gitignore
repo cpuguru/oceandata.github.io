@@ -1,0 +1,4 @@
+snapshots/cruise_pages/
+previous_build/
+.previous-backup
+__pycache__/
