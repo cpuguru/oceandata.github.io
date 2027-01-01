@@ -372,6 +372,23 @@
   max-width: 100%;
 }
 
+.hosted-figure {
+  margin: 1rem 0 0;
+}
+
+.hosted-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.hosted-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--mist);
+}
+
 @media (max-width: 767px) {
   .doc-table,
   .doc-table tbody,
@@ -383,6 +400,12 @@
 
   .doc-table thead {
     display: none;
+  }
+
+  .doc-table caption {
+    display: block;
+    width: 100%;
+    white-space: normal;
   }
 
   .doc-table tr {

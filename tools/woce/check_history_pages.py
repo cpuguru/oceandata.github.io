@@ -23,7 +23,24 @@ FORBIDDEN_NAMES = [
     "Final WOCE Conference.ppt",
     "corp2732.jpeg",
     "corp2740.jpeg",
+    "about2.htm",
+    "offices2.htm",
 ]
+HOSTED = {
+    "woce-data/documents/files/poster/diu-poster-2002-11.pdf": "9115e4e902ef9a7632a9049528f7e44ae2b0c27d9b302b0d68b921b1671fa6aa",
+    "woce-data/documents/files/poster/diu-poster-2002-11-page-1.png": "848348cfe2e0c2caf19884f5f80bb3147475047a0e96a83b9a2ee3a3fd0461d7",
+    "woce-data/documents/files/poster/diu-poster-2002-11-page-2.png": "a2306fd3f61c0bf9df7ce65ff942ed0869e8f9614d0e2e6320b2e968454b59ef",
+    "woce-data/documents/files/redesign-2002/redesign-2002-01-home.png": "5c0e00f5085d0622bc5e2f3e430b94452611bd9b14be9b1bd156fa341ce998fd",
+    "woce-data/documents/files/redesign-2002/redesign-2002-02-about-woce.png": "fc04cade25f2e434202f3180e828266575e02605c00894bde9b8552bf927613a",
+    "woce-data/documents/files/redesign-2002/redesign-2002-03-data-summaries.png": "f659ce49ccd868041f727e2ce7361a8c7fb93875f90fcc660673a20bdb022539",
+    "woce-data/documents/files/redesign-2002/redesign-2002-04-documents.png": "48133799344544d6424af58f6fa92ab09da25a39c84d6b9e5f27f27a5453b024",
+    "woce-data/documents/files/redesign-2002/redesign-2002-05-models.png": "2879a52ccae14e499fc4101369da7855a7dd67a47e858f9e199bb903209455b6",
+    "woce-data/documents/files/redesign-2002/redesign-2002-06-results.png": "dac8c985c6974ce469e22d887b2a5a32abaef78c0cc6e0710e66bf0c8ae74e73",
+    "woce-data/documents/files/redesign-2002/redesign-2002-07-offices.png": "778eb37d7c3b1cbace7abf851c020a84b69c2d35aaef704b6a3a064033aca24a",
+    "woce-data/documents/files/redesign-2002/redesign-2002-08-whos-who.png": "08e48e703f50bff8638970225de917d6d1affd10dda6d2c9f28562d2cd249617",
+    "woce-data/documents/files/redesign-2002/redesign-2002-09-software.png": "53188c1b3161094e609c4eb00a7f672209626d65dd7e120eb8d3bb02e4cb3297",
+    "woce-data/documents/files/redesign-2002/redesign-2002-drafts.pdf": "7f97022b8c256da88f970fecaa6c5dfdbc918468dde40fe491444c8308f427c8",
+}
 STREAMS = [
     "hydrography",
     "upper-ocean-thermal",
@@ -127,12 +144,22 @@ def main() -> int:
         fail("WIST page must say the About box is left out")
     if "Final WOCE Conference.ppt" not in wist:
         fail("WIST page missing poster file name")
-    if "copy is not on the site yet" not in wist:
-        fail("WIST page must say the poster copy is not on the site yet")
     if "pull request" in wist:
         fail("WIST page must not talk about a pull request")
+    if "Doug chose" in wist:
+        fail("WIST page still uses Doug chose wording")
+    if "not on the site yet" in wist:
+        fail("WIST page still says the copy is not on the site yet")
     if "University of Delaware" not in wist:
         fail("WIST page missing University of Delaware credit")
+    if "/woce-data/documents/files/poster/diu-poster-2002-11.pdf" not in wist:
+        fail("WIST page missing hosted poster PDF")
+    if "/woce-data/documents/#host-title" not in wist:
+        fail("WIST page missing link to hosted redesign drafts")
+    if "hosted as a historical record" not in wist.lower() and "Hosted as a historical record" not in wist:
+        fail("WIST page missing historical record note")
+    if "Katherine Bouton" not in wist:
+        fail("WIST page missing poster author Katherine Bouton")
 
     docs = read(SITE / "documents" / "index.html")
     if "Final WOCE Conference.ppt" not in docs:
@@ -161,8 +188,29 @@ def main() -> int:
         fail("Item 4 archive must not be committed")
     if "pull request" in docs:
         fail("Documents page must not talk about a pull request")
+    if "Doug chose" in docs:
+        fail("Documents page still uses Doug chose wording")
+    if "not on the site yet" in docs:
+        fail("Documents page still says copies are not on the site yet")
+    if "No document copies are hosted on this site yet" in docs:
+        fail("Documents page still says no copies are hosted")
+    if "not yet hosted" in docs:
+        fail("Documents page still says items are not yet hosted")
     if "doc-table" not in docs:
         fail("Documents tables must use the stacked narrow screen layout")
+    if "/woce-data/documents/files/poster/diu-poster-2002-11.pdf" not in docs:
+        fail("Documents page missing hosted poster PDF")
+    if "/woce-data/documents/files/redesign-2002/redesign-2002-drafts.pdf" not in docs:
+        fail("Documents page missing redesign drafts PDF")
+    if "NOAA Corps Collection (Commander John Bortniak)" not in docs:
+        fail("Documents page missing home page photo credit")
+    if "about2.htm" not in docs or "offices2.htm" not in docs:
+        fail("Documents page must note that about2.htm and offices2.htm were left out")
+    if 'data-label="Item">28</td>' not in docs:
+        fail("Item 28 row missing")
+    item28 = docs.split('data-label="Item">28</td>', 1)[1].split("</tr>", 1)[0]
+    if "Link out to the Wayback capture" in item28:
+        fail("Item 28 Rights cell must not say Link out to the Wayback capture")
 
     about = read(SITE / "about" / "index.html")
     if "I built this cruise index" not in about:
@@ -200,8 +248,24 @@ def main() -> int:
             if ".git" in path.parts:
                 continue
             repo_hits.append(str(path))
+    for path in ROOT.rglob("corp*.jpeg"):
+        if ".git" in path.parts:
+            continue
+        repo_hits.append(str(path))
+    for path in ROOT.rglob("*.ppt"):
+        if ".git" in path.parts:
+            continue
+        repo_hits.append(str(path))
     if repo_hits:
         fail(f"Excluded or unapproved file present: {repo_hits}")
+
+    for rel, expected in HOSTED.items():
+        path = ROOT / rel
+        if not path.exists():
+            fail(f"Missing hosted file {rel}")
+        hosted_digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if hosted_digest != expected:
+            fail(f"Hosted file hash mismatch for {rel}")
 
     print(
         {

@@ -483,18 +483,28 @@ def wist_page() -> str:
         <h2 id="what-title">What WIST did</h2>
         <p>I designed and developed WIST and its backend. Its purpose was to return the full path names of netCDF files that met the search criteria, so that analysis programs could pull those files from the DVDs, with links to online copies on DODS servers. Searches could use oceanographic parameters, measurement type, dates, depth, and a geographic box entered as coordinates or drawn on a map. WIST required at least one parameter. It offered salinity, temperature, velocity, sea level, wind and bathymetry. It had one hydrography source for salinity and could not separate bottle from CTD. It had no line filter. A DVD help page listed expocodes by WOCE line.</p>
         <p>Development ran mainly from 2001 through September 2002. On September 11, 2002, I wrote that NODC had moved the WIST deadline to September 23, and that September 20 should be Conlon's last day with the DIU. WIST was delivered on the Version 3 DVDs. On November 26, 2002, James Crease wrote that, after the work of getting WIST onto the DVD, it had run without crashes when demonstrated at the WOCE Conference.</p>
-        <p>The DVD help is still in the NOAA archive: <a href="https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata_1/utils/search_tool/index.htm" target="_blank" rel="noopener">WOCE Integrated Search Tool<span class="visually-hidden"> (opens in a new tab)</span></a>. This site does not run or redistribute the old WIST program.</p>
+        <p>The DVD help is still in the NOAA archive: <a href="https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata_1/utils/search_tool/index.htm" target="_blank" rel="noopener">WOCE Integrated Search Tool<span class="visually-hidden"> (opens in a new tab)</span></a>. This site does not run or redistribute the old WIST program. The summer 2002 redesign drafts are hosted on <a href="/woce-data/documents/#host-title">the documents page</a>.</p>
       </section>
       <section class="woce-panel provenance-box" aria-labelledby="poster-title">
         <h2 id="poster-title">November 2002 DIU poster</h2>
-        <p>File name in the catalog: <code>Final WOCE Conference.ppt</code>. Doug chose on 1 January 2027 to host this poster as a historical record, despite possible University of Delaware rights.</p>
+        <p>I host this poster as a historical record. The source file was <code>Final WOCE Conference.ppt</code>, dated November 13, 2002. The hosted copy is a two page PDF plus page images.</p>
         <dl class="fact-list">
-          <div><dt>Who made it</dt><dd>Katherine A Bouton, James Crease, Ferris Webster and Douglas White, for the WOCE Data Information Unit</dd></div>
-          <div><dt>When</dt><dd>November 2002, for the WOCE and Beyond conference</dd></div>
-          <div><dt>For what</dt><dd>A DIU poster at the final WOCE conference, including the WIST credit</dd></div>
-          <div><dt>Why it will be hosted</dt><dd>As a historical record. The copy is not on the site yet.</dd></div>
+          <div><dt>Who made it</dt><dd>Katherine Bouton, James Crease, Ferris Webster, and Doug White, for the WOCE Data Information Unit</dd></div>
+          <div><dt>When</dt><dd>November 13, 2002</dd></div>
+          <div><dt>For what</dt><dd>A DIU poster for the final WOCE conference, including the WIST description</dd></div>
+          <div><dt>Why it is hosted</dt><dd>Hosted as a historical record</dd></div>
         </dl>
-        <p>Credit the WOCE Data Information Unit and the University of Delaware. The poster is approved to host, and the copy is not on the site yet. When the file is supplied, this page can hold a PDF and images of the poster.</p>
+        <p>Credit the WOCE Data Information Unit and the University of Delaware. Hosted as a historical record.</p>
+        <p>Page 1 describes the DIU as the central hub for information about the WOCE distributed data system, with data tracking, OCEANIC, and examples for subsurface floats and Atlantic hydrography. Page 2 describes WIST, the WOCE Inventory Search Tool, including search by location, parameter, and time.</p>
+        <p><a href="/woce-data/documents/files/poster/diu-poster-2002-11.pdf">Open the poster PDF</a></p>
+        <figure class="hosted-figure">
+          <img src="/woce-data/documents/files/poster/diu-poster-2002-11-page-1.png" alt="November 2002 DIU poster, page 1, The WOCE Data Information Unit">
+          <figcaption>Poster page 1. Hosted as a historical record.</figcaption>
+        </figure>
+        <figure class="hosted-figure">
+          <img src="/woce-data/documents/files/poster/diu-poster-2002-11-page-2.png" alt="November 2002 DIU poster, page 2, describing WIST">
+          <figcaption>Poster page 2. Hosted as a historical record.</figcaption>
+        </figure>
       </section>
       <section class="woce-panel" aria-labelledby="held-title">
         <h2 id="held-title">Items held, not published</h2>
@@ -572,6 +582,8 @@ def lost_rows() -> str:
             note = row["what_the_capture_shows"].strip()
             origin = lost_origin(url)
             rights = "Link out to the Wayback capture. Do not rehost. Credit the origin named here."
+            if item == "28":
+                rights = "Not linked. No usable archived copy. Credit the origin named here."
             if item == "5":
                 url = ITEM5_URL
                 note = "Best capture is the redirected 19980208 URL. " + note
@@ -631,7 +643,7 @@ def documents_page() -> str:
     </header>
     <div class="container section">
       <section class="woce-panel">
-        <p>This table lists living copies from the NOAA Version 3 archive, the history report, and pages already on this site. No document copies are hosted on this site yet. NOAA hosting does not grant a reuse license. Credit the DIU and University of Delaware for DIU pages.</p>
+        <p>This table lists living copies from the NOAA Version 3 archive, the history report, and pages already on this site. The November 2002 poster and the summer 2002 redesign drafts are hosted below as historical records. NOAA hosting does not grant a reuse license. Credit the DIU and University of Delaware for DIU pages.</p>
         <div class="browse-table-wrap">
           <table class="results-table doc-table">
             <caption>WOCE documents cataloged from sourced records</caption>
@@ -673,16 +685,38 @@ def documents_page() -> str:
         </div>
       </section>
       <section class="woce-panel provenance-box" aria-labelledby="host-title">
-        <h2 id="host-title">Approved unique items, copies not on the site yet</h2>
+        <h2 id="host-title">Hosted historical records</h2>
         <article>
           <h3>November 2002 DIU poster</h3>
-          <p>Catalog file: <code>Final WOCE Conference.ppt</code>. Doug chose on 1 January 2027 to host this poster as a historical record.</p>
-          <p>Who made it: Katherine A Bouton, James Crease, Ferris Webster and Douglas White, for the WOCE Data Information Unit. When: November 2002. For what: the final WOCE conference. It is approved to host as a historical record. Credit the DIU and University of Delaware. The copy is not on the site yet.</p>
+          <p>I host this poster as a historical record. Source file: <code>Final WOCE Conference.ppt</code>, dated November 13, 2002.</p>
+          <p>Who made it: Katherine Bouton, James Crease, Ferris Webster, and Doug White, for the WOCE Data Information Unit. When: November 13, 2002. For what: a DIU poster for the final WOCE conference. Hosted as a historical record. Credit the WOCE DIU and the University of Delaware.</p>
+          <p><a href="/woce-data/documents/files/poster/diu-poster-2002-11.pdf">Poster PDF</a>, <a href="/woce-data/documents/files/poster/diu-poster-2002-11-page-1.png">page 1 image</a>, <a href="/woce-data/documents/files/poster/diu-poster-2002-11-page-2.png">page 2 image</a>. The WIST page also shows the poster.</p>
+          <figure class="hosted-figure">
+            <img src="/woce-data/documents/files/poster/diu-poster-2002-11-page-1.png" alt="November 2002 DIU poster, page 1">
+            <figcaption>Poster page 1. Hosted as a historical record.</figcaption>
+          </figure>
         </article>
         <article>
           <h3>Summer 2002 redesign drafts</h3>
-          <p>Catalog folder: the summer 2002 <code>woce/</code> redesign drafts, never published. Doug chose on 1 January 2027 to host these drafts as a historical record, after checking images.</p>
-          <p>Who made it: the WOCE Data Information Unit at the University of Delaware. When: summer 2002. For what: a planned redesign of the DIU site. They are approved to host as a historical record. Credit the DIU and University of Delaware. The files are not on the site yet. This site does not create a <code>woce/</code> folder, because <code>/woce</code> already serves the history page.</p>
+          <p>I host these redesign drafts as a historical record. They were never published. The contact pages <code>about2.htm</code> and <code>offices2.htm</code> were left out. This site does not create a <code>woce/</code> folder, because <code>/woce</code> already serves the history page.</p>
+          <p>Who made it: the WOCE Data Information Unit at the University of Delaware. When: summer 2002. For what: a planned redesign of the DIU site. Hosted as a historical record. Credit the WOCE DIU and the University of Delaware.</p>
+          <p>The home page photo is credited on the redesign page to the NOAA Corps Collection (Commander John Bortniak).</p>
+          <p><a href="/woce-data/documents/files/redesign-2002/redesign-2002-drafts.pdf">Redesign drafts PDF</a></p>
+          <ul class="browse-list">
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-01-home.png">Home</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-02-about-woce.png">About WOCE</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-03-data-summaries.png">Data Summaries</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-04-documents.png">Documents</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-05-models.png">Models</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-06-results.png">Results</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-07-offices.png">Offices</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-08-whos-who.png">Who's Who</a></li>
+            <li><a href="/woce-data/documents/files/redesign-2002/redesign-2002-09-software.png">Software</a></li>
+          </ul>
+          <figure class="hosted-figure">
+            <img src="/woce-data/documents/files/redesign-2002/redesign-2002-01-home.png" alt="Summer 2002 DIU redesign draft of the home page">
+            <figcaption>Home page draft. Photo courtesy of NOAA Corps Collection (Commander John Bortniak). Hosted as a historical record.</figcaption>
+          </figure>
         </article>
       </section>
       <section class="woce-panel">
@@ -702,7 +736,7 @@ def documents_page() -> str:
 """
     return chrome(
         "WOCE documents archive | oceandata.org",
-        "Catalog of WOCE documents with living copies, archive copies, and notes on items not yet hosted.",
+        "Catalog of WOCE documents with living copies, archive copies, and hosted historical records.",
         "https://www.oceandata.org/woce-data/documents/",
         "/woce-data/documents/",
         body,
