@@ -459,6 +459,7 @@ def chrome(title: str, description: str, canonical: str, current: str, body: str
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="/oceanic.html">OCEANIC</a></li>
                 <li><a class="dropdown-item" href="/woce.html">WOCE Data Information Unit</a></li>
+                <li><a class="dropdown-item" href="/woce-data/">WOCE data</a></li>
                 <li><a class="dropdown-item" href="/gosic.html">GOSIC</a></li>
                 <li><a class="dropdown-item" href="/ship-schedules.html">Research ship schedules</a></li>
                 <li><a class="dropdown-item" href="/unols.html">UNOLS IT</a></li>

@@ -92,3 +92,19 @@ the checked `cchdo_ship_names` values. Spellings are never guessed.
 `check.py` also flags a linked cruise whose start is before the vessel
 build year, or more than 45 years after that build year. Build years come
 from `vessel_build_years.json`.
+
+## History, streams, documents, and cite
+
+Milestone 4 writes the history and document pages:
+
+```
+python3 tools/woce/build_history_pages.py
+python3 tools/woce/check_history_pages.py
+```
+
+That writes `/woce-data/streams/`, one page per Version 3 stream,
+`/woce-data/became/`, `/woce-data/wist/`, `/woce-data/documents/`, and
+`/woce-data/about/`. It also adds section links on the landing and search
+pages. The site menu lists `WOCE data` under History, next to
+`WOCE Data Information Unit`. The generators do not change CSP or
+`/css/site.css`.
