@@ -1,0 +1,270 @@
+.woce-section-nav {
+  border-bottom: 1px solid var(--line);
+  background: #0c2230;
+}
+
+.woce-section-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 0;
+}
+
+.woce-section-nav a {
+  color: var(--phosphor);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.woce-section-nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.woce-doors {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .woce-doors {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.woce-door,
+.woce-panel,
+.result-card,
+.series-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.woce-search-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 992px) {
+  .woce-search-layout {
+    grid-template-columns: minmax(16rem, 22rem) 1fr;
+    align-items: start;
+  }
+}
+
+.woce-filters fieldset {
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.85rem 0.95rem;
+}
+
+.woce-filters legend {
+  float: none;
+  width: auto;
+  padding: 0 0.35rem;
+  font-size: 1rem;
+  color: var(--phosphor);
+}
+
+.woce-filters label,
+.woce-landing-search label {
+  display: block;
+  margin: 0.45rem 0 0.2rem;
+}
+
+.woce-filters input[type="text"],
+.woce-filters input[type="search"],
+.woce-filters input[type="date"],
+.woce-filters input[type="number"],
+.woce-filters select,
+.woce-landing-search input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--line);
+  background: #071820;
+  color: var(--foam);
+}
+
+.woce-filters .choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+  margin: 0.25rem 0;
+}
+
+.woce-filters .choice input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.coord-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.facet-note,
+.muted {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.warn,
+.probable-ship {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.probable-ship {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.3rem;
+}
+
+.results-table-wrap {
+  overflow-x: auto;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results-table caption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.results-table th,
+.results-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.45rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.pick-cruise,
+.series-toggle,
+.woce-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--phosphor);
+  background: transparent;
+  color: var(--foam);
+  font: inherit;
+  cursor: pointer;
+}
+
+.woce-btn-primary {
+  background: var(--phosphor);
+  color: #042028;
+  font-weight: 700;
+}
+
+.export-row,
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+#map {
+  height: 22rem;
+  width: 100%;
+  background: #071820;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+#map-panel,
+#results-heading {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.filters-toggle,
+#show-results,
+.mobile-only {
+  display: none;
+}
+
+.result-cards {
+  display: none;
+}
+
+.series-member[hidden],
+.result-card[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .results-table-wrap {
+    display: none;
+  }
+
+  .result-cards {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  #map {
+    height: 16rem;
+  }
+
+  .filters-toggle,
+  #show-results {
+    display: inline-flex;
+  }
+
+  .mobile-only {
+    display: flex;
+  }
+
+  .woce-search-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .woce-search-layout .results-column {
+    order: -1;
+  }
+
+  .woce-filters {
+    display: none;
+  }
+
+  .woce-filters.is-open {
+    display: block;
+    position: relative;
+  }
+}
+
+.skip-map {
+  display: inline-block;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.noscript-box {
+  padding: 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+}
+
+.index-foot {
+  margin-top: 2rem;
+  color: var(--mist);
+}

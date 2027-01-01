@@ -1,0 +1,14 @@
+Map and coastline notices for /woce-data/
+
+Leaflet 1.9.4
+License: BSD 2-Clause
+Copyright (c) 2010-2023, Volodymyr Agafonkin
+Copyright (c) 2010-2011, CloudMade
+Full license text: LICENSE in this folder, and vendor/leaflet/LICENSE
+Source: https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4
+The library is self-hosted. The map draws a local coastline and does not load remote tiles.
+
+Natural Earth 1:110m land
+License: public domain
+Source: https://www.naturalearthdata.com/
+The coastline file woce-data/coastline.geojson is a simplified copy of Natural Earth 110m land polygons, used only as a local background for cruise tracks.
