@@ -246,16 +246,16 @@ def check_tree(folder: Path) -> dict:
     recomputed = coverage(cruises, tracks, parameters)
     if recomputed["cruises"] != 1320 or recomputed["tracks"] != 1210:
         fail("Coverage totals do not match the expected cruise and track counts")
-    if recomputed["high_confidence_vessel_links"] != 947:
-        fail("Expected 947 high vessel links")
-    if recomputed["probable_vessel_links"] != 340 or recomputed["unlinked_vessel"] != 33:
-        fail("Vessel link counts do not match 340 probable and 33 unlinked")
+    if recomputed["high_confidence_vessel_links"] != 948:
+        fail("Expected 948 high vessel links")
+    if recomputed["probable_vessel_links"] != 340 or recomputed["unlinked_vessel"] != 32:
+        fail("Vessel link counts do not match 340 probable and 32 unlinked")
     report_counts = report.get("counts") or {}
     for key, value in recomputed.items():
         if report_counts.get(key) != value:
             fail(f"build_report.json count {key} is {report_counts.get(key)}, recomputed {value}")
-    if (report.get("expected_counts") or {}).get("high_confidence_vessel_links") != 947:
-        fail("build report baseline is not 947 high links")
+    if (report.get("expected_counts") or {}).get("high_confidence_vessel_links") != 948:
+        fail("build report baseline is not 948 high links")
 
     digests = report.get("output_sha256") or {}
     for name, digest in digests.items():
