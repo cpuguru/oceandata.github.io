@@ -84,3 +84,8 @@ That writes `/woce-data/cruise/{expocode}/`, `/woce-data/line/`,
 `/woce-data/year/`, and `/woce-data/ship/`. Pages work without scripts.
 CCHDO listed dates stay in the index. Verified date corrections from
 `date_corrections_final.csv` are shown beside those listed values.
+Ship list and ship pages link a researchvessels.org vessel page only when
+every cruise under that display name shares one recorded vessel URL.
+Probable matches keep the label `probable ship`. See-also links for ship
+name spelling variants come from `related_ships.json`, which is taken from
+the checked `cchdo_ship_names` values. Spellings are never guessed.

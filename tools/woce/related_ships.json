@@ -1,0 +1,29 @@
+{
+  "note": "Checked ship name spelling variants for milestone 5. See-also links stay on the recorded display name. Spellings are never guessed. RYOFU MARU is omitted because that recorded name covers two vessels.",
+  "sources": [
+    "tools/woce/vessel_matches_final.csv cchdo_ship_names lists Polarstern and R/V Polarstern for MV-0822",
+    "tools/woce/vessel_matches_final.csv cchdo_ship_names lists RONALD H. BROWN and Ronald H. Brown for MV-0894",
+    "tools/woce/vessel_matches_final.csv cchdo_ship_names lists JOHAN HJORT and R/V Johan Hjort for MV-0470",
+    "tools/woce/vessel_matches_final.csv cchdo_ship_names lists RV Thomas G. Thompson and THOMAS G. THOMPSON for MV-1063",
+    "tools/woce/vessel_matches_final.csv cchdo_ship_names lists INVESTIGATOR and Investigator for MV-0437",
+    "RYOFU MARU and Ryofu Maru are both listed for MV-0901, but the RYOFU MARU display name also covers MV-1561, so those pages stay separate"
+  ],
+  "related": {
+    "Polarstern": ["R/V Polarstern"],
+    "R/V Polarstern": ["Polarstern"],
+    "RONALD H. BROWN": ["Ronald H. Brown"],
+    "Ronald H. Brown": ["RONALD H. BROWN"],
+    "JOHAN HJORT": ["R/V Johan Hjort"],
+    "R/V Johan Hjort": ["JOHAN HJORT"],
+    "RV Thomas G. Thompson": ["THOMAS G. THOMPSON"],
+    "THOMAS G. THOMPSON": ["RV Thomas G. Thompson"],
+    "INVESTIGATOR": ["Investigator"],
+    "Investigator": ["INVESTIGATOR"]
+  },
+  "kept_separate": [
+    ["RYOFU MARU", "Ryofu Maru"],
+    ["DISCOVERY", "Discovery"],
+    ["SONNE", "Sonne"],
+    ["MALCOLM BALDRIGE", "Malcolm Baldrige"]
+  ]
+}
