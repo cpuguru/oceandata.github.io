@@ -84,3 +84,17 @@ That writes `/woce-data/cruise/{expocode}/`, `/woce-data/line/`,
 `/woce-data/year/`, and `/woce-data/ship/`. Pages work without scripts.
 CCHDO listed dates stay in the index. Verified date corrections from
 `date_corrections_final.csv` are shown beside those listed values.
+
+## History, streams, documents, and cite
+
+Milestone 4 writes the history and document pages:
+
+```
+python3 tools/woce/build_history_pages.py
+python3 tools/woce/check_history_pages.py
+```
+
+That writes `/woce-data/streams/`, one page per Version 3 stream,
+`/woce-data/became/`, `/woce-data/wist/`, `/woce-data/documents/`, and
+`/woce-data/about/`. It also adds section links on the landing and search
+pages. It does not change `woce.html`, the site menu, CSP, or `/css/site.css`.
