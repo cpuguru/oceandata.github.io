@@ -108,3 +108,26 @@ That writes `/woce-data/streams/`, one page per Version 3 stream,
 pages. The site menu lists `WOCE data` under History, next to
 `WOCE Data Information Unit`. The generators do not change CSP or
 `/css/site.css`.
+
+## Hydrography analysis copies
+
+Milestone 6 stage 1 pulls CCHDO bottle and CTD files for the 1,320 cruise
+index and writes derived analysis copies. Bulk files stay out of git.
+
+```
+python3 tools/woce/fetch_hydro.py
+python3 tools/woce/build_hydro.py
+python3 tools/woce/build_hydro_pages.py
+python3 tools/woce/check_hydro.py
+```
+
+`fetch_hydro.py` reads CCHDO `robots.txt` first, then the cruise list and
+the CCHDO file list. It downloads one preferred bottle or CTD file at a
+time, no faster than one request per second, with a clear user agent.
+Cached files are reused. HTTP 429 or repeated errors stop the run.
+Original files, Parquet, Zarr, and STAC stay under `data/woce/hydro/` and
+are gitignored. The draft pages are
+`/woce-data/hydrography/methods/` and
+`/woce-data/hydrography/provenance/`. They are not linked from the public
+menu. Example notebooks are `notebooks/woce_hydro_python.ipynb` and
+`notebooks/woce_hydro_r.ipynb`.

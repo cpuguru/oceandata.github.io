@@ -1,0 +1,7 @@
+data/woce/hydro/cache/
+data/woce/hydro/originals/
+data/woce/hydro/parquet/
+data/woce/hydro/zarr/
+data/woce/hydro/stac/
+data/woce/hydro/reports/
+tools/woce/__pycache__/

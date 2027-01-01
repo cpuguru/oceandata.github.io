@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How I pulled CCHDO bottle and CTD files and built derived analysis copies.">
+  <meta name="author" content="Doug White">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Hydrography methods | oceandata.org</title>
+  <link rel="canonical" href="https://www.oceandata.org/woce-data/hydrography/methods/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/woce-data/woce-data.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">oceandata.org</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-mast">
+      <div class="container">
+        <p class="kicker">WOCE hydrography</p>
+        <h1>Hydrography methods</h1>
+        <p class="lede">How I pulled CCHDO bottle and CTD files and built derived analysis copies.</p>
+      </div>
+    </header>
+    <div class="container section">
+
+      <section class="woce-panel" aria-labelledby="method-title">
+        <h2 id="method-title">How I built this layer</h2>
+        <p>I built this hydrography layer so a researcher can open derived bottle and CTD tables without losing the original CCHDO values, flags, or file links. I started from the 1,320 cruise index at https://www.oceandata.org/data/woce/cruises.json.</p>
+        <p>I read the CCHDO robots.txt file first. I then read the CCHDO file list once, and I downloaded one bottle or CTD file at a time, no faster than one request per second. I used a clear user agent. I cached every file locally. I stopped if CCHDO returned HTTP 429 or repeated errors. I did not put personal contacts or email addresses in the derived files or on these pages.</p>
+        <p>For each cruise I preferred the current exchange file. If CCHDO listed no exchange file, I used the WOCE file, then netCDF. I kept the original downloaded files in a local cache. I wrote derived copies with standardized names, units, and quality flags, and I kept the original values and flags beside them. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
+        <p>I wrote one Parquet file for bottle data and one Parquet file for CTD data. I wrote Zarr stores partitioned by WOCE line and start year. Cruises with no line sit in the unassigned partition. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise.</p>
+      </section>
+      <section class="woce-panel" aria-labelledby="counts-title">
+        <h2 id="counts-title">What this stage produced</h2>
+        <ul class="browse-list">
+          <li>Bottle cruises parsed: 761. Bottle rows: 972449.</li>
+          <li>CTD cruises parsed: 1068. CTD rows: 82317165.</li>
+          <li>Cruises with no downloaded bottle or CTD file: 113.</li>
+          <li>Odd cruise notes: 29.</li>
+          <li>Total local output: 3315105298 bytes in 64235 files.</li>
+        </ul>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis.</p>
+      </section>
+
+      <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ocean data work by Doug White of CPU Guru LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Write the hydrography methods page and the citation and provenance changelog.
+
+These pages are stage 1 drafts. They are not linked from the public menu.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from hydro_common import DASH_RE, EMAIL_RE, REPORTS, ROOT, load_json, write_text_lf
+
+SITE = ROOT / "woce-data" / "hydrography"
+SOURCE_DATE = "1 January 2027"
+
+
+def esc(value) -> str:
+    return (
+        str(value)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def page(title: str, description: str, canonical: str, body: str) -> str:
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(description)}">
+  <meta name="author" content="Doug White">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>{esc(title)} | oceandata.org</title>
+  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/woce-data/woce-data.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">oceandata.org</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-mast">
+      <div class="container">
+        <p class="kicker">WOCE hydrography</p>
+        <h1>{esc(title)}</h1>
+        <p class="lede">{esc(description)}</p>
+      </div>
+    </header>
+    <div class="container section">
+{body}
+      <p class="index-foot">Stage 1 draft. Source snapshot date {SOURCE_DATE}. These pages are not linked from the public menu.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ocean data work by Doug White of CPU Guru LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+    if DASH_RE.search(html):
+        raise SystemExit("Em or en dash in generated page")
+    if EMAIL_RE.search(html):
+        raise SystemExit("Email address in generated page")
+    return html
+
+
+def methods_body(report: dict) -> str:
+    parsed = report.get("parsed") or {}
+    missing = report.get("missing_cruises") or []
+    odd = report.get("odd_cruises") or []
+    return f"""
+      <section class="woce-panel" aria-labelledby="method-title">
+        <h2 id="method-title">How I built this layer</h2>
+        <p>I built this hydrography layer so a researcher can open derived bottle and CTD tables without losing the original CCHDO values, flags, or file links. I started from the 1,320 cruise index at https://www.oceandata.org/data/woce/cruises.json.</p>
+        <p>I read the CCHDO robots.txt file first. I then read the CCHDO file list once, and I downloaded one bottle or CTD file at a time, no faster than one request per second. I used a clear user agent. I cached every file locally. I stopped if CCHDO returned HTTP 429 or repeated errors. I did not put personal contacts or email addresses in the derived files or on these pages.</p>
+        <p>For each cruise I preferred the current exchange file. If CCHDO listed no exchange file, I used the WOCE file, then netCDF. I kept the original downloaded files in a local cache. I wrote derived copies with standardized names, units, and quality flags, and I kept the original values and flags beside them. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
+        <p>I wrote one Parquet file for bottle data and one Parquet file for CTD data. I wrote Zarr stores partitioned by WOCE line and start year. Cruises with no line sit in the unassigned partition. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise.</p>
+      </section>
+      <section class="woce-panel" aria-labelledby="counts-title">
+        <h2 id="counts-title">What this stage produced</h2>
+        <ul class="browse-list">
+          <li>Bottle cruises parsed: {esc(parsed.get("bottle_cruises"))}. Bottle rows: {esc(parsed.get("bottle_rows"))}.</li>
+          <li>CTD cruises parsed: {esc(parsed.get("ctd_cruises"))}. CTD rows: {esc(parsed.get("ctd_rows"))}.</li>
+          <li>Cruises with no downloaded bottle or CTD file: {esc(len(missing))}.</li>
+          <li>Odd cruise notes: {esc(len(odd))}.</li>
+          <li>Total local output: {esc(report.get("total_bytes"))} bytes in {esc(report.get("total_files"))} files.</li>
+        </ul>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis.</p>
+      </section>
+"""
+
+
+def provenance_body(report: dict) -> str:
+    return f"""
+      <section class="woce-panel" aria-labelledby="cite-title">
+        <h2 id="cite-title">Citation</h2>
+        <p>Cite the original cruise files for any measurement you use. CCHDO asks that you cite the archive snapshot that matches the access date, and that you cite individual cruises when the subset is small. CCHDO citation guidance is at https://cchdo.ucsd.edu/citation.</p>
+        <p>Suggested wording for this derived layer: White, D. (2027). WOCE hydrography analysis copies, stage 1. Derived from CCHDO bottle and CTD files for the 1,320 cruise index. oceandata.org. Original files remain at CCHDO.</p>
+        <p>The cruise index citation stays on the cite page for the index. This changelog covers the hydrography copies only.</p>
+      </section>
+      <section class="woce-panel" aria-labelledby="log-title">
+        <h2 id="log-title">Provenance changelog</h2>
+        <ol>
+          <li>{SOURCE_DATE}: I read https://www.oceandata.org/data/woce/cruises.json and confirmed 1,320 cruise records.</li>
+          <li>{SOURCE_DATE}: I read CCHDO robots.txt. The file disallows nothing for this user agent.</li>
+          <li>{SOURCE_DATE}: I read the CCHDO file list and linked every original file for each indexed cruise. I dropped submission contacts and email addresses from public records.</li>
+          <li>{SOURCE_DATE}: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present.</li>
+          <li>{SOURCE_DATE}: I built derived Parquet and Zarr copies. Original values and flags stay in columns whose names start with orig_.</li>
+          <li>{SOURCE_DATE}: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. I did not upload these files to Cloudflare R2. I did not publish these pages on the live site.</li>
+        </ol>
+        <p>Local output measured after the build: {esc(report.get("total_bytes"))} bytes and {esc(report.get("total_files"))} files. Missing cruise records: {esc(len(report.get("missing_cruises") or []))}. Odd cruise notes: {esc(len(report.get("odd_cruises") or []))}.</p>
+      </section>
+"""
+
+
+def main() -> int:
+    report_path = REPORTS / "size_report.json"
+    report = load_json(report_path) if report_path.exists() else {}
+    methods = page(
+        "Hydrography methods",
+        "How I pulled CCHDO bottle and CTD files and built derived analysis copies.",
+        "https://www.oceandata.org/woce-data/hydrography/methods/",
+        methods_body(report),
+    )
+    provenance = page(
+        "Citation and provenance",
+        "How to cite the original CCHDO files and what changed in this derived layer.",
+        "https://www.oceandata.org/woce-data/hydrography/provenance/",
+        provenance_body(report),
+    )
+    write_text_lf(SITE / "methods" / "index.html", methods)
+    write_text_lf(SITE / "provenance" / "index.html", provenance)
+    print("wrote methods and provenance pages")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    raise SystemExit(main())
