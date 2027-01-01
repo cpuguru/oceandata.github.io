@@ -492,9 +492,9 @@ def wist_page() -> str:
           <div><dt>Who made it</dt><dd>Katherine A Bouton, James Crease, Ferris Webster and Douglas White, for the WOCE Data Information Unit</dd></div>
           <div><dt>When</dt><dd>November 2002, for the WOCE and Beyond conference</dd></div>
           <div><dt>For what</dt><dd>A DIU poster at the final WOCE conference, including the WIST credit</dd></div>
-          <div><dt>Why it will be hosted</dt><dd>As a historical record. The copy is not in this pull request yet.</dd></div>
+          <div><dt>Why it will be hosted</dt><dd>As a historical record. The copy is not on the site yet.</dd></div>
         </dl>
-        <p>Credit the WOCE Data Information Unit and the University of Delaware. The copy is not in this pull request yet. The source file was not in the repository or the project store. When the file is supplied, this page can hold a PDF and images of the poster.</p>
+        <p>Credit the WOCE Data Information Unit and the University of Delaware. The poster is approved to host, and the copy is not on the site yet. When the file is supplied, this page can hold a PDF and images of the poster.</p>
       </section>
       <section class="woce-panel" aria-labelledby="held-title">
         <h2 id="held-title">Items held, not published</h2>
@@ -585,23 +585,23 @@ def lost_rows() -> str:
                 note = "The capture is an archived 404. It is not linked as a working capture."
                 rows.append(
                     "<tr>"
-                    f"<td>{esc(item)}</td>"
-                    f"<td>{title_html}</td>"
-                    f"<td>{esc(origin)}</td>"
-                    f"<td>{esc(rights)}</td>"
-                    f"<td>{esc(kind)}</td>"
-                    f"<td>{esc(note)}</td>"
+                    f'<td data-label="Item">{esc(item)}</td>'
+                    f'<td data-label="Title">{title_html}</td>'
+                    f'<td data-label="Origin">{esc(origin)}</td>'
+                    f'<td data-label="Rights">{esc(rights)}</td>'
+                    f'<td data-label="Copy">{esc(kind)}</td>'
+                    f'<td data-label="Note">{esc(note)}</td>'
                     "</tr>"
                 )
                 continue
             rows.append(
                 "<tr>"
-                f"<td>{esc(item)}</td>"
-                f"<td>{ext_link(url, title)}</td>"
-                f"<td>{esc(origin)}</td>"
-                f"<td>{esc(rights)}</td>"
-                f"<td>{esc(CHECKED_LABEL)}</td>"
-                f"<td>{esc(note)}</td>"
+                f'<td data-label="Item">{esc(item)}</td>'
+                f'<td data-label="Title">{ext_link(url, title)}</td>'
+                f'<td data-label="Origin">{esc(origin)}</td>'
+                f'<td data-label="Rights">{esc(rights)}</td>'
+                f'<td data-label="Copy">{esc(CHECKED_LABEL)}</td>'
+                f'<td data-label="Note">{esc(note)}</td>'
                 "</tr>"
             )
     return "".join(rows)
@@ -614,11 +614,11 @@ def documents_page() -> str:
         link = f'<a href="{esc(url)}">{esc(title)}</a>' if local else ext_link(url, title)
         rows.append(
             "<tr>"
-            f"<td>{link}</td>"
-            f"<td>{esc(date)}</td>"
-            f"<td>{esc(origin)}</td>"
-            f"<td>{esc(rights)}</td>"
-            f"<td>{esc(kind)}</td>"
+            f'<td data-label="Title">{link}</td>'
+            f'<td data-label="Date">{esc(date)}</td>'
+            f'<td data-label="Origin">{esc(origin)}</td>'
+            f'<td data-label="Rights">{esc(rights)}</td>'
+            f'<td data-label="Copy">{esc(kind)}</td>'
             "</tr>"
         )
     body = f"""
@@ -631,9 +631,9 @@ def documents_page() -> str:
     </header>
     <div class="container section">
       <section class="woce-panel">
-        <p>This table lists living copies from the NOAA Version 3 archive, the history report, and pages already on this site. No document copies are hosted in this pull request. NOAA hosting does not grant a reuse license. Credit the DIU and University of Delaware for DIU pages.</p>
+        <p>This table lists living copies from the NOAA Version 3 archive, the history report, and pages already on this site. No document copies are hosted on this site yet. NOAA hosting does not grant a reuse license. Credit the DIU and University of Delaware for DIU pages.</p>
         <div class="browse-table-wrap">
-          <table class="results-table">
+          <table class="results-table doc-table">
             <caption>WOCE documents cataloged from sourced records</caption>
             <thead>
               <tr>
@@ -654,7 +654,7 @@ def documents_page() -> str:
         <h2 id="lost-title">Otherwise lost documents</h2>
         <p>These Wayback captures were checked in a real browser on January 1, 2027. Working captures are labeled Archived copy, checked January 1, 2027. Item 28, WOCE committees, is an archived 404 and is listed as no usable archived copy. These captures are linked, not rehosted.</p>
         <div class="browse-table-wrap">
-          <table class="results-table">
+          <table class="results-table doc-table">
             <caption>Lost WOCE documents linked to checked Wayback captures</caption>
             <thead>
               <tr>
@@ -673,16 +673,16 @@ def documents_page() -> str:
         </div>
       </section>
       <section class="woce-panel provenance-box" aria-labelledby="host-title">
-        <h2 id="host-title">Approved unique items, copies not in this pull request</h2>
+        <h2 id="host-title">Approved unique items, copies not on the site yet</h2>
         <article>
           <h3>November 2002 DIU poster</h3>
           <p>Catalog file: <code>Final WOCE Conference.ppt</code>. Doug chose on 1 January 2027 to host this poster as a historical record.</p>
-          <p>Who made it: Katherine A Bouton, James Crease, Ferris Webster and Douglas White, for the WOCE Data Information Unit. When: November 2002. For what: the final WOCE conference. It will be hosted as a historical record. Credit the DIU and University of Delaware. The copy is not in this pull request yet.</p>
+          <p>Who made it: Katherine A Bouton, James Crease, Ferris Webster and Douglas White, for the WOCE Data Information Unit. When: November 2002. For what: the final WOCE conference. It is approved to host as a historical record. Credit the DIU and University of Delaware. The copy is not on the site yet.</p>
         </article>
         <article>
           <h3>Summer 2002 redesign drafts</h3>
           <p>Catalog folder: the summer 2002 <code>woce/</code> redesign drafts, never published. Doug chose on 1 January 2027 to host these drafts as a historical record, after checking images.</p>
-          <p>Who made it: the WOCE Data Information Unit at the University of Delaware. When: summer 2002. For what: a planned redesign of the DIU site. They will be hosted as a historical record. Credit the DIU and University of Delaware. The files are not in this pull request yet. This site does not create a <code>woce/</code> folder, because <code>/woce</code> already serves the history page.</p>
+          <p>Who made it: the WOCE Data Information Unit at the University of Delaware. When: summer 2002. For what: a planned redesign of the DIU site. They are approved to host as a historical record. Credit the DIU and University of Delaware. The files are not on the site yet. This site does not create a <code>woce/</code> folder, because <code>/woce</code> already serves the history page.</p>
         </article>
       </section>
       <section class="woce-panel">

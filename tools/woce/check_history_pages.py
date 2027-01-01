@@ -62,6 +62,8 @@ def check_page(path: Path, text: str) -> None:
         fail(f"Viewport missing on {path}")
     if "cdn.jsdelivr.net" not in text:
         fail(f"Expected existing Bootstrap CDN pattern missing on {path}")
+    if "pull request" in text:
+        fail(f"Public page talks about a pull request: {path}")
     if "Developer: Patrick Conlon" in text:
         fail(f"Forbidden credit string on {path}")
     if "Dr. Ferris" in text and "Dr. Ferris Webster" not in text:
@@ -125,8 +127,10 @@ def main() -> int:
         fail("WIST page must say the About box is left out")
     if "Final WOCE Conference.ppt" not in wist:
         fail("WIST page missing poster file name")
-    if "copy is not in this pull request yet" not in wist:
-        fail("WIST page must say the poster copy is not in this PR yet")
+    if "copy is not on the site yet" not in wist:
+        fail("WIST page must say the poster copy is not on the site yet")
+    if "pull request" in wist:
+        fail("WIST page must not talk about a pull request")
     if "University of Delaware" not in wist:
         fail("WIST page missing University of Delaware credit")
 
@@ -137,7 +141,7 @@ def main() -> int:
         fail("Documents page missing summer 2002 redesign folder name")
     if "GUI2.TIF" not in docs or "diudvd.zip" not in docs:
         fail("Documents page must list held items")
-    if docs.count("<td>Archived copy, checked January 1, 2027</td>") != 31:
+    if docs.count('data-label="Copy">Archived copy, checked January 1, 2027</td>') != 31:
         fail("Documents page must label 31 linked working captures as checked")
     if "not yet verified" in docs:
         fail("Documents page still has an unverified capture label")
@@ -155,6 +159,10 @@ def main() -> int:
         fail("Item 9 must note the original site title error")
     if (ROOT / "woce-data" / "documents" / "cmdac_update_20030114.tar.gz").exists():
         fail("Item 4 archive must not be committed")
+    if "pull request" in docs:
+        fail("Documents page must not talk about a pull request")
+    if "doc-table" not in docs:
+        fail("Documents tables must use the stacked narrow screen layout")
 
     about = read(SITE / "about" / "index.html")
     if "I built this cruise index" not in about:
