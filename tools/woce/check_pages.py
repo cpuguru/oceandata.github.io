@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Validate generated WOCE cruise, line, year, and ship pages."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from woce_common import DATA_OUT, ROOT
+
+SITE = ROOT / "woce-data"
+DASH_RE = re.compile("[\u2013\u2014]")
+VESSEL_RE = re.compile(r"https://researchvessels\.org/vessels/[^\"']+")
+CANON_VESSEL = re.compile(r"^https://researchvessels\.org/vessels/MV-\d+\.html$")
+CORRECTIONS = [
+    "32MW037_1",
+    "31TC044_1",
+    "32MW091_1",
+    "18DD20020630",
+    "32MW080_1",
+    "09AR200103",
+]
+
+
+def fail(message: str) -> None:
+    raise SystemExit(message)
+
+
+def read(path: Path) -> str:
+    if not path.exists():
+        fail(f"Missing {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def json_ld(text: str, label: str) -> dict:
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if not match:
+        fail(f"JSON-LD missing on {label}")
+    try:
+        payload = json.loads(match.group(1))
+    except json.JSONDecodeError as err:
+        fail(f"JSON-LD invalid on {label}: {err}")
+    for key in ("@context", "@type", "name", "identifier", "url", "isBasedOn"):
+        if key not in payload:
+            fail(f"JSON-LD {key} missing on {label}")
+    if payload["@type"] != "Dataset":
+        fail(f"JSON-LD type is not Dataset on {label}")
+    if not str(payload["isBasedOn"]).startswith("https://cchdo.ucsd.edu/cruise/"):
+        fail(f"JSON-LD isBasedOn is not a CCHDO cruise URL on {label}")
+    return payload
+
+
+def check_page_basics(path: Path, text: str) -> None:
+    if DASH_RE.search(text):
+        fail(f"Em dash or en dash in {path}")
+    if "Skip to content" not in text or 'id="main"' not in text:
+        fail(f"Skip link or main region missing on {path}")
+    if 'name="viewport"' not in text:
+        fail(f"Viewport missing on {path}")
+    if (ROOT / "woce").exists():
+        fail("A woce/ folder exists")
+    for url in VESSEL_RE.findall(text):
+        if not CANON_VESSEL.match(url):
+            fail(f"Non-canonical vessel URL {url} on {path}")
+
+
+def main() -> int:
+    cruises = json.loads((DATA_OUT / "cruises.json").read_text(encoding="utf-8"))
+    by_code = {row["expocode"]: row for row in cruises}
+    cruise_pages = sorted((SITE / "cruise").glob("*/index.html"))
+    if len(cruise_pages) != 1320:
+        fail(f"Expected 1320 cruise pages, found {len(cruise_pages)}")
+    line_pages = sorted((SITE / "line").glob("*/index.html"))
+    if not (SITE / "line" / "index.html").exists():
+        fail("Missing line index")
+    if not (SITE / "year" / "index.html").exists() or not (SITE / "ship" / "index.html").exists():
+        fail("Missing year or ship index")
+
+    samples = {
+        "3175MB93": SITE / "cruise" / "3175MB93" / "index.html",
+        "32MW037_1": SITE / "cruise" / "32MW037_1" / "index.html",
+        "BIOS19900108": SITE / "cruise" / "BIOS19900108" / "index.html",
+        "P15S-cruise": SITE / "cruise" / "3175CG90_1" / "index.html",
+    }
+    for code in CORRECTIONS:
+        samples[code] = SITE / "cruise" / code / "index.html"
+    samples["line-P15S"] = SITE / "line" / "P15S" / "index.html"
+    samples["line-A20"] = SITE / "line" / "A20" / "index.html"
+
+    for label, path in samples.items():
+        text = read(path)
+        check_page_basics(path, text)
+        if "unknown" not in text and label.startswith("line-") is False:
+            # cruise pages with missing fields should say unknown; still require the word on sparse pages
+            pass
+        if path.parent.parent.name == "cruise" or "/cruise/" in str(path):
+            json_ld(text, label)
+            if "Cite this cruise" not in text:
+                fail(f"Cite box missing on {label}")
+            if "Current version at CCHDO" not in text or "2002 release at NCEI" not in text:
+                fail(f"Current or 2002 labels missing on {label}")
+            if "Open current files at CCHDO" not in text:
+                fail(f"CCHDO button missing on {label}")
+
+    mb93 = read(samples["3175MB93"])
+    if "MALCOLM BALDRIGE" not in mb93:
+        fail("3175MB93 ship name missing")
+    if "Warning: large gap in the recorded track" not in mb93:
+        fail("3175MB93 quality flag is not shown as a warning")
+    if "ar21_b_nc_ctd.zip" not in mb93:
+        fail("3175MB93 2002 package link missing")
+
+    moana = read(samples["32MW037_1"])
+    if "Moana Wave" not in moana:
+        fail("Moana Wave display name missing")
+    if "https://researchvessels.org/vessels/MV-0051.html" not in moana:
+        fail("Moana Wave vessel URL missing")
+    if "1992-05-11" not in moana or "1992-06-11" not in moana:
+        fail("32MW037_1 must show CCHDO listed end and verified correction")
+    if "Verified date correction" not in moana:
+        fail("32MW037_1 correction box missing")
+    if "reported to CCHDO" not in moana:
+        fail("Correction pages must say the corrections were reported to CCHDO")
+    if "accepted" in moana.lower():
+        fail("Do not say CCHDO accepted the corrections")
+
+    bios = read(samples["BIOS19900108"])
+    if "probable ship" not in bios:
+        fail("BIOS cruise missing probable ship label")
+    if "Weatherbird II" not in bios:
+        fail("BIOS cruise missing display ship name")
+
+    p15_cruise = read(samples["P15S-cruise"])
+    if "/woce-data/line/P15S/" not in p15_cruise:
+        fail("P15S cruise page does not link to the P15S line page")
+
+    line_p = read(samples["18DD20020630"])
+    if "2002-06-07" not in line_p or "2002-07-07" not in line_p:
+        fail("18DD20020630 must show CCHDO listed end and Line P section end")
+    if "27 June to 28 July 2002" not in line_p:
+        fail("18DD20020630 must mention the full patrol dates")
+
+    dup = read(samples["09AR200103"])
+    if "possible duplicate of" not in dup or "/woce-data/cruise/09AR20011029/" not in dup:
+        fail("09AR200103 must flag a possible duplicate and link to 09AR20011029")
+    if "2001-03-01" not in dup:
+        fail("09AR200103 CCHDO listed start was overwritten")
+
+    sparse = read(SITE / "cruise" / "09AR200103" / "index.html")
+    if "unknown" not in sparse:
+        fail("Sparse cruise page does not show unknown")
+
+    p15s = read(samples["line-P15S"])
+    check_page_basics(samples["line-P15S"], p15s)
+    for code in ("3175CG90_1", "31DSCG96_1", "09FA20010524", "09SS20090203", "096U20160426"):
+        if f"/woce-data/cruise/{code}/" not in p15s:
+            fail(f"P15S line page missing {code}")
+    if "Occupations recorded in this index" not in p15s:
+        fail("P15S line page missing occupations heading")
+
+    a20 = read(samples["line-A20"])
+    check_page_basics(samples["line-A20"], a20)
+    for code in ("316N151_3", "316N200309", "33AT20120419", "325020210316"):
+        if f"/woce-data/cruise/{code}/" not in a20:
+            fail(f"A20 line page missing {code}")
+
+    later = json.loads((DATA_OUT / "later_line_cruises.json").read_text(encoding="utf-8"))
+    ar07w = read(SITE / "line" / "AR07W" / "index.html")
+    first_later = later["AR07W"][0]
+    if first_later["url"] not in ar07w:
+        fail("AR07W line page missing later CCHDO link")
+    if "linked to CCHDO" not in ar07w:
+        fail("Later line cruises are not labeled as CCHDO links")
+
+    # CCHDO dates in the index must still match cruise JSON
+    for code in CORRECTIONS:
+        cruise = by_code[code]
+        text = read(SITE / "cruise" / code / "index.html")
+        if cruise.get("start") and cruise["start"] not in text:
+            fail(f"{code} CCHDO listed start missing from the page")
+        if cruise.get("end") and cruise["end"] not in text:
+            fail(f"{code} CCHDO listed end missing from the page")
+
+    search = read(SITE / "search.js")
+    if "/woce-data/cruise/" not in search:
+        fail("Search results do not link to cruise pages")
+
+    landing = read(SITE / "index.html")
+    if "/woce-data/line/" not in landing:
+        fail("Landing page does not link to line pages")
+
+    cruise_bytes = sum(path.stat().st_size for path in cruise_pages)
+    all_files = [path for path in SITE.rglob("*") if path.is_file()]
+    report = {
+        "ok": True,
+        "cruise_pages": len(cruise_pages),
+        "line_pages": len(line_pages),
+        "year_pages": len(list((SITE / "year").glob("*/index.html"))),
+        "ship_pages": len(list((SITE / "ship").glob("*/index.html"))),
+        "woce_data_files": len(all_files),
+        "woce_data_bytes": sum(path.stat().st_size for path in all_files),
+        "cruise_pages_bytes": cruise_bytes,
+        "samples": sorted(samples),
+    }
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

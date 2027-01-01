@@ -131,7 +131,8 @@
   border-radius: 0.3rem;
 }
 
-.results-table-wrap {
+.results-table-wrap,
+.browse-table-wrap {
   overflow-x: auto;
 }
 
@@ -216,6 +217,10 @@
     display: none;
   }
 
+  .browse-table-wrap {
+    display: block;
+  }
+
   .result-cards {
     display: grid;
     gap: 0.8rem;
@@ -267,4 +272,67 @@
 .index-foot {
   margin-top: 2rem;
   color: var(--mist);
+}
+
+.cruise-actions {
+  margin-top: 1rem;
+}
+
+.fact-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.fact-list div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.fact-list dt {
+  color: var(--phosphor);
+  font-weight: 700;
+}
+
+.fact-list dd {
+  margin: 0;
+}
+
+.warn-box,
+.correction-box {
+  margin-bottom: 1rem;
+}
+
+.correction-box {
+  border-color: var(--gold);
+}
+
+.cite-box {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #071820;
+}
+
+.browse-list,
+.later-list {
+  padding-left: 1.2rem;
+}
+
+.browse-list li,
+.later-list li {
+  margin: 0.35rem 0;
+}
+
+.woce-panel + .woce-panel,
+.woce-panel + .index-foot {
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .fact-list {
+    grid-template-columns: 1fr 1fr;
+  }
 }

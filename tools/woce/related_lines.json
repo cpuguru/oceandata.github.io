@@ -1,0 +1,14 @@
+{
+  "note": "Checked related line names for milestone 3. Occupations stay on the exact recorded label. Related names are links only. Spellings are never guessed.",
+  "sources": [
+    "woce_glossary.md: older labels may drop the zero, so SR1B and SR01B are the same line",
+    "data/woce/later_line_cruises.json records A9.5, A09.5 and A095 as separate exact labels"
+  ],
+  "related": {
+    "SR1B": ["SR01B"],
+    "SR01B": ["SR1B"]
+  },
+  "kept_separate": [
+    ["A9.5", "A09.5", "A095"]
+  ]
+}
