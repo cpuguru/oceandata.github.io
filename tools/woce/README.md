@@ -89,3 +89,6 @@ every cruise under that display name shares one recorded vessel URL.
 Probable matches keep the label `probable ship`. See-also links for ship
 name spelling variants come from `related_ships.json`, which is taken from
 the checked `cchdo_ship_names` values. Spellings are never guessed.
+`check.py` also flags a linked cruise whose start is before the vessel
+build year, or more than 45 years after that build year. Build years come
+from `vessel_build_years.json`.

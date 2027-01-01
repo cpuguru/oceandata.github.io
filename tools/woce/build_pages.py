@@ -115,6 +115,9 @@ def vessel_html(cruise: dict) -> str:
         shown = esc(name)
     if label:
         shown += f' <span class="probable-ship">{esc(label)}</span>'
+    reason = vessel.get("probable_ship_reason") or cruise.get("probable_ship_reason")
+    if reason:
+        shown += f" {esc(reason)}"
     return shown
 
 
@@ -134,11 +137,19 @@ def ship_link_info(cruises: list[dict]) -> dict:
             unlinked += 1
     unique_urls = sorted(set(urls))
     unique_labels = sorted(set(labels))
+    reasons = []
+    for cruise in cruises:
+        vessel = cruise.get("vessel") or {}
+        reason = vessel.get("probable_ship_reason") or cruise.get("probable_ship_reason")
+        if reason:
+            reasons.append(reason)
+    unique_reasons = sorted(set(reasons))
     info = {
         "url": unique_urls[0] if len(unique_urls) == 1 and unlinked == 0 else "",
         "urls": unique_urls,
         "unlinked": unlinked,
         "probable_ship_label": unique_labels[0] if len(unique_urls) == 1 and unlinked == 0 and unique_labels else "",
+        "probable_ship_reason": unique_reasons[0] if len(unique_urls) == 1 and unlinked == 0 and len(unique_reasons) == 1 else "",
     }
     return info
 
@@ -151,6 +162,9 @@ def ship_vessel_html(name: str, info: dict) -> str:
     label = info.get("probable_ship_label") or ""
     if label:
         shown += f' <span class="probable-ship">{esc(label)}</span>'
+    reason = info.get("probable_ship_reason") or ""
+    if reason:
+        shown += f" {esc(reason)}"
     return shown
 
 
@@ -791,6 +805,9 @@ def ship_index(ships: list[tuple[str, str, int, dict]]) -> str:
             label = info.get("probable_ship_label") or ""
             if label:
                 vessel += f' <span class="probable-ship">{esc(label)}</span>'
+            reason = info.get("probable_ship_reason") or ""
+            if reason:
+                vessel += f" {esc(reason)}"
         items.append(
             f'<li><a href="/woce-data/ship/{esc(slug)}/">{esc(name)}</a> ({count} cruises){vessel}</li>'
         )
@@ -820,7 +837,10 @@ def ship_page(name: str, slug: str, cruises: list[dict], info: dict, related: di
     vessel_bits = []
     url = info.get("url") or ""
     if url:
-        vessel_bits.append(f"<p>Vessel page: {ship_vessel_html(name, info)}.</p>")
+        vessel_html_text = ship_vessel_html(name, info)
+        if not vessel_html_text.endswith("."):
+            vessel_html_text += "."
+        vessel_bits.append(f"<p>Vessel page: {vessel_html_text}</p>")
     elif info.get("urls"):
         vessel_bits.append(
             "<p>This recorded name is linked to more than one vessel, or some cruises have no vessel link. "

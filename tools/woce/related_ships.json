@@ -8,6 +8,13 @@
     "tools/woce/vessel_matches_final.csv cchdo_ship_names lists INVESTIGATOR and Investigator for MV-0437",
     "RYOFU MARU and Ryofu Maru are both listed for MV-0901, but the RYOFU MARU display name also covers MV-1561, so those pages stay separate"
   ],
+  "pairs": [
+    ["Polarstern", "R/V Polarstern"],
+    ["RONALD H. BROWN", "Ronald H. Brown"],
+    ["JOHAN HJORT", "R/V Johan Hjort"],
+    ["THOMAS G. THOMPSON", "RV Thomas G. Thompson"],
+    ["INVESTIGATOR", "Investigator"]
+  ],
   "related": {
     "Polarstern": ["R/V Polarstern"],
     "R/V Polarstern": ["Polarstern"],

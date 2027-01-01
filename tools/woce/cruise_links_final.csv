@@ -58,6 +58,7 @@ expocode,ship_name,ship_code,start_date,cchdo_url,recommended_mv_id,vessel_url,r
 08EA0192_1,EL AUSTRAL,08EA,1992-10-13,https://cchdo.ucsd.edu/cruise/08EA0192_1,MV-0288,https://researchvessels.org/vessels/MV-0288.html,match_review.csv / El Austral,high,EL AUSTRAL
 08EH0492_1,DR. EDUARDO L. HOLMBERG,08EH,1992-05-09,https://cchdo.ucsd.edu/cruise/08EH0492_1,MV-0277,https://researchvessels.org/vessels/MV-0277.html,match_review.csv / Dr. Eduardo Holmberg,high,DR. EDUARDO L. HOLMBERG
 08EH1094_1,DR. EDUARDO L. HOLMBERG,08EH,1994-09-18,https://cchdo.ucsd.edu/cruise/08EH1094_1,MV-0277,https://researchvessels.org/vessels/MV-0277.html,match_review.csv / Dr. Eduardo Holmberg,high,DR. EDUARDO L. HOLMBERG
+11BG20220517,BELGICA,11BG,2022-05-17,https://cchdo.ucsd.edu/cruise/11BG20220517,MV-1215,https://researchvessels.org/vessels/MV-1215.html,"CCHDO alias 11BU20220517; researchvessels.org MV-1215 Belgica built 2020, ICES 11BU. MV-1442 is the 1884 Belgica.",high,BELGICA
 21OR257_1,OCEAN RESEARCHER,21OR,1990-10-11,https://cchdo.ucsd.edu/cruise/21OR257_1,MV-1235,https://researchvessels.org/vessels/MV-1235.html,match_review.csv / OCEAN RESEARCHER I,high,OCEAN RESEARCHER
 21OR266_2,OCEAN RESEARCHER,21OR,1990-12-26,https://cchdo.ucsd.edu/cruise/21OR266_2,MV-1235,https://researchvessels.org/vessels/MV-1235.html,match_review.csv / OCEAN RESEARCHER I,high,OCEAN RESEARCHER
 21OR287_1,OCEAN RESEARCHER,21OR,1991-06-26,https://cchdo.ucsd.edu/cruise/21OR287_1,MV-1235,https://researchvessels.org/vessels/MV-1235.html,match_review.csv / OCEAN RESEARCHER I,high,OCEAN RESEARCHER

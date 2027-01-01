@@ -257,6 +257,7 @@ def vessel_record(vessel_id: str, name: str | None, confidence: str) -> dict:
         "confidence": confidence,
         "vessel_link_confidence": confidence,
         "probable_ship_label": "probable ship" if confidence == "probable" else None,
+        "probable_ship_reason": None,
     }
     return record
 
@@ -325,7 +326,10 @@ def resolve_vessel(cruise: dict, matches: list[dict], cruise_links: dict[str, di
             display = "Moana Wave"
         if confidence == "probable" and display:
             display = display.replace(" (probable)", "")
-        return vessel_record(vessel_id, display, confidence)
+        record = vessel_record(vessel_id, display, confidence)
+        if expocode == "BIOS19930309":
+            record["probable_ship_reason"] = "Cape Hatteras relieved Weatherbird II in early 1993."
+        return record
     return high_confidence_vessel(cruise, matches)
 
 

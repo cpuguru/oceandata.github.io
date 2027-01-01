@@ -131,6 +131,22 @@ def main() -> int:
     if "Weatherbird II" not in bios:
         fail("BIOS cruise missing display ship name")
 
+    cape = read(SITE / "cruise" / "BIOS19930309" / "index.html")
+    if "probable ship" not in cape:
+        fail("BIOS19930309 missing probable ship label")
+    if "Cape Hatteras relieved Weatherbird II in early 1993." not in cape:
+        fail("BIOS19930309 missing the documented probable match reason")
+    if "https://researchvessels.org/vessels/MV-0177.html" not in cape:
+        fail("BIOS19930309 missing Cape Hatteras vessel URL")
+
+    belgica = read(SITE / "cruise" / "11BG20220517" / "index.html")
+    if "https://researchvessels.org/vessels/MV-1215.html" not in belgica:
+        fail("11BG20220517 must link the 2020 Belgica MV-1215")
+    if "MV-1442.html" in belgica:
+        fail("11BG20220517 still links the 1884 Belgica MV-1442")
+    if "11BU20220517" not in belgica:
+        fail("11BG20220517 missing CCHDO alias 11BU20220517")
+
     p15_cruise = read(samples["P15S-cruise"])
     if "/woce-data/line/P15S/" not in p15_cruise:
         fail("P15S cruise page does not link to the P15S line page")
