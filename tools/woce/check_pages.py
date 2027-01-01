@@ -139,6 +139,15 @@ def main() -> int:
     if "https://researchvessels.org/vessels/MV-0177.html" not in cape:
         fail("BIOS19930309 missing Cape Hatteras vessel URL")
 
+    for code in ("35MF68SUZIL", "35MF71JADE_1", "35MFCIVA_1", "35MF75_1"):
+        marion = read(SITE / "cruise" / code / "index.html")
+        if "https://researchvessels.org/vessels/MV-1567.html" not in marion:
+            fail(f"{code} missing Marion Dufresne (1972) vessel URL")
+        if "probable ship" not in marion:
+            fail(f"{code} missing probable ship label")
+        if "MARION DUFRESNE" not in marion:
+            fail(f"{code} display ship name changed")
+
     belgica = read(SITE / "cruise" / "11BG20220517" / "index.html")
     if "https://researchvessels.org/vessels/MV-1215.html" not in belgica:
         fail("11BG20220517 must link the 2020 Belgica MV-1215")
@@ -217,8 +226,8 @@ def main() -> int:
     if "https://researchvessels.org/vessels/MV-1133.html" not in ship_index:
         fail("Ship list is missing the Weatherbird II vessel link")
     sogen_item = ship_index.split("SOGEN MARU", 1)
-    if len(sogen_item) < 2 or "researchvessels.org" in sogen_item[1].split("</li>", 1)[0]:
-        fail("SOGEN MARU must stay unlinked on the ship list")
+    if len(sogen_item) < 2 or "https://researchvessels.org/vessels/MV-1573.html" not in sogen_item[1].split("</li>", 1)[0]:
+        fail("Ship list is missing the SOGEN MARU vessel link")
     if "wait for a later milestone" in ship_index:
         fail("Ship list still says vessel links wait for a later milestone")
 
@@ -240,8 +249,18 @@ def main() -> int:
         fail("Polarstern ship page is missing the checked spelling see-also link")
 
     sogen_ship = read(SITE / "ship" / "sogen-maru" / "index.html")
-    if "researchvessels.org" in sogen_ship:
-        fail("SOGEN MARU ship page must not invent a vessel link")
+    if "https://researchvessels.org/vessels/MV-1573.html" not in sogen_ship:
+        fail("SOGEN MARU ship page is missing MV-1573")
+    if "SOGEN MARU" not in sogen_ship:
+        fail("SOGEN MARU ship page is missing the display name")
+
+    sogen_cruise = read(SITE / "cruise" / "49GD9101_1" / "index.html")
+    if "https://researchvessels.org/vessels/MV-1573.html" not in sogen_cruise:
+        fail("49GD9101_1 missing Sogen Maru vessel URL")
+    if "SOGEN MARU" not in sogen_cruise:
+        fail("49GD9101_1 display ship name changed")
+    if "probable ship" in sogen_cruise:
+        fail("49GD9101_1 should not carry a probable ship label")
 
     multi = read(SITE / "cruise" / "90CT40_1" / "index.html")
     if "https://researchvessels.org/vessels/MV-0851.html" not in multi:

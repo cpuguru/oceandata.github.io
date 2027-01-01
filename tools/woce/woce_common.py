@@ -20,18 +20,7 @@ VESSEL_MATCHES = TOOLS / "vessel_matches_final.csv"
 CRUISE_LINKS = TOOLS / "cruise_links_final.csv"
 CANONICAL_VESSEL_RE = re.compile(r"^https://researchvessels\.org/vessels/MV-\d+\.html$")
 MV_ID_RE = re.compile(r"^MV-\d+$")
-MUST_STAY_UNLINKED = {
-    "35MF68SUZIL",
-    "35MF71JADE_1",
-    "35MFCIVA_1",
-    "35MF75_1",
-    "492S9110_1",
-    "492S9208_1",
-    "492SSY9310_1",
-    "492SSY9411_1",
-    "492SSY9607_1",
-    "492SSY9610_1",
-}
+MUST_STAY_UNLINKED = set()
 
 CCHDO_LIST_URL = "https://cchdo.ucsd.edu/api/v1/cruise/all"
 CCHDO_ROBOTS_URL = "https://cchdo.ucsd.edu/robots.txt"

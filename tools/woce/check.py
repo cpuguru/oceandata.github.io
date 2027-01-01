@@ -226,7 +226,10 @@ def check_tree(folder: Path) -> dict:
         if item.get("vessel_link_confidence") == "probable":
             if item.get("probable_ship_label") != "probable ship":
                 fail(f"Probable ship label missing for {row['expocode']}")
-            if item.get("display_ship_name") not in {"Weatherbird II", "Cape Hatteras"}:
+            if row["expocode"] in {"35MF68SUZIL", "35MF71JADE_1", "35MFCIVA_1", "35MF75_1"}:
+                if vessel.get("id") != "MV-1567" or item.get("display_ship_name") != "MARION DUFRESNE":
+                    fail(f"{row['expocode']} must stay a probable Marion Dufresne link to MV-1567")
+            elif item.get("display_ship_name") not in {"Weatherbird II", "Cape Hatteras"}:
                 fail(f"BIOS display name missing for {row['expocode']}")
         aliases = item.get("aliases") or []
         keys = [alias_key(value) for value in aliases]
@@ -243,16 +246,16 @@ def check_tree(folder: Path) -> dict:
     recomputed = coverage(cruises, tracks, parameters)
     if recomputed["cruises"] != 1320 or recomputed["tracks"] != 1210:
         fail("Coverage totals do not match the expected cruise and track counts")
-    if recomputed["high_confidence_vessel_links"] != 924:
-        fail("Expected 924 high vessel links")
-    if recomputed["probable_vessel_links"] != 336 or recomputed["unlinked_vessel"] != 60:
-        fail("Vessel link counts do not match 336 probable and 60 unlinked")
+    if recomputed["high_confidence_vessel_links"] != 948:
+        fail("Expected 948 high vessel links")
+    if recomputed["probable_vessel_links"] != 340 or recomputed["unlinked_vessel"] != 32:
+        fail("Vessel link counts do not match 340 probable and 32 unlinked")
     report_counts = report.get("counts") or {}
     for key, value in recomputed.items():
         if report_counts.get(key) != value:
             fail(f"build_report.json count {key} is {report_counts.get(key)}, recomputed {value}")
-    if (report.get("expected_counts") or {}).get("high_confidence_vessel_links") != 924:
-        fail("build report baseline is not 924 high links")
+    if (report.get("expected_counts") or {}).get("high_confidence_vessel_links") != 948:
+        fail("build report baseline is not 948 high links")
 
     digests = report.get("output_sha256") or {}
     for name, digest in digests.items():
