@@ -601,6 +601,31 @@
       "name": "Shirase (1982)",
       "built": 1982,
       "ices": "49ZS"
+    },
+    "MV-1567": {
+      "name": "Marion Dufresne (1972)",
+      "built": 1972,
+      "ices": "35M1"
+    },
+    "MV-1568": {
+      "name": "Shoyo (1972)",
+      "built": 1972,
+      "ices": "492S"
+    },
+    "MV-1569": {
+      "name": "Le Noroit",
+      "built": null,
+      "ices": "35LL"
+    },
+    "MV-1571": {
+      "name": "Endeavour",
+      "built": 1965,
+      "ices": "18EN"
+    },
+    "MV-1572": {
+      "name": "Monowai",
+      "built": 1960,
+      "ices": "61AA"
     }
   }
 }
