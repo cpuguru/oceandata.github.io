@@ -1,0 +1,19 @@
+{
+  "cruises": 1320,
+  "cruise_pages": 1320,
+  "line_pages": 300,
+  "year_pages": 37,
+  "ship_pages": 138,
+  "html_files_under_woce_data": 1813,
+  "woce_data_bytes": 23339075,
+  "cruise_pages_bytes": 18222702,
+  "line_labels": 300,
+  "corrections": [
+    "09AR200103",
+    "18DD20020630",
+    "31TC044_1",
+    "32MW037_1",
+    "32MW080_1",
+    "32MW091_1"
+  ]
+}

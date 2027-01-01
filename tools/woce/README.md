@@ -70,3 +70,17 @@ Unknown values are null. Pressure is stored as pressure. Vessel links use
 `https://researchvessels.org/vessels/MV-####.html`. High confidence links and
 probable BIOS links come from `vessel_matches_final.csv` and
 `cruise_links_final.csv`. Probable links carry the label `probable ship`.
+
+## Cruise and line pages
+
+Milestone 3 writes plain HTML pages from the committed index:
+
+```
+python3 tools/woce/build_pages.py
+python3 tools/woce/check_pages.py
+```
+
+That writes `/woce-data/cruise/{expocode}/`, `/woce-data/line/`,
+`/woce-data/year/`, and `/woce-data/ship/`. Pages work without scripts.
+CCHDO listed dates stay in the index. Verified date corrections from
+`date_corrections_final.csv` are shown beside those listed values.

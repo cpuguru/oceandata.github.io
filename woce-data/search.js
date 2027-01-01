@@ -189,6 +189,7 @@
     } else {
       bits.push('<a href="' + NCEI_URL + '" target="_blank" rel="noopener">NCEI accession 0000841<span class="visually-hidden"> (opens in a new tab)</span></a>');
     }
+    bits.push('<a href="/woce-data/cruise/' + encodeURIComponent(cruise.expocode) + '/">Cruise page</a>');
     return bits.join(" · ");
   }
 
@@ -223,7 +224,7 @@
       aliasEl.hidden = false;
       aliasEl.innerHTML = "<p>This code matches more than one cruise. Choose one:</p><ul>" +
         result.aliasChoices.map(function (code) {
-          return '<li><a href="?q=' + encodeURIComponent(code) + '">' + escapeHtml(code) + "</a></li>";
+          return '<li><a href="/woce-data/cruise/' + encodeURIComponent(code) + '/">' + escapeHtml(code) + "</a></li>";
         }).join("") + "</ul>";
     }
 
@@ -274,8 +275,9 @@
       tr.setAttribute("data-series-member", seriesKey);
     }
     tr.innerHTML =
-      "<td><button type=\"button\" class=\"pick-cruise\" data-expocode=\"" + escapeHtml(info.expocode) +
-      "\">" + escapeHtml(info.expocode) + "</button></td>" +
+      "<td><a href=\"/woce-data/cruise/" + encodeURIComponent(info.expocode) + "/\">" + escapeHtml(info.expocode) +
+      "</a> <button type=\"button\" class=\"pick-cruise\" data-expocode=\"" + escapeHtml(info.expocode) +
+      "\">Map</button></td>" +
       "<td>" + escapeHtml(info.aliases) + "</td>" +
       "<td>" + info.shipHtml + "</td>" +
       "<td>" + escapeHtml(info.dates) + "</td>" +
@@ -295,8 +297,10 @@
       article.setAttribute("data-series-member", seriesKey);
     }
     article.innerHTML =
-      "<h3><button type=\"button\" class=\"pick-cruise\" data-expocode=\"" + escapeHtml(info.expocode) +
-      "\">" + escapeHtml(info.expocode) + "</button></h3>" +
+      "<h3><a href=\"/woce-data/cruise/" + encodeURIComponent(info.expocode) + "/\">" + escapeHtml(info.expocode) +
+      "</a></h3>" +
+      "<p><button type=\"button\" class=\"pick-cruise\" data-expocode=\"" + escapeHtml(info.expocode) +
+      "\">Show on map</button></p>" +
       "<p>Ship: " + info.shipHtml + "</p>" +
       "<p>Dates: " + escapeHtml(info.dates) + "</p>" +
       "<p>Line: " + escapeHtml(info.lines) + "</p>" +
