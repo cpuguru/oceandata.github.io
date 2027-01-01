@@ -1,5 +1,5 @@
 {
   "bucket": "woce-hydro",
-  "public_base_url": null,
-  "note": "Set public_base_url only after the bucket public base URL is known. Do not invent that URL."
+  "public_base_url": "https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev",
+  "note": "Public base URL for the woce-hydro R2 bucket. Derived STAC and page links use this value."
 }

@@ -55,10 +55,13 @@ def main() -> int:
     derived = [key for key in (sample.get("assets") or {}) if key.startswith("derived_")]
     if not derived:
         fail("STAC items are missing derived Parquet or Zarr assets")
-    if public_base_url() is None:
-        href = sample["assets"][derived[0]]["href"]
+    href = sample["assets"][derived[0]]["href"]
+    base = public_base_url()
+    if base is None:
         if href.startswith("http"):
             fail("Derived STAC href invented a host while public_base_url is unset")
+    elif not href.startswith(base.rstrip("/") + "/"):
+        fail("Derived STAC href does not use public_base_url")
     report = load_json(REPORTS / "size_report.json")
     if report.get("stac_items") != 1320:
         fail("Size report STAC count is not 1320")

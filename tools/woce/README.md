@@ -114,26 +114,45 @@ pages. The site menu lists `WOCE data` under History, next to
 Milestone 6 stage 1 pulls CCHDO bottle and CTD files for the 1,320 cruise
 index and writes derived analysis copies. Bulk files stay out of git.
 
+Rebuild from the repository root with Python 3.12. The stage 1 tree was
+built with Python 3.12.3 and these packages:
+
 ```
-python3 tools/woce/fetch_hydro.py
-python3 tools/woce/build_hydro.py
-python3 tools/woce/prepare_derived_upload.py
-python3 tools/woce/build_hydro_pages.py
-python3 tools/woce/check_hydro.py
+python3 -m pip install pyarrow==27.0.0 zarr==3.5.0 netCDF4==1.7.6 numpy==2.6.0
 ```
 
-The public base URL lives in `tools/woce/hydro_config.json`. Leave
-`public_base_url` null until the bucket public base URL is known.
+`pandas` and `xarray` are not required for the rebuild. Run the commands
+from `tools/woce`, in this order:
 
-`fetch_hydro.py` reads CCHDO `robots.txt` first, then the cruise list and
-the CCHDO file list. It downloads one preferred bottle or CTD file at a
-time, no faster than one request per second, with a clear user agent.
-Cached files are reused. HTTP 429 or repeated errors stop the run.
-Original files stay in the local cache only. Derived Parquet and Zarr are
-partitioned by WOCE line and start year, with an unassigned partition.
-Parquet, Zarr, and STAC stay under `data/woce/hydro/` and are gitignored.
-A later host copy would hold only those derived files and would link every
-original file at CCHDO. The draft pages are
+```
+cd tools/woce
+python3 fetch_hydro.py
+python3 build_hydro.py
+python3 prepare_derived_upload.py
+python3 build_hydro_pages.py
+python3 check_hydro.py
+```
+
+`fetch_hydro.py` reads CCHDO `robots.txt` first, then
+`https://www.oceandata.org/data/woce/cruises.json` and the CCHDO file list.
+It downloads one preferred bottle or CTD file at a time, no faster than one
+request per second, with a clear user agent. Cached files are reused. HTTP
+429 or repeated errors stop the run.
+
+`build_hydro.py` writes derived Parquet and Zarr partitioned by WOCE line
+and start year, with an unassigned partition, plus one STAC record per
+cruise. It removes the temporary monolithic Parquet files after the split.
+
+`prepare_derived_upload.py` rewrites STAC derived asset links from
+`tools/woce/hydro_config.json` and writes the checksum manifest. The public
+base URL is `https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev`.
+
+`build_hydro_pages.py` writes the methods and provenance pages.
+`check_hydro.py` validates the local tree.
+
+Original files stay in the local cache only. Parquet, Zarr, and STAC stay
+under `data/woce/hydro/` and are gitignored. A host copy holds only those
+derived files and links every original file at CCHDO. The draft pages are
 `/woce-data/hydrography/methods/` and
 `/woce-data/hydrography/provenance/`. They are not linked from the public
 menu. Example notebooks are `notebooks/woce_hydro_python.ipynb` and
