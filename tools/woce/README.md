@@ -117,16 +117,23 @@ index and writes derived analysis copies. Bulk files stay out of git.
 ```
 python3 tools/woce/fetch_hydro.py
 python3 tools/woce/build_hydro.py
+python3 tools/woce/prepare_derived_upload.py
 python3 tools/woce/build_hydro_pages.py
 python3 tools/woce/check_hydro.py
 ```
+
+The public base URL lives in `tools/woce/hydro_config.json`. Leave
+`public_base_url` null until the bucket public base URL is known.
 
 `fetch_hydro.py` reads CCHDO `robots.txt` first, then the cruise list and
 the CCHDO file list. It downloads one preferred bottle or CTD file at a
 time, no faster than one request per second, with a clear user agent.
 Cached files are reused. HTTP 429 or repeated errors stop the run.
-Original files, Parquet, Zarr, and STAC stay under `data/woce/hydro/` and
-are gitignored. The draft pages are
+Original files stay in the local cache only. Derived Parquet and Zarr are
+partitioned by WOCE line and start year, with an unassigned partition.
+Parquet, Zarr, and STAC stay under `data/woce/hydro/` and are gitignored.
+A later host copy would hold only those derived files and would link every
+original file at CCHDO. The draft pages are
 `/woce-data/hydrography/methods/` and
 `/woce-data/hydrography/provenance/`. They are not linked from the public
 menu. Example notebooks are `notebooks/woce_hydro_python.ipynb` and

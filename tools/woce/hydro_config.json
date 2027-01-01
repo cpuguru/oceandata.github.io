@@ -1,0 +1,5 @@
+{
+  "bucket": "woce-hydro",
+  "public_base_url": null,
+  "note": "Set public_base_url only after the bucket public base URL is known. Do not invent that URL."
+}

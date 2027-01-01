@@ -21,10 +21,12 @@ from hydro_common import (
     REPORTS,
     STAC,
     ZARR,
+    derived_href,
     dump_json,
     line_partition,
     load_json,
     original_dir,
+    public_base_url,
     sha256_file,
     utc_now,
     write_text_lf,
@@ -365,6 +367,8 @@ def stac_item(cruise: dict, files: list[dict], downloads: list[dict], notes: lis
             "type": "Polygon",
             "coordinates": [[[west, south], [east, south], [east, north], [west, north], [west, south]]],
         }
+    line = line_partition(cruise)
+    year = year_partition(cruise)
     assets = {
         "cchdo_cruise": {
             "href": cruise.get("url"),
@@ -373,6 +377,25 @@ def stac_item(cruise: dict, files: list[dict], downloads: list[dict], notes: lis
             "title": "CCHDO cruise page",
         }
     }
+    for kind, media in (
+        ("bottle", "application/vnd.apache.parquet"),
+        ("ctd", "application/vnd.apache.parquet"),
+    ):
+        parquet_path = PARQUET / f"line={line}" / f"year={year}" / f"{kind}.parquet"
+        if parquet_path.exists():
+            assets[f"derived_{kind}_parquet"] = {
+                "href": derived_href(f"parquet/line={line}/year={year}/{kind}.parquet"),
+                "type": media,
+                "roles": ["data"],
+                "title": f"Derived {kind} Parquet for line {line} year {year}",
+            }
+        zarr_path = ZARR / f"line={line}" / f"year={year}" / f"{kind}.zarr"
+        if zarr_path.exists():
+            assets[f"derived_{kind}_zarr"] = {
+                "href": derived_href(f"zarr/line={line}/year={year}/{kind}.zarr"),
+                "roles": ["data"],
+                "title": f"Derived {kind} Zarr for line {line} year {year}",
+            }
     for item in files:
         key = f"cchdo_{item.get('id')}"
         assets[key] = {
@@ -417,8 +440,18 @@ def stac_item(cruise: dict, files: list[dict], downloads: list[dict], notes: lis
             "notes": notes or None,
         },
         "links": [
-            {"rel": "collection", "href": "./collection.json", "type": "application/json"},
-            {"rel": "self", "href": f"./items/{cruise['expocode']}.json", "type": "application/geo+json"},
+            {
+                "rel": "collection",
+                "href": derived_href("stac/collection.json") if public_base_url() else "./collection.json",
+                "type": "application/json",
+            },
+            {
+                "rel": "self",
+                "href": derived_href(f"stac/items/{cruise['expocode']}.json")
+                if public_base_url()
+                else f"./items/{cruise['expocode']}.json",
+                "type": "application/geo+json",
+            },
             {"rel": "via", "href": cruise.get("url"), "type": "text/html", "title": "CCHDO cruise page"},
         ],
         "assets": assets,
@@ -557,6 +590,26 @@ def main(argv=None) -> int:
 
     bottle_info = write_parquet_two_pass("bottle", sorted(tmp_bottle.glob("*.parquet")), PARQUET / "bottle.parquet")
     ctd_info = write_parquet_two_pass("ctd", sorted(tmp_ctd.glob("*.parquet")), PARQUET / "ctd.parquet")
+    from partition_parquet import partition_file
+
+    bottle_parts = partition_file("bottle")
+    ctd_parts = partition_file("ctd")
+    for kind in ("bottle", "ctd"):
+        monolithic = PARQUET / f"{kind}.parquet"
+        if monolithic.exists():
+            monolithic.unlink()
+    bottle_info = {
+        "path": "parquet/line=*/year=*/bottle.parquet",
+        "rows": bottle_parts["source_rows"],
+        "bytes": bottle_parts["bytes"],
+        "files": bottle_parts["partitions"],
+    }
+    ctd_info = {
+        "path": "parquet/line=*/year=*/ctd.parquet",
+        "rows": ctd_parts["source_rows"],
+        "bytes": ctd_parts["bytes"],
+        "files": ctd_parts["partitions"],
+    }
 
     zarr_parts = []
     for (line, year), groups in sorted(partition_tables.items()):
@@ -607,7 +660,13 @@ def main(argv=None) -> int:
         "r2_free_tier_gb": 10,
         "r2_used_gb": 0.37,
         "r2_remaining_gb": 9.63,
-        "fits_r2_remaining": total_bytes < 9.63 * (1024 ** 3),
+        "upload_candidate": {
+            "parts": ["parquet", "zarr", "stac"],
+            "bytes": sizes["parquet"]["bytes"] + sizes["zarr"]["bytes"] + sizes["stac"]["bytes"],
+            "files": sizes["parquet"]["files"] + sizes["zarr"]["files"] + sizes["stac"]["files"],
+            "note": "Original CCHDO files stay in the local cache and are linked at CCHDO. They are not part of the upload candidate.",
+        },
+        "fits_r2_remaining": (sizes["parquet"]["bytes"] + sizes["zarr"]["bytes"] + sizes["stac"]["bytes"]) < 9.63 * (1024 ** 3),
     }
     write_text_lf(REPORTS / "size_report.json", dump_json(report, indent=2))
     print(json.dumps({k: report[k] for k in ("cruises", "parsed", "total_bytes", "total_files", "fits_r2_remaining", "zarr_partitions", "stac_items")}, indent=2))

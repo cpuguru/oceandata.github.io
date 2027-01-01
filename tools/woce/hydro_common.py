@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOLS = Path(__file__).resolve().parent
 DATA_OUT = ROOT / "data" / "woce"
 HYDRO_ROOT = DATA_OUT / "hydro"
+HYDRO_CONFIG = TOOLS / "hydro_config.json"
 CACHE = HYDRO_ROOT / "cache"
 ORIGINALS = HYDRO_ROOT / "originals"
 PARQUET = HYDRO_ROOT / "parquet"
@@ -198,3 +199,26 @@ def year_partition(cruise: dict) -> str:
 def original_dir(expocode: str) -> Path:
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", expocode)
     return ORIGINALS / safe
+
+
+def load_hydro_config() -> dict:
+    if not HYDRO_CONFIG.exists():
+        return {"bucket": "woce-hydro", "public_base_url": None}
+    return load_json(HYDRO_CONFIG)
+
+
+def public_base_url() -> str | None:
+    value = load_hydro_config().get("public_base_url")
+    if not value:
+        return None
+    text = str(value).strip().rstrip("/")
+    return text or None
+
+
+def derived_href(relative_path: str) -> str:
+    """Return a hosted URL when the public base is known, otherwise a relative path."""
+    rel = relative_path.lstrip("/")
+    base = public_base_url()
+    if base:
+        return f"{base}/{rel}"
+    return rel

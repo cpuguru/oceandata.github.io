@@ -41,8 +41,8 @@
         <h2 id="method-title">How I built this layer</h2>
         <p>I built this hydrography layer so a researcher can open derived bottle and CTD tables without losing the original CCHDO values, flags, or file links. I started from the 1,320 cruise index at https://www.oceandata.org/data/woce/cruises.json.</p>
         <p>I read the CCHDO robots.txt file first. I then read the CCHDO file list once, and I downloaded one bottle or CTD file at a time, no faster than one request per second. I used a clear user agent. I cached every file locally. I stopped if CCHDO returned HTTP 429 or repeated errors. I did not put personal contacts or email addresses in the derived files or on these pages.</p>
-        <p>For each cruise I preferred the current exchange file. If CCHDO listed no exchange file, I used the WOCE file, then netCDF. I kept the original downloaded files in a local cache. I wrote derived copies with standardized names, units, and quality flags, and I kept the original values and flags beside them. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
-        <p>I wrote one Parquet file for bottle data and one Parquet file for CTD data. I wrote Zarr stores partitioned by WOCE line and start year. Cruises with no line sit in the unassigned partition. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise.</p>
+        <p>For each cruise I preferred the current exchange file. If CCHDO listed no exchange file, I used the WOCE file, then netCDF. I kept the original downloaded files in a local cache only. I wrote derived copies with standardized names, units, and quality flags, and I kept the original values and flags beside them. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
+        <p>I partitioned both Parquet and Zarr by WOCE line and start year. Cruises with no line sit in the unassigned partition. A researcher can read one line and year without opening the whole collection. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise. A later host copy would hold only the derived Parquet, Zarr, and STAC files. The original CCHDO files would stay at CCHDO.</p>
       </section>
       <section class="woce-panel" aria-labelledby="counts-title">
         <h2 id="counts-title">What this stage produced</h2>
@@ -51,9 +51,10 @@
           <li>CTD cruises parsed: 1068. CTD rows: 82317165.</li>
           <li>Cruises with no downloaded bottle or CTD file: 113.</li>
           <li>Odd cruise notes: 29.</li>
-          <li>Total local output: 3315105298 bytes in 64235 files.</li>
+          <li>Derived upload candidate: 2205538803 bytes in 63377 files.</li>
         </ul>
-        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis.</p>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis. I did not upload the derived files, and I did not publish these pages.</p>
+        <p>The public base URL is not set. I keep that value in tools/woce/hydro_config.json. I will point derived Parquet, Zarr, and STAC links at the hosted copies only after that URL is known.</p>
       </section>
 
       <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>

@@ -49,11 +49,12 @@
           <li>1 January 2027: I read https://www.oceandata.org/data/woce/cruises.json and confirmed 1,320 cruise records.</li>
           <li>1 January 2027: I read CCHDO robots.txt. The file disallows nothing for this user agent.</li>
           <li>1 January 2027: I read the CCHDO file list and linked every original file for each indexed cruise. I dropped submission contacts and email addresses from public records.</li>
-          <li>1 January 2027: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present.</li>
-          <li>1 January 2027: I built derived Parquet and Zarr copies. Original values and flags stay in columns whose names start with orig_.</li>
-          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. I did not upload these files to Cloudflare R2. I did not publish these pages on the live site.</li>
+          <li>1 January 2027: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
+          <li>1 January 2027: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
+          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not upload these files to Cloudflare R2. I did not publish these pages on the live site.</li>
         </ol>
-        <p>Local output measured after the build: 3315105298 bytes and 64235 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
+        <p>A later host copy would include only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload candidate. Derived upload candidate measured after the build: 2205538803 bytes and 63377 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
+        <p>The public base URL is not set. I keep that value in tools/woce/hydro_config.json. I will point derived Parquet, Zarr, and STAC links at the hosted copies only after that URL is known.</p>
       </section>
 
       <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>

@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from hydro_common import CACHE, DASH_RE, EMAIL_RE, HYDRO_ROOT, PARQUET, REPORTS, ROOT, STAC, load_json
+from hydro_common import CACHE, DASH_RE, EMAIL_RE, HYDRO_ROOT, PARQUET, REPORTS, ROOT, STAC, load_json, public_base_url
 
 PAGES = [
     ROOT / "woce-data" / "hydrography" / "methods" / "index.html",
@@ -41,9 +41,24 @@ def main() -> int:
         files = load_json(CACHE / "cruise_files.json").get(item["id"]) or []
         if len(cchdo_assets) != len(files):
             fail(f"{item['id']} links {len(cchdo_assets)} CCHDO files, expected {len(files)}")
-    for path in [PARQUET / "bottle.parquet", PARQUET / "ctd.parquet"]:
-        if not path.exists():
-            fail(f"Missing {path}")
+    bottle_parts = list(PARQUET.glob("line=*/year=*/bottle.parquet"))
+    ctd_parts = list(PARQUET.glob("line=*/year=*/ctd.parquet"))
+    if not bottle_parts:
+        fail("Missing partitioned bottle Parquet files")
+    if not ctd_parts:
+        fail("Missing partitioned CTD Parquet files")
+    if (PARQUET / "bottle.parquet").exists() or (PARQUET / "ctd.parquet").exists():
+        fail("Monolithic Parquet files should not remain after partitioning")
+    if not (PARQUET / "line=unassigned").exists():
+        fail("Missing unassigned Parquet partition")
+    sample = load_json(STAC / "items" / items[0].name)
+    derived = [key for key in (sample.get("assets") or {}) if key.startswith("derived_")]
+    if not derived:
+        fail("STAC items are missing derived Parquet or Zarr assets")
+    if public_base_url() is None:
+        href = sample["assets"][derived[0]]["href"]
+        if href.startswith("http"):
+            fail("Derived STAC href invented a host while public_base_url is unset")
     report = load_json(REPORTS / "size_report.json")
     if report.get("stac_items") != 1320:
         fail("Size report STAC count is not 1320")
