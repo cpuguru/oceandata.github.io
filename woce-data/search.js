@@ -262,8 +262,7 @@
       }
     });
 
-    announce((result.count === 1 ? "1 cruise matches. " : result.count + " cruises match. ") +
-      result.withoutPositions + " cruises in the index have no positions.");
+    announce(result.count === 1 ? "1 cruise matches." : result.count + " cruises match.");
   }
 
   function cruiseTableRow(row, seriesKey) {
