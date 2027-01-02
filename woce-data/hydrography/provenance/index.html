@@ -51,14 +51,14 @@
           <li>1 January 2027: I read the CCHDO file list and linked every original file for each indexed cruise. I dropped submission contacts and email addresses from public records.</li>
           <li>1 January 2027: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
           <li>1 January 2027: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
-          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not publish these pages on the live site.</li>
-          <li>2 January 2027: I corrected quality flags, units, depth, stations, positions, and missing codes after an independent review. The earlier host copy still holds the previous rebuild until a new upload.</li>
+          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO.</li>
+          <li>2 January 2027: I corrected quality flags, units, depth, stations, positions, and missing codes after an independent review. The derived Parquet, Zarr, and STAC files are published on the public host as of Jan 2, 2027, with originals linked at CCHDO.</li>
         </ol>
-        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: 3384063436 bytes and 95703 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
+        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. The derived Parquet, Zarr, and STAC files are published on the public host as of Jan 2, 2027, with originals linked at CCHDO. Published measure: 3,384,230,464 bytes and 95,703 files. Missing cruise records: 113. Odd cruise notes: 30. The new odd note is 318M20111103, whp_netcdf.</p>
         <p>I host the derived copies under one public base URL. Start from <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/stac/collection.json">the STAC collection</a>. Parquet keys look like parquet/line=LINE/year=YEAR/bottle.parquet. Zarr keys look like zarr/line=LINE/year=YEAR/ctd.zarr. The bucket does not list folders, so those folder addresses are not links.</p>
       </section>
 
-      <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>
+      <p class="index-foot">Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>
     </div>
   </main>
   <footer class="site-footer">
