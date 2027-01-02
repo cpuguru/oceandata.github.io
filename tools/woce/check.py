@@ -181,6 +181,20 @@ def check_tree(folder: Path) -> dict:
         fail("Search rows are not in the same expocode order as cruises.json")
     if set(cruise_codes) != set(selected_codes):
         fail("Cruise membership does not match the selected CCHDO set")
+    blob = (folder / "cruises.json").read_text(encoding="utf-8")
+    for name in (
+        "pr18_j/pr18_i_nc_ctd.zip",
+        "p02e/p02e_1_nc_ctd.zip",
+        "pr17_d/pr17_d_ctd.zip",
+        "ar07wa/ar07wa_nc_ctd.zip",
+        "pr15_gg/pr15_ff_nc_ctd.zip",
+        "pr06_h/pr06_h_nc_ctd.zip",
+        "pr06_f/pr06_nc_ctd.zip",
+    ):
+        if name in blob:
+            fail(f"Broken 2002 archive name still in cruises.json: {name}")
+    if "pr18_j_nc_ctd.zip" not in blob or "pr15_gg_nc_ctd.zip" not in blob:
+        fail("Confirmed 2002 archive names missing from cruises.json")
     if set(fingerprints["pages"]) != set(selected_codes):
         fail("Fingerprint keys do not match the selected cruise set")
     if len(set(cruise_codes)) != len(cruise_codes):

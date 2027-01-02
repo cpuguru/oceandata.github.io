@@ -96,11 +96,12 @@
     "License fields keep the license value only. Contact names and emails are omitted.",
     "Unknown values are null. The string none is not used for missing data.",
     "2002 DVD links are taken from inventory file_path and file names, never built from line names.",
-    "Nothing on the public site links to these files in milestone 1."
+    "Nothing on the public site links to these files in milestone 1.",
+    "Eleven 2002 archive links use the NOAA file names confirmed on 2 January 2027. Two inventory names with no archive package are omitted."
   ],
   "output_sha256": {
     "alias_collisions.json": "82cc62ccec7a3550c324c2299bcdaf2c2c0fb954dda975597550f262f3393dbc",
-    "cruises.json": "60c133b0b4858a1dc456fde111a471278e8ebd795b150910bc78b588fe4892f3",
+    "cruises.json": "0246225553703c515ca9ba8b4a91e91212e15df95ec3d1e1c1b150379e23830d",
     "inventory_matches.json": "3e9eb4c7932540b6b19e11d9e513f746b43497d5c9716f169383ec856ddae067",
     "later_line_cruises.json": "41be6ba5df27cac7230513bdf4b223725ecad78466d8b966792ba5b3b112b98e",
     "parameters.json": "5b5822a8525e53befa37b22d85fad47c70d920a2d55706d174ceca93d46a0734",
@@ -129,8 +130,8 @@
       "gzip_bytes": 819
     },
     "cruises.json": {
-      "bytes": 2297218,
-      "gzip_bytes": 182319
+      "bytes": 2296921,
+      "gzip_bytes": 182305
     },
     "inventory_matches.json": {
       "bytes": 35782,

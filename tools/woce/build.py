@@ -324,11 +324,34 @@ def match_inventory(rows, raw):
     return matches, attached, method_counts
 
 
+# Inventory names that do not match the NOAA archive file names.
+# Each replacement was opened and its EXPOCODE confirmed on 2 January 2027.
+ARCHIVE_NAME_FIXES = {
+    ("./data/repeat/pacific/pr18/pr18_j/", "pr18_i_nc_ctd.zip"): "pr18_j_nc_ctd.zip",
+    ("./data/onetime/pacific/p02/p02e/", "p02e_1_nc_hyd.zip"): "p02e1_nc_hyd.zip",
+    ("./data/onetime/pacific/p02/p02e/", "p02e_1_nc_ctd.zip"): "p02e1_nc_ctd.zip",
+    ("./data/repeat/pacific/pr17/pr17_d/", "pr17_d_ctd.zip"): "pr17_d_nc_ctd.zip",
+    ("./data/repeat/atlantic/ar07w/ar07wa/", "ar07wa_nc_hyd.zip"): "ar07w_a_nc_hyd.zip",
+    ("./data/repeat/atlantic/ar07w/ar07wa/", "ar07wa_nc_ctd.zip"): "ar07w_a_nc_ctd.zip",
+    ("./data/onetime/pacific/p08/p08n/p08n_a/", "p08n_nc_ctd.zip"): "p08n_a_nc_ctd.zip",
+    ("./data/onetime/pacific/p08/p08n/p08n_b/", "p08n_nc_ctd.zip"): "p08n_b_nc_ctd.zip",
+    ("./data/repeat/pacific/pr15/pr15_gg/", "pr15_ff_nc_ctd.zip"): "pr15_gg_nc_ctd.zip",
+}
+# Inventory names with no matching package in the NOAA archive folder.
+ARCHIVE_NAME_DROP = {
+    ("./data/repeat/pacific/pr06/pr06_h/", "pr06_h_nc_ctd.zip"),
+    ("./data/repeat/pacific/pr06/pr06_f/", "pr06_nc_ctd.zip"),
+}
+
+
 def dvd_archive_url(row):
     path = row.get("file_path") or ""
     name = row.get("file_compressed_name") or row.get("file_name") or ""
     require(path.startswith("./data/") and ".." not in path.split("/"), f"Unexpected NOAA path {path}")
     require(name, f"Inventory row {row.get('_line')} has no file name")
+    if (path, name) in ARCHIVE_NAME_DROP:
+        return None
+    name = ARCHIVE_NAME_FIXES.get((path, name), name)
     return NOAA_WHP_BASE + quote(path[2:] + name, safe="/")
 
 
@@ -360,6 +383,8 @@ def dvd_details(rows):
             counts[param] = count
         for row in items:
             url = dvd_archive_url(row)
+            if not url:
+                continue
             archives[url] = archives.get(url, 0) + 1
         key = "CTD" if data_type == "WOCE_CTD" else "bottle"
         out[key] = {

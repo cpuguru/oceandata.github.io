@@ -100,6 +100,18 @@ def main() -> int:
                 fail(f"Cite box missing on {label}")
             if "Current version at CCHDO" not in text or "2002 release at NCEI" not in text:
                 fail(f"Current or 2002 labels missing on {label}")
+            if "CLIVAR and Carbon Hydrographic Data Office (CCHDO)" not in text:
+                fail(f"CCHDO author string missing on {label}")
+            if "Accessed" not in text or "1 January 2027" not in text:
+                fail(f"Access date missing on {label}")
+            cruise = by_code.get(label) or by_code.get(path.parent.name)
+            if cruise and cruise.get("dvd_2002"):
+                if "2002 release citation" not in text:
+                    fail(f"2002 citation missing on matched cruise {label}")
+            elif cruise and "2002 release citation" in text:
+                fail(f"2002 citation shown without a matched inventory record on {label}")
+            if cruise and not cruise.get("dvd_2002") and "I found no match in the 2002 inventory." not in text:
+                fail(f"Unmatched cruise {label} missing the no-match sentence")
             if "Open current files at CCHDO" not in text:
                 fail(f"CCHDO button missing on {label}")
 
@@ -110,6 +122,33 @@ def main() -> int:
         fail("3175MB93 quality flag is not shown as a warning")
     if "ar21_b_nc_ctd.zip" not in mb93:
         fail("3175MB93 2002 package link missing")
+    broken = [
+        "pr18_j/pr18_i_nc_ctd.zip",
+        "p02e/p02e_1_nc_hyd.zip",
+        "p02e/p02e_1_nc_ctd.zip",
+        "pr17_d/pr17_d_ctd.zip",
+        "ar07wa/ar07wa_nc_hyd.zip",
+        "ar07wa/ar07wa_nc_ctd.zip",
+        "p08n_a/p08n_nc_ctd.zip",
+        "p08n_b/p08n_nc_ctd.zip",
+        "pr15_gg/pr15_ff_nc_ctd.zip",
+        "pr06_h/pr06_h_nc_ctd.zip",
+        "pr06_f/pr06_nc_ctd.zip",
+    ]
+    for path in cruise_pages:
+        text = read(path)
+        for name in broken:
+            if name in text:
+                fail(f"Broken 2002 package name {name} still on {path}")
+    tully = read(SITE / "cruise" / "18DD9601_1" / "index.html")
+    if "pr06_h/pr06_h_nc_ctd.zip" in tully:
+        fail("18DD9601_1 still links a missing 2002 CTD package")
+    tully_f = read(SITE / "cruise" / "18DD9505_1" / "index.html")
+    if "pr06_f/pr06_nc_ctd.zip" in tully_f:
+        fail("18DD9505_1 still links a missing 2002 CTD package")
+    fixed = read(SITE / "cruise" / "49TU9307_1" / "index.html")
+    if "pr18_j_nc_ctd.zip" not in fixed:
+        fail("49TU9307_1 missing confirmed 2002 package name")
 
     moana = read(samples["32MW037_1"])
     if "Moana Wave" not in moana:
@@ -223,6 +262,10 @@ def main() -> int:
         fail("Ship list is missing the Moana Wave display name")
     if "probable ship" not in ship_index:
         fail("Ship list is missing the probable ship label")
+    if "(1 cruises)" in ship_index or "(1 indexed cruises)" in read(SITE / "line" / "index.html"):
+        fail("Singular cruise count still uses a plural label")
+    if "Other labels at CCHDO" not in read(SITE / "line" / "index.html"):
+        fail("Line index is missing the other CCHDO labels group")
     if "https://researchvessels.org/vessels/MV-1133.html" not in ship_index:
         fail("Ship list is missing the Weatherbird II vessel link")
     sogen_item = ship_index.split("SOGEN MARU", 1)

@@ -109,7 +109,7 @@ All expected counts matched.
 ## Sizes
 
 - alias_collisions.json: 2603 bytes uncompressed, 819 bytes gzip
-- cruises.json: 2297218 bytes uncompressed, 182319 bytes gzip
+- cruises.json: 2296921 bytes uncompressed, 182305 bytes gzip
 - inventory_matches.json: 35782 bytes uncompressed, 3554 bytes gzip
 - later_line_cruises.json: 80301 bytes uncompressed, 8046 bytes gzip
 - parameters.json: 2696884 bytes uncompressed, 236806 bytes gzip
@@ -132,3 +132,4 @@ All expected counts matched.
 - Unknown values are null. The string none is not used for missing data.
 - 2002 DVD links are taken from inventory file_path and file names, never built from line names.
 - Nothing on the public site links to these files in milestone 1.
+- Eleven 2002 archive links use the NOAA file names confirmed on 2 January 2027. Two inventory names with no archive package are omitted.

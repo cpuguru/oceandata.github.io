@@ -122,8 +122,16 @@ def main() -> int:
                     fail(f"{path} does not link to {href}")
 
     hydro = read(SITE / "streams" / "hydrography" / "index.html")
-    if "Related today does not mean the same data, updated" not in hydro:
+    if "Today's service is related, but it is not an updated copy of the WOCE data." not in hydro:
         fail("Hydrography stream page missing related-today warning")
+    winds = read(SITE / "streams" / "satellite-winds" / "index.html")
+    if "There were no WOCE satellite DACs" in winds:
+        fail("Satellite winds page still says there were no WOCE satellite DACs")
+    if "CERSAT at IFREMER" not in winds:
+        fail("Satellite winds page missing the CERSAT DAC credit")
+    met = read(SITE / "streams" / "surface-meteorology" / "index.html")
+    if "6,479 surface meteorology files" not in met:
+        fail("Surface meteorology page still treats 6,479 as cruise days")
     if "https://cchdo.ucsd.edu/" not in hydro:
         fail("Hydrography stream page missing CCHDO link")
 
@@ -138,14 +146,18 @@ def main() -> int:
             fail(f"WIST page missing poster author {name}")
     if "I designed and developed WIST and its backend" not in wist:
         fail("WIST page missing Doug White role")
-    if "I asked Conlon" not in wist or "I wrote that Conlon" not in wist:
-        fail("WIST page is not in Doug's first person")
+    if "Patrick Conlon, an undergraduate intern, wired in many of the searches." not in wist:
+        fail("WIST page missing the Conlon credit line")
+    if "February 12, 2001" in wist or "January 7, 2002" in wist or "September 11, 2002" in wist:
+        fail("WIST page still has dated Conlon email details")
+    if "November 26, 2002" in wist or "without crashes" in wist:
+        fail("WIST page still has the Crease quote or the crash claim")
+    if "Developer: Patrick Conlon" in wist:
+        fail("WIST page shows Developer: Patrick Conlon")
     if "White asked Conlon" in wist or "White wrote" in wist:
         fail("WIST page still uses third person for Doug")
-    if "wiring in the searches" not in wist:
-        fail("WIST page missing intern role")
-    if "About box" not in wist:
-        fail("WIST page must say the About box is left out")
+    if "Items held, not published" in wist or "Held, not published" in wist:
+        fail("WIST page still lists held items")
     if "Final WOCE Conference.ppt" not in wist:
         fail("WIST page missing poster file name")
     if "pull request" in wist:
@@ -168,10 +180,12 @@ def main() -> int:
     docs = read(SITE / "documents" / "index.html")
     if "Final WOCE Conference.ppt" not in docs:
         fail("Documents page missing poster file name")
-    if "woce/" not in docs:
+    if "redesign-2002" not in docs:
         fail("Documents page missing summer 2002 redesign folder name")
-    if "GUI2.TIF" not in docs or "diudvd.zip" not in docs:
-        fail("Documents page must list held items")
+    if "Held, not published" in docs or "GUI2.TIF" in docs or "diudvd.zip" in docs:
+        fail("Documents page still lists held items")
+    if "Link out to the Wayback capture" in docs:
+        fail("Documents page still has the working rights note")
     if docs.count('data-label="Copy">Archived copy, checked January 1, 2027</td>') != 31:
         fail("Documents page must label 31 linked working captures as checked")
     if "not yet verified" in docs:
@@ -208,8 +222,10 @@ def main() -> int:
         fail("Documents page missing redesign drafts PDF")
     if "NOAA Corps Collection (Commander John Bortniak)" not in docs:
         fail("Documents page missing home page photo credit")
-    if "about2.htm" not in docs or "offices2.htm" not in docs:
-        fail("Documents page must note that about2.htm and offices2.htm were left out")
+    if "I left out two contact pages." not in docs:
+        fail("Documents page must say two contact pages were left out")
+    if "about2.htm" in docs or "offices2.htm" in docs:
+        fail("Documents page still names the omitted contact pages")
     if 'data-label="Item">28</td>' not in docs:
         fail("Item 28 row missing")
     item28 = docs.split('data-label="Item">28</td>', 1)[1].split("</tr>", 1)[0]
@@ -233,6 +249,13 @@ def main() -> int:
             fail(f"Became page missing {phrase}")
     if "Succession diagram" not in became or "same succession as a list" not in became:
         fail("Became page needs a diagram and a list")
+
+    sitemap = ROOT / "woce-sitemap.xml"
+    if not sitemap.exists() or "/woce-data/" not in sitemap.read_text(encoding="utf-8"):
+        fail("WOCE sitemap is missing /woce-data/ addresses")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "https://www.oceandata.org/woce-sitemap.xml" not in robots:
+        fail("robots.txt does not list the WOCE sitemap")
 
     if (ROOT / "woce.html").exists():
         woce = (ROOT / "woce.html").read_text(encoding="utf-8")

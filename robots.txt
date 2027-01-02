@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.oceandata.org/sitemap.xml
+Sitemap: https://www.oceandata.org/woce-sitemap.xml
