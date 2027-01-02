@@ -146,6 +146,7 @@ cruise. It removes the temporary monolithic Parquet files after the split.
 `prepare_derived_upload.py` rewrites STAC derived asset links from
 `tools/woce/hydro_config.json` and writes the checksum manifest. The public
 base URL is `https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev`.
+The uploaded derived tree is 2,205,959,250 bytes in 63,377 objects.
 
 `build_hydro_pages.py` writes the methods and provenance pages.
 `check_hydro.py` validates the local tree.

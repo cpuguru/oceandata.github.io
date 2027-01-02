@@ -51,9 +51,10 @@
           <li>1 January 2027: I read the CCHDO file list and linked every original file for each indexed cruise. I dropped submission contacts and email addresses from public records.</li>
           <li>1 January 2027: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
           <li>1 January 2027: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
-          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not upload these files to Cloudflare R2. I did not publish these pages on the live site.</li>
+          <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not publish these pages on the live site.</li>
+          <li>2 January 2027: I recorded that the derived Parquet, Zarr, and STAC files were uploaded to the public woce-hydro bucket. Original CCHDO files were not uploaded.</li>
         </ol>
-        <p>A later host copy would include only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload candidate. Derived upload candidate measured after the build: 2205959244 bytes and 63377 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
+        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: 2205959250 bytes and 63377 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
         <p>Derived copies are hosted at <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/stac/collection.json">the STAC collection</a>, <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/parquet/">Parquet</a>, and <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/zarr/">Zarr</a>.</p>
       </section>
 

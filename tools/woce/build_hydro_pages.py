@@ -119,7 +119,7 @@ def methods_body(report: dict) -> str:
           <li>Odd cruise notes: {esc(len(odd))}.</li>
           <li>Derived upload candidate: {esc((report.get("upload_candidate") or {}).get("bytes"))} bytes in {esc((report.get("upload_candidate") or {}).get("files"))} files.</li>
         </ul>
-        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis. I did not upload the derived files, and I did not publish these pages.</p>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis. The derived Parquet, Zarr, and STAC files are uploaded. I did not publish these pages.</p>
         <p>{hosted_note()}</p>
       </section>
 """
@@ -141,9 +141,10 @@ def provenance_body(report: dict) -> str:
           <li>{SOURCE_DATE}: I read the CCHDO file list and linked every original file for each indexed cruise. I dropped submission contacts and email addresses from public records.</li>
           <li>{SOURCE_DATE}: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
           <li>{SOURCE_DATE}: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
-          <li>{SOURCE_DATE}: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not upload these files to Cloudflare R2. I did not publish these pages on the live site.</li>
+          <li>{SOURCE_DATE}: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not publish these pages on the live site.</li>
+          <li>2 January 2027: I recorded that the derived Parquet, Zarr, and STAC files were uploaded to the public woce-hydro bucket. Original CCHDO files were not uploaded.</li>
         </ol>
-        <p>A later host copy would include only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload candidate. Derived upload candidate measured after the build: {esc((report.get("upload_candidate") or {}).get("bytes"))} bytes and {esc((report.get("upload_candidate") or {}).get("files"))} files. Missing cruise records: {esc(len(report.get("missing_cruises") or []))}. Odd cruise notes: {esc(len(report.get("odd_cruises") or []))}.</p>
+        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: {esc((report.get("upload_candidate") or {}).get("bytes"))} bytes and {esc((report.get("upload_candidate") or {}).get("files"))} files. Missing cruise records: {esc(len(report.get("missing_cruises") or []))}. Odd cruise notes: {esc(len(report.get("odd_cruises") or []))}.</p>
         <p>{hosted_note()}</p>
       </section>
 """
