@@ -108,3 +108,54 @@ That writes `/woce-data/streams/`, one page per Version 3 stream,
 pages. The site menu lists `WOCE data` under History, next to
 `WOCE Data Information Unit`. The generators do not change CSP or
 `/css/site.css`.
+
+## Hydrography analysis copies
+
+Milestone 6 stage 1 pulls CCHDO bottle and CTD files for the 1,320 cruise
+index and writes derived analysis copies. Bulk files stay out of git.
+
+Rebuild from the repository root with Python 3.12. The stage 1 tree was
+built with Python 3.12.3 and these packages:
+
+```
+python3 -m pip install pyarrow==27.0.0 zarr==3.5.0 netCDF4==1.7.6 numpy==2.6.0
+```
+
+`pandas` and `xarray` are not required for the rebuild. Run the commands
+from `tools/woce`, in this order:
+
+```
+cd tools/woce
+python3 fetch_hydro.py
+python3 build_hydro.py
+python3 prepare_derived_upload.py
+python3 build_hydro_pages.py
+python3 check_hydro.py
+```
+
+`fetch_hydro.py` reads CCHDO `robots.txt` first, then
+`https://www.oceandata.org/data/woce/cruises.json` and the CCHDO file list.
+It downloads one preferred bottle or CTD file at a time, no faster than one
+request per second, with a clear user agent. Cached files are reused. HTTP
+429 or repeated errors stop the run.
+
+`build_hydro.py` writes derived Parquet and Zarr partitioned by every WOCE
+line on the cruise and by start year, with an unassigned partition, plus
+one STAC record per cruise. It removes the temporary monolithic Parquet
+files and the per-cruise Parquet folders after the split.
+
+`prepare_derived_upload.py` rewrites STAC derived asset links from
+`tools/woce/hydro_config.json` and writes the checksum manifest. The public
+base URL lives only in that config file. The previous host copy is
+2,205,959,250 bytes in 63,377 objects and is out of date until a new upload.
+
+`build_hydro_pages.py` writes the methods and provenance pages.
+`check_hydro.py` validates the local tree.
+
+Original files stay in the local cache only. Parquet, Zarr, and STAC stay
+under `data/woce/hydro/` and are gitignored. A host copy holds only those
+derived files and links every original file at CCHDO. The draft pages are
+`/woce-data/hydrography/methods/` and
+`/woce-data/hydrography/provenance/`. They are not linked from the public
+menu. Example notebooks are `notebooks/woce_hydro_python.ipynb` and
+`notebooks/woce_hydro_r.ipynb`.

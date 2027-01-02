@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How I pulled CCHDO bottle and CTD files and built derived analysis copies.">
+  <meta name="author" content="Doug White">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#071018">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Hydrography methods | oceandata.org</title>
+  <link rel="canonical" href="https://www.oceandata.org/woce-data/hydrography/methods/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/woce-data/woce-data.css">
+</head>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand" href="/index.html">oceandata.org</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-mast">
+      <div class="container">
+        <p class="kicker">WOCE hydrography</p>
+        <h1>Hydrography methods</h1>
+        <p class="lede">How I pulled CCHDO bottle and CTD files and built derived analysis copies.</p>
+      </div>
+    </header>
+    <div class="container section">
+
+      <section class="woce-panel" aria-labelledby="method-title">
+        <h2 id="method-title">How I built this layer</h2>
+        <p>I built this hydrography layer so a researcher can open derived bottle and CTD tables without losing the original CCHDO values, flags, or file links. I started from the 1,320 cruise index at https://www.oceandata.org/data/woce/cruises.json.</p>
+        <p>I read the CCHDO robots.txt file first. I then read the CCHDO file list once, and I downloaded one bottle or CTD file at a time, no faster than one request per second. I used a clear user agent. I cached every file locally. I stopped if CCHDO returned HTTP 429 or repeated errors. I did not put personal contacts or email addresses in the derived files or on these pages.</p>
+        <p>For each cruise I preferred a dataset file, then a merged file. Within that choice I preferred exchange, then WOCE, then netCDF. I kept the original downloaded files in a local cache only. I wrote derived copies with standardized names and quality flags. I kept each source unit in a column whose name ends with _unit. I did not convert milliliters per liter into micromoles per kilogram. Pressure stays pressure in dbar. Where the source column is depth in meters, I kept it as depth. I did not convert pressure to depth.</p>
+        <p>I partitioned both Parquet and Zarr by every WOCE line on the cruise and by start year. Cruises with no line sit in the unassigned partition. A cruise with more than one line is stored in each of those line folders. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise. A host copy holds only the derived Parquet, Zarr, and STAC files. The original CCHDO files stay at CCHDO.</p>
+        <p>I left source comment lines unread. I kept original values as text after removing outer spaces. I kept latitude and longitude of minus 9 degrees, because that position is real. I treated WOCE missing codes of minus 9, and exchange missing codes near minus 999, as missing measurements. <a href="../provenance/">The provenance page</a> records citation guidance and the changelog.</p>
+      </section>
+      <section class="woce-panel" aria-labelledby="counts-title">
+        <h2 id="counts-title">What this stage produced</h2>
+        <ul class="browse-list">
+          <li>Bottle cruises parsed: 761. Bottle rows: 972,077.</li>
+          <li>CTD cruises parsed: 1068. CTD rows: 82,317,165.</li>
+          <li>Cruises with no downloaded bottle or CTD file: 113.</li>
+          <li>Odd cruise notes: 29. These notes record cruises parsed from a non-exchange file, plus the CTD files for 06AQANTXII_1 that are raw Sea-Bird files.</li>
+          <li>Derived files ready for a later upload: 3,384,063,436 bytes in 95,703 files.</li>
+        </ul>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. I cite CCHDO for the original measurements. This derived layer is a working copy for analysis. The earlier host copy is out of date until I upload this rebuild. I did not publish these pages.</p>
+        <p>I host the derived copies under one public base URL. Start from <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/stac/collection.json">the STAC collection</a>. Parquet keys look like parquet/line=LINE/year=YEAR/bottle.parquet. Zarr keys look like zarr/line=LINE/year=YEAR/ctd.zarr. The bucket does not list folders, so those folder addresses are not links.</p>
+      </section>
+
+      <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ocean data work by Doug White of CPU Guru LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>
