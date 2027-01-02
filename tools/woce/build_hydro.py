@@ -24,6 +24,7 @@ from hydro_common import (
     derived_href,
     dump_json,
     line_partition,
+    line_partitions,
     load_json,
     original_dir,
     public_base_url,
@@ -91,9 +92,11 @@ def flatten_row(parsed: dict, cruise: dict, download: dict) -> dict:
         "bottle": values.get("BTLNBR"),
         "date": values.get("DATE"),
         "time": values.get("TIME"),
-        "latitude": _to_float(values.get("LATITUDE")),
-        "longitude": _to_float(values.get("LONGITUDE")),
+        "latitude": _to_float(values.get("LATITUDE"), kind="position"),
+        "longitude": _to_float(values.get("LONGITUDE"), kind="position"),
     }
+    source_format = parsed.get("source_format") or "exchange"
+    units = parsed.get("units") or {}
     for name, raw in values.items():
         key = str(name)
         row[f"orig_{key}"] = None if raw is None else str(raw)
@@ -101,9 +104,18 @@ def flatten_row(parsed: dict, cruise: dict, download: dict) -> dict:
         if flag is not None:
             row[f"orig_{key}_flag"] = str(flag)
         std, _unit = standard_name(key)
+        source_unit = units.get(key) or units.get(key.upper())
+        if key.upper() in {"LATITUDE", "LONGITUDE"}:
+            row[key.lower()] = _to_float(raw, kind="position")
+            if source_unit:
+                row[f"{key.lower()}_unit"] = source_unit
+            continue
         if std:
-            number = _to_float(raw)
+            number = _to_float(raw, source_format=source_format)
             row[std] = number
+            if source_unit:
+                row[f"{std}_unit"] = source_unit
+                row[f"orig_{key}_unit"] = source_unit
             if flag is not None:
                 row[f"{std}_flag"] = str(flag)
                 row[f"{std}_flag_std"] = standardize_flag(flag, key, data_type)
@@ -119,9 +131,11 @@ def flatten_row(parsed: dict, cruise: dict, download: dict) -> dict:
             LONGITUDE := "LONGITUDE",
             "SECT_ID",
         }:
-            number = _to_float(raw)
+            number = _to_float(raw, source_format=source_format)
             if number is not None:
                 row[f"std_{key.lower()}"] = number
+            if source_unit:
+                row[f"std_{key.lower()}_unit"] = source_unit
             if flag is not None:
                 row[f"std_{key.lower()}_flag"] = str(flag)
                 row[f"std_{key.lower()}_flag_std"] = standardize_flag(flag, key, data_type)
@@ -332,7 +346,7 @@ def write_zarr_partition(kind: str, line: str, year: str, tables: list[Path]) ->
         if name in table.column_names:
             values = ["" if v is None else str(v) for v in table[name].to_pylist()]
             width = max((len(v) for v in values), default=1)
-            root.create_array(name, data=np.array(values, dtype=f"U{max(width, 1)}"), overwrite=True)
+            root.create_array(name, data=np.array(values, dtype=f"U{max(width, 1)}"), dimension_names=("row",), overwrite=True)
     for name in numeric:
         if name not in table.column_names:
             continue
@@ -345,12 +359,12 @@ def write_zarr_partition(kind: str, line: str, year: str, tables: list[Path]) ->
                     data.append(float(value))
                 except (TypeError, ValueError):
                     data.append(np.nan)
-        root.create_array(name, data=np.asarray(data, dtype="float64"), overwrite=True)
+        root.create_array(name, data=np.asarray(data, dtype="float64"), dimension_names=("row",), overwrite=True)
         flag_name = f"{name}_flag"
         if flag_name in table.column_names:
             flags = ["" if v is None else str(v) for v in table[flag_name].to_pylist()]
             width = max((len(v) for v in flags), default=1)
-            root.create_array(flag_name, data=np.array(flags, dtype=f"U{max(width, 1)}"), overwrite=True)
+            root.create_array(flag_name, data=np.array(flags, dtype=f"U{max(width, 1)}"), dimension_names=("row",), overwrite=True)
     size = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())
     files = sum(1 for p in dest.rglob("*") if p.is_file())
     return {"path": str(dest.relative_to(HYDRO_ROOT)), "rows": table.num_rows, "bytes": size, "files": files}
@@ -410,7 +424,7 @@ def stac_item(cruise: dict, files: list[dict], downloads: list[dict], notes: lis
             "cchdo:data_format": item.get("data_format"),
         }
     for item in downloads:
-        key = f"local_{item.get('data_type')}"
+        key = f"cchdo_downloaded_{item.get('data_type')}"
         assets[key] = {
             "href": item.get("url"),
             "roles": ["data"],
@@ -423,7 +437,7 @@ def stac_item(cruise: dict, files: list[dict], downloads: list[dict], notes: lis
     return {
         "type": "Feature",
         "stac_version": "1.0.0",
-        "stac_extensions": [],
+        "stac_extensions": ["https://stac-extensions.github.io/file/v2.1.0/schema.json"],
         "id": cruise["expocode"],
         "geometry": geometry,
         "bbox": box,
@@ -546,7 +560,7 @@ def main(argv=None) -> int:
                 odd.append({"expocode": expocode, "reason": "missing_cached_file", "path": item.get("path")})
                 continue
             if item.get("hash_mismatch"):
-                odd.append({"expocode": expocode, "reason": "hash_mismatch", "url": item.get("url")})
+                raise SystemExit(f"Hash mismatch for {expocode} {item.get('url')}; stopping.")
             parsed = parse_original(path, expocode, item["data_type"], item["data_format"])
             if not parsed.get("ok"):
                 odd.append(
@@ -560,6 +574,13 @@ def main(argv=None) -> int:
                 )
                 continue
             rows = [flatten_row(row, cruise, item) for row in parsed.get("rows") or []]
+            lines = cruise.get("woce_lines") or []
+            atlantic = any(str(line).startswith("AR") for line in lines)
+            if atlantic:
+                for row in rows:
+                    lon = row.get("longitude")
+                    if isinstance(lon, (int, float)) and lon > 0 and row.get("source_format") == "woce":
+                        row["longitude"] = -lon
             if not rows:
                 odd.append({"expocode": expocode, "reason": "parsed_zero_rows", "data_type": item["data_type"]})
                 continue
@@ -576,7 +597,8 @@ def main(argv=None) -> int:
             dest_dir = tmp_bottle if item["data_type"] == "bottle" else tmp_ctd
             dest = dest_dir / f"{expocode}.parquet"
             pq.write_table(rows_to_table(rows), dest, compression="zstd")
-            partition_tables[(line_partition(cruise), year_partition(cruise))][item["data_type"]].append(dest)
+            for line in line_partitions(cruise):
+                partition_tables[(line, year_partition(cruise))][item["data_type"]].append(dest)
             parsed_counts[f"{item['data_type']}_rows"] += len(rows)
             parsed_counts[f"{item['data_type']}_cruises"] += 1
             got_types.add(item["data_type"])
@@ -590,6 +612,7 @@ def main(argv=None) -> int:
 
     bottle_info = write_parquet_two_pass("bottle", sorted(tmp_bottle.glob("*.parquet")), PARQUET / "bottle.parquet")
     ctd_info = write_parquet_two_pass("ctd", sorted(tmp_ctd.glob("*.parquet")), PARQUET / "ctd.parquet")
+    # partition step follows
     from partition_parquet import partition_file
 
     bottle_parts = partition_file("bottle")
@@ -612,11 +635,18 @@ def main(argv=None) -> int:
     }
 
     zarr_parts = []
-    for (line, year), groups in sorted(partition_tables.items()):
-        for kind in ("bottle", "ctd"):
-            info = write_zarr_partition(kind, line, year, groups[kind])
+    for kind in ("bottle", "ctd"):
+        for path in sorted(PARQUET.glob(f"line=*/year=*/{kind}.parquet")):
+            line = path.parent.parent.name.split("=", 1)[1]
+            year = path.parent.name.split("=", 1)[1]
+            info = write_zarr_partition(kind, line, year, [path])
             if info:
                 zarr_parts.append(info)
+    for folder in (tmp_bottle, tmp_ctd):
+        if folder.exists():
+            for path in folder.glob("*.parquet"):
+                path.unlink()
+            folder.rmdir()
 
     collection = {
         "type": "Collection",
@@ -629,8 +659,11 @@ def main(argv=None) -> int:
             "temporal": {"interval": [["1990-01-01T00:00:00Z", "2026-12-31T00:00:00Z"]]},
         },
         "links": [
-            {"rel": "item", "href": f"./items/{cruise['expocode']}.json", "type": "application/geo+json"}
-            for cruise in cruises
+            {"rel": "self", "href": derived_href("stac/collection.json"), "type": "application/json"},
+            *[
+                {"rel": "item", "href": f"./items/{cruise['expocode']}.json", "type": "application/geo+json"}
+                for cruise in cruises
+            ],
         ],
     }
     write_text_lf(STAC / "collection.json", dump_json(collection, indent=2))

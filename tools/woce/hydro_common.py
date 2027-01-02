@@ -180,14 +180,29 @@ def public_file_record(item: dict) -> dict:
     }
 
 
+def line_slug(label: str) -> str:
+    slug = str(label).replace("/", "--").replace("?", "-q")
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", slug).strip("-")
+    return slug or "unassigned"
+
+
 def line_partition(cruise: dict) -> str:
     lines = cruise.get("woce_lines") or []
     if not lines:
         return "unassigned"
-    label = str(lines[0])
-    slug = label.replace("/", "--").replace("?", "-q")
-    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", slug).strip("-")
-    return slug or "unassigned"
+    return line_slug(lines[0])
+
+
+def line_partitions(cruise: dict) -> list[str]:
+    lines = cruise.get("woce_lines") or []
+    if not lines:
+        return ["unassigned"]
+    out = []
+    for label in lines:
+        slug = line_slug(label)
+        if slug not in out:
+            out.append(slug)
+    return out or ["unassigned"]
 
 
 def year_partition(cruise: dict) -> str:

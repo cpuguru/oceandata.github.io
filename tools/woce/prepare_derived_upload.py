@@ -46,18 +46,48 @@ def rewrite_stac() -> int:
             downloads.get(cruise["expocode"]) or [],
             notes,
         )
+        assets = item.get("assets") or {}
+        for key in list(assets):
+            if not key.startswith("derived_"):
+                continue
+            href = assets[key].get("href") or ""
+            rel = href.split(".r2.dev/", 1)[-1] if ".r2.dev/" in href else href
+            path = HYDRO_ROOT / rel
+            if path.suffix == ".parquet" and path.exists():
+                import pyarrow.parquet as pq
+                table = pq.read_table(path, columns=["expocode"])
+                if cruise["expocode"] not in set(table.column("expocode").to_pylist()):
+                    assets.pop(key, None)
+            elif path.suffix == ".zarr" or str(path).endswith(".zarr"):
+                # Keep the Zarr link only when the matching Parquet partition holds the cruise.
+                sibling = Path(str(path).replace("/zarr/", "/parquet/").replace(".zarr", ".parquet"))
+                if sibling.exists():
+                    import pyarrow.parquet as pq
+                    table = pq.read_table(sibling, columns=["expocode"])
+                    if cruise["expocode"] not in set(table.column("expocode").to_pylist()):
+                        assets.pop(key, None)
+                else:
+                    assets.pop(key, None)
+        item["assets"] = assets
         write_text_lf(STAC / "items" / f"{cruise['expocode']}.json", dump_json(item, indent=2))
         count += 1
     collection = load_json(STAC / "collection.json")
     collection["links"] = [
         {
-            "rel": "item",
-            "href": derived_href(f"stac/items/{cruise['expocode']}.json")
-            if public_base_url()
-            else f"./items/{cruise['expocode']}.json",
-            "type": "application/geo+json",
-        }
-        for cruise in cruises
+            "rel": "self",
+            "href": derived_href("stac/collection.json") if public_base_url() else "./collection.json",
+            "type": "application/json",
+        },
+        *[
+            {
+                "rel": "item",
+                "href": derived_href(f"stac/items/{cruise['expocode']}.json")
+                if public_base_url()
+                else f"./items/{cruise['expocode']}.json",
+                "type": "application/geo+json",
+            }
+            for cruise in cruises
+        ],
     ]
     collection["woce:public_base_url"] = public_base_url()
     write_text_lf(STAC / "collection.json", dump_json(collection, indent=2))

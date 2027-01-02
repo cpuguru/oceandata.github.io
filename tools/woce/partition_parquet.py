@@ -16,14 +16,20 @@ import pyarrow.parquet as pq
 from hydro_common import PARQUET
 
 
-def row_group_key(table: pa.Table) -> tuple[str, str]:
-    lines = set(table.column("woce_line").to_pylist())
+def row_group_keys(table: pa.Table) -> list[tuple[str, str]]:
     years = set(table.column("year").to_pylist())
-    if len(lines) != 1 or len(years) != 1:
-        raise SystemExit("A Parquet row group mixed more than one line or year")
-    line = next(iter(lines)) or "unassigned"
-    year = next(iter(years)) or "unknown"
-    return str(line), str(year)
+    if len(years) != 1:
+        raise SystemExit("A Parquet row group mixed more than one year")
+    year = str(next(iter(years)) or "unknown")
+    labels = set()
+    if "woce_lines" in table.column_names:
+        for value in table.column("woce_lines").to_pylist():
+            if value:
+                labels.update(part for part in str(value).split(",") if part)
+    if not labels:
+        labels.add(str(table.column("woce_line")[0].as_py() or "unassigned"))
+    from hydro_common import line_slug
+    return [(line_slug(label) if label != "unassigned" else "unassigned", year) for label in sorted(labels)]
 
 
 def align_table(table: pa.Table, schema: pa.Schema) -> pa.Table:
@@ -46,8 +52,8 @@ def partition_file(kind: str) -> dict:
         table = reader.read_row_group(index)
         if table.num_rows == 0:
             continue
-        key = row_group_key(table)
-        schemas[key] = table.schema if key not in schemas else pa.unify_schemas([schemas[key], table.schema])
+        for key in row_group_keys(table):
+            schemas[key] = table.schema if key not in schemas else pa.unify_schemas([schemas[key], table.schema])
     writers: dict[tuple[str, str], pq.ParquetWriter] = {}
     rows = defaultdict(int)
     try:
@@ -55,13 +61,13 @@ def partition_file(kind: str) -> dict:
             table = reader.read_row_group(index)
             if table.num_rows == 0:
                 continue
-            key = row_group_key(table)
-            dest = PARQUET / f"line={key[0]}" / f"year={key[1]}" / f"{kind}.parquet"
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if key not in writers:
-                writers[key] = pq.ParquetWriter(dest, schemas[key], compression="zstd")
-            writers[key].write_table(align_table(table, schemas[key]))
-            rows[key] += table.num_rows
+            for key in row_group_keys(table):
+                dest = PARQUET / f"line={key[0]}" / f"year={key[1]}" / f"{kind}.parquet"
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if key not in writers:
+                    writers[key] = pq.ParquetWriter(dest, schemas[key], compression="zstd")
+                writers[key].write_table(align_table(table, schemas[key]))
+                rows[key] += table.num_rows
     finally:
         for writer in writers.values():
             writer.close()
@@ -83,8 +89,8 @@ def partition_file(kind: str) -> dict:
         )
     source_rows = reader.metadata.num_rows
     written_rows = sum(rows.values())
-    if written_rows != source_rows:
-        raise SystemExit(f"{kind} partition rows {written_rows} != source rows {source_rows}")
+    if written_rows < source_rows:
+        raise SystemExit(f"{kind} partition rows {written_rows} < source rows {source_rows}")
     return {
         "kind": kind,
         "source_rows": source_rows,

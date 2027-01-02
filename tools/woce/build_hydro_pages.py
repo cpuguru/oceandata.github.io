@@ -91,10 +91,11 @@ def hosted_note() -> str:
             "I will point derived Parquet, Zarr, and STAC links at the hosted copies only after that URL is known."
         )
     return (
-        "Derived copies are hosted at "
-        f'<a href="{esc(derived_href("stac/collection.json"))}">the STAC collection</a>, '
-        f'<a href="{esc(derived_href("parquet/"))}">Parquet</a>, and '
-        f'<a href="{esc(derived_href("zarr/"))}">Zarr</a>.'
+        "I host the derived copies under one public base URL. "
+        f'Start from <a href="{esc(derived_href("stac/collection.json"))}">the STAC collection</a>. '
+        "Parquet keys look like parquet/line=LINE/year=YEAR/bottle.parquet. "
+        "Zarr keys look like zarr/line=LINE/year=YEAR/ctd.zarr. "
+        "The bucket does not list folders, so those folder addresses are not links."
     )
 
 
@@ -107,19 +108,20 @@ def methods_body(report: dict) -> str:
         <h2 id="method-title">How I built this layer</h2>
         <p>I built this hydrography layer so a researcher can open derived bottle and CTD tables without losing the original CCHDO values, flags, or file links. I started from the 1,320 cruise index at https://www.oceandata.org/data/woce/cruises.json.</p>
         <p>I read the CCHDO robots.txt file first. I then read the CCHDO file list once, and I downloaded one bottle or CTD file at a time, no faster than one request per second. I used a clear user agent. I cached every file locally. I stopped if CCHDO returned HTTP 429 or repeated errors. I did not put personal contacts or email addresses in the derived files or on these pages.</p>
-        <p>For each cruise I preferred the current exchange file. If CCHDO listed no exchange file, I used the WOCE file, then netCDF. I kept the original downloaded files in a local cache only. I wrote derived copies with standardized names, units, and quality flags, and I kept the original values and flags beside them. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
-        <p>I partitioned both Parquet and Zarr by WOCE line and start year. Cruises with no line sit in the unassigned partition. A researcher can read one line and year without opening the whole collection. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise. A host copy holds only the derived Parquet, Zarr, and STAC files. The original CCHDO files stay at CCHDO.</p>
+        <p>For each cruise I preferred a dataset file, then a merged file. Within that choice I preferred exchange, then WOCE, then netCDF. I kept the original downloaded files in a local cache only. I wrote derived copies with standardized names and quality flags. I kept each source unit in a column whose name ends with _unit. I did not convert milliliters per liter into micromoles per kilogram. Pressure stays pressure in dbar. Where the source column is depth in meters, I kept it as depth. I did not convert pressure to depth.</p>
+        <p>I partitioned both Parquet and Zarr by every WOCE line on the cruise and by start year. Cruises with no line sit in the unassigned partition. A cruise with more than one line is stored in each of those line folders. I wrote one STAC record per cruise. Each STAC record links every original CCHDO file listed for that cruise. A host copy holds only the derived Parquet, Zarr, and STAC files. The original CCHDO files stay at CCHDO.</p>
+        <p>I left source comment lines unread. I kept original values as text after removing outer spaces. I kept latitude and longitude of minus 9 degrees, because that position is real. I treated WOCE missing codes of minus 9, and exchange missing codes near minus 999, as missing measurements. <a href="../provenance/">The provenance page</a> records citation guidance and the changelog.</p>
       </section>
       <section class="woce-panel" aria-labelledby="counts-title">
         <h2 id="counts-title">What this stage produced</h2>
         <ul class="browse-list">
-          <li>Bottle cruises parsed: {esc(parsed.get("bottle_cruises"))}. Bottle rows: {esc(parsed.get("bottle_rows"))}.</li>
-          <li>CTD cruises parsed: {esc(parsed.get("ctd_cruises"))}. CTD rows: {esc(parsed.get("ctd_rows"))}.</li>
+          <li>Bottle cruises parsed: {esc(parsed.get("bottle_cruises"))}. Bottle rows: {esc(f"{parsed.get('bottle_rows'):,}" if isinstance(parsed.get("bottle_rows"), int) else parsed.get("bottle_rows"))}.</li>
+          <li>CTD cruises parsed: {esc(parsed.get("ctd_cruises"))}. CTD rows: {esc(f"{parsed.get('ctd_rows'):,}" if isinstance(parsed.get("ctd_rows"), int) else parsed.get("ctd_rows"))}.</li>
           <li>Cruises with no downloaded bottle or CTD file: {esc(len(missing))}.</li>
-          <li>Odd cruise notes: {esc(len(odd))}.</li>
-          <li>Derived upload candidate: {esc((report.get("upload_candidate") or {}).get("bytes"))} bytes in {esc((report.get("upload_candidate") or {}).get("files"))} files.</li>
+          <li>Odd cruise notes: {esc(len(odd))}. These notes record cruises parsed from a non-exchange file, plus the CTD files for 06AQANTXII_1 that are raw Sea-Bird files.</li>
+          <li>Derived files ready for a later upload: {esc(f"{(report.get('upload_candidate') or {}).get('bytes'):,}" if isinstance((report.get('upload_candidate') or {}).get('bytes'), int) else (report.get('upload_candidate') or {}).get('bytes'))} bytes in {esc(f"{(report.get('upload_candidate') or {}).get('files'):,}" if isinstance((report.get('upload_candidate') or {}).get('files'), int) else (report.get('upload_candidate') or {}).get('files'))} files.</li>
         </ul>
-        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. Cite CCHDO for the original measurements. This derived layer is a working copy for analysis. The derived Parquet, Zarr, and STAC files are uploaded. I did not publish these pages.</p>
+        <p>Unknown stays unknown. A missing flag is not treated as a good measurement. I cite CCHDO for the original measurements. This derived layer is a working copy for analysis. The earlier host copy is out of date until I upload this rebuild. I did not publish these pages.</p>
         <p>{hosted_note()}</p>
       </section>
 """
@@ -129,8 +131,8 @@ def provenance_body(report: dict) -> str:
     return f"""
       <section class="woce-panel" aria-labelledby="cite-title">
         <h2 id="cite-title">Citation</h2>
-        <p>Cite the original cruise files for any measurement you use. CCHDO asks that you cite the archive snapshot that matches the access date, and that you cite individual cruises when the subset is small. CCHDO citation guidance is at https://cchdo.ucsd.edu/citation.</p>
-        <p>Suggested wording for this derived layer: White, D. (2027). WOCE hydrography analysis copies, stage 1. Derived from CCHDO bottle and CTD files for the 1,320 cruise index. oceandata.org. Original files remain at CCHDO.</p>
+        <p>Cite the original cruise files for any measurement you use. I follow the CCHDO citation guidance at <a href="https://learning.cchdo.io/policies_and_procedures/how_to_cite">https://learning.cchdo.io/policies_and_procedures/how_to_cite</a>. The requested citation is in the data file. Five cruises use a CC BY credit: 29AJ20160818, 06AQ20161216, 06M220180302, 58JH20190515, and 58JH20220524.</p>
+        <p>Suggested wording for this derived layer: White, D. (2 January 2027). WOCE hydrography analysis copies, stage 1. Derived from CCHDO bottle and CTD files for the 1,320 cruise index. https://www.oceandata.org/woce-data/hydrography/methods/. Accessed 2 January 2027. Original files remain at CCHDO.</p>
         <p>The cruise index citation stays on the cite page for the index. This changelog covers the hydrography copies only.</p>
       </section>
       <section class="woce-panel" aria-labelledby="log-title">
@@ -142,7 +144,7 @@ def provenance_body(report: dict) -> str:
           <li>{SOURCE_DATE}: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
           <li>{SOURCE_DATE}: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
           <li>{SOURCE_DATE}: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not publish these pages on the live site.</li>
-          <li>2 January 2027: I recorded that the derived Parquet, Zarr, and STAC files were uploaded to the public woce-hydro bucket. Original CCHDO files were not uploaded.</li>
+          <li>2 January 2027: I corrected quality flags, units, depth, stations, positions, and missing codes after an independent review. The earlier host copy still holds the previous rebuild until a new upload.</li>
         </ol>
         <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: {esc((report.get("upload_candidate") or {}).get("bytes"))} bytes and {esc((report.get("upload_candidate") or {}).get("files"))} files. Missing cruise records: {esc(len(report.get("missing_cruises") or []))}. Odd cruise notes: {esc(len(report.get("odd_cruises") or []))}.</p>
         <p>{hosted_note()}</p>

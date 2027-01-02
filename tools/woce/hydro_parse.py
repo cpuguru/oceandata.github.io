@@ -8,9 +8,10 @@ import re
 import zipfile
 from pathlib import Path
 
-MISSING_VALUES = {-999, -999.0, -999.0, -9, -9.0, -99, -99.0}
+MISSING_VALUES = {-999, -999.0}
 
 STANDARD_NAMES = {
+    "SAMPLE_DEPTH": ("depth_m", "m"),
     "CTDPRS": ("pressure_dbar", "dbar"),
     "PRESSURE": ("pressure_dbar", "dbar"),
     "REVPRS": ("rev_pressure_dbar", "dbar"),
@@ -75,7 +76,12 @@ BOTTLE_FLAG_STD = {
     "9": "not_drawn",
 }
 
-WOCE_BOTTLE_SKIP = {"QUALT", "QUALT1", "QUALT2", "QUALT3", "QUALT4"}
+WOCE_BOTTLE_SKIP = {"QUALT", "QUALIT", "QUALT1", "QUALIT1", "QUALT2", "QUALIT2", "QUALT3", "QUALT4"}
+
+
+def is_quality_name(name: str) -> bool:
+    upper = name.upper()
+    return upper.startswith("QUALT") or upper.startswith("QUALIT")
 
 
 def _clean(value):
@@ -87,7 +93,7 @@ def _clean(value):
     return text
 
 
-def _to_float(value):
+def _to_float(value, *, kind="measurement", source_format="exchange"):
     text = _clean(value)
     if text is None:
         return None
@@ -95,9 +101,15 @@ def _to_float(value):
         number = float(text)
     except ValueError:
         return None
-    if number in MISSING_VALUES or number <= -9 and abs(number + 999) < 0.001:
+    if kind == "position":
+        if abs(number) >= 999:
+            return None
+        return number
+    if text in {"-99.99", "-99.990", "99.9999", "-9.9999"}:
         return None
-    if number in (-999.0, -9.0, -99.0):
+    if source_format == "woce" and number <= -9:
+        return None
+    if number <= -999 or (number < 0 and abs(abs(number) - 999) < 0.051):
         return None
     return number
 
@@ -259,46 +271,69 @@ def _split_woce_header(line: str) -> list[str]:
 
 def parse_plain_bottle_table(text: str, expocode: str) -> dict:
     lines = [line.rstrip() for line in text.splitlines()]
-    header_idx = None
-    for i, line in enumerate(lines):
-        upper = line.upper()
-        if "BOTTLE" in upper and ("DEPTH" in upper or "SALT" in upper or "NO3" in upper):
-            header_idx = i
-            break
-    if header_idx is None:
-        return {"ok": False, "error": "plain_bottle_header_missing", "rows": []}
-    names = _split_woce_header(lines[header_idx])
     rename = {
         "BOTTLE": "BTLNBR",
-        "DEPTH": "CTDPRS",
+        "DEPTH": "SAMPLE_DEPTH",
         "NO3": "NITRAT",
         "PO4": "PHSPHT",
         "SIO3": "SILCAT",
         "O2": "OXYGEN",
         "SALT": "SALNTY",
     }
+    parsed = []
     station = None
     cast = None
     date = None
-    for line in lines[:header_idx]:
-        if "Station" in line and "Cast" in line:
-            parts = line.replace("Cast", " ").split()
-            nums = [p for p in parts if p.isdigit()]
+    latitude = None
+    longitude = None
+    names = None
+    units = {"DEPTH": "METERS", "NITRAT": "source", "PHSPHT": "source", "SILCAT": "source", "OXYGEN": "source", "SALNTY": "source"}
+    for line in lines:
+        upper = line.upper()
+        if "STATION" in upper and "CAST" in upper:
+            parts = line.replace("Cast", " ").replace("CAST", " ").split()
+            nums = [p for p in parts if p.replace(".", "", 1).isdigit()]
             if nums:
                 station = nums[0]
             if len(nums) > 1:
                 cast = nums[1]
-        if "GMT" in line:
-            date = line.strip()
-    parsed = []
-    for line in lines[header_idx + 1 :]:
-        parts = line.split()
-        if len(parts) < 2:
             continue
-        values = {"EXPOCODE": expocode, "STNNBR": station, "CASTNO": cast, "DATE": date}
+        if "GMT" in upper:
+            date = line.strip()
+            continue
+        if re.search(r"\d+\s+\d+(?:\.\d+)?\s+[NS]\s+\d+\s+\d+(?:\.\d+)?\s+[EW]", line):
+            match = re.search(
+                r"(\d+)\s+(\d+(?:\.\d+)?)\s+([NS])\s+(\d+)\s+(\d+(?:\.\d+)?)\s+([EW])",
+                line,
+            )
+            if match:
+                lat = float(match.group(1)) + float(match.group(2)) / 60.0
+                lon = float(match.group(4)) + float(match.group(5)) / 60.0
+                latitude = -lat if match.group(3) == "S" else lat
+                longitude = -lon if match.group(6) == "W" else lon
+            continue
+        if "BOTTLE" in upper and ("DEPTH" in upper or "SALT" in upper or "NO3" in upper):
+            names = _split_woce_header(line)
+            continue
+        if names is None:
+            continue
+        parts = line.split()
+        if len(parts) < 2 or not re.match(r"^[\d.+-]", parts[0]):
+            continue
+        values = {
+            "EXPOCODE": expocode,
+            "STNNBR": station,
+            "CASTNO": cast,
+            "DATE": date,
+            "LATITUDE": latitude,
+            "LONGITUDE": longitude,
+        }
         for i, name in enumerate(names):
             key = rename.get(name.upper(), name.upper())
-            values[key] = parts[i] if i < len(parts) else None
+            raw = parts[i] if i < len(parts) else None
+            if raw in {"-9999", "-9999.0", "-999"}:
+                raw = None
+            values[key] = raw
         parsed.append(
             {
                 "expocode": expocode,
@@ -306,10 +341,42 @@ def parse_plain_bottle_table(text: str, expocode: str) -> dict:
                 "source_format": "woce",
                 "values": values,
                 "flags": {},
-                "units": {},
+                "units": units,
             }
         )
-    return {"ok": bool(parsed), "rows": parsed, "parameters": names}
+    if not parsed:
+        return {"ok": False, "error": "plain_bottle_header_missing", "rows": []}
+    return {"ok": True, "rows": parsed, "parameters": names}
+
+
+def _spans(line: str) -> list[tuple[int, int, str]]:
+    return [(match.start(), match.end(), match.group()) for match in re.finditer(r"\S+", line.replace("*", " ") if False else line)]
+
+
+def flagged_columns(lines: list[str], header_idx: int, param_names: list[str]) -> list[str]:
+    header = lines[header_idx]
+    star_line = None
+    for line in lines[header_idx + 1 : header_idx + 6]:
+        if len(re.findall(r"\*+", line)) >= 2:
+            star_line = line
+            break
+    if not star_line:
+        return [name for name in param_names if name.upper() not in {"STNNBR", "CASTNO", "SAMPNO", "BTLNBR"}]
+    name_spans = [(match.start(), match.end(), match.group()) for match in re.finditer(r"\S+", header)]
+    star_spans = [(match.start(), match.end(), match.group()) for match in re.finditer(r"\*+", star_line)]
+    if star_spans and star_spans[-1][2] == "*":
+        star_spans = star_spans[:-1]
+    flagged = []
+    for start, end, name in name_spans:
+        if is_quality_name(name) or name.upper() in WOCE_BOTTLE_SKIP:
+            continue
+        if name not in param_names:
+            continue
+        for star_start, star_end, _stars in star_spans:
+            if star_start < end and star_end > start:
+                flagged.append(name)
+                break
+    return flagged
 
 
 def parse_woce_bottle(text: str, expocode: str) -> dict:
@@ -331,8 +398,9 @@ def parse_woce_bottle(text: str, expocode: str) -> dict:
         lines[data_start].strip().endswith("*") or set(lines[data_start].strip()) <= {"*", " "}
     ):
         data_start += 1
-    quality_names = [name for name in names if name.upper().startswith("QUALT")]
-    param_names = [name for name in names if name.upper() not in WOCE_BOTTLE_SKIP and not name.upper().startswith("QUALT")]
+    quality_names = [name for name in names if is_quality_name(name)]
+    param_names = [name for name in names if name.upper() not in WOCE_BOTTLE_SKIP and not is_quality_name(name)]
+    flag_params = flagged_columns(lines, header_idx, param_names)
     while data_start < len(lines):
         probe = lines[data_start].split()
         if not probe:
@@ -355,7 +423,6 @@ def parse_woce_bottle(text: str, expocode: str) -> dict:
         quality = ""
         if quality_names:
             quality = "".join(parts[len(param_names) :])
-        flag_params = [name for name in param_names if name.upper() not in {"STNNBR", "CASTNO", "SAMPNO", "BTLNBR"}]
         for i, name in enumerate(flag_params):
             if i < len(quality):
                 flags[name] = quality[i]
@@ -396,9 +463,10 @@ def parse_whp_ctd_ascii(text: str, expocode: str) -> dict:
     for i, line in enumerate(lines):
         upper = line.upper()
         if "STNNBR" in upper or re.search(r"\bTNNBR\b", upper):
-            match = re.search(r"S?TNNBR\s+(\S+)", line, re.I)
+            match = re.search(r"S?TNNBR\s+(.+?)\s+CASTNO", line, re.I)
             if match:
-                headers["STNNBR"] = match.group(1).strip()
+                station = "".join(ch for ch in match.group(1) if ch.isprintable()).strip()
+                headers["STNNBR"] = station.replace(" ", "")
             match = re.search(r"CASTNO\s+(\S+)", line, re.I)
             if match:
                 headers["CASTNO"] = match.group(1).strip()

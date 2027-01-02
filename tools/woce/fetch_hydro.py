@@ -40,16 +40,22 @@ PREFERRED_FORMATS = ("exchange", "woce", "cf_netcdf", "whp_netcdf", "netcdf")
 PREFERRED_ROLES = ("dataset", "merged")
 
 
+def role_rank(item: dict) -> int:
+    return 0 if item.get("role") == "dataset" else 1
+
+
 def choose_file(files: list[dict], data_type: str) -> dict | None:
     candidates = [
         item
         for item in files
         if item.get("data_type") == data_type and item.get("role") in PREFERRED_ROLES
     ]
+    dataset = [item for item in candidates if item.get("role") == "dataset"]
+    pool = dataset or candidates
     for fmt in PREFERRED_FORMATS:
-        matched = [item for item in candidates if item.get("data_format") == fmt]
+        matched = [item for item in pool if item.get("data_format") == fmt]
         if matched:
-            matched.sort(key=lambda item: (0 if item.get("role") == "dataset" else 1, item.get("id") or 0))
+            matched.sort(key=lambda item: (role_rank(item), item.get("id") or 0))
             return matched[0]
     return None
 

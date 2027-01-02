@@ -39,8 +39,8 @@
 
       <section class="woce-panel" aria-labelledby="cite-title">
         <h2 id="cite-title">Citation</h2>
-        <p>Cite the original cruise files for any measurement you use. CCHDO asks that you cite the archive snapshot that matches the access date, and that you cite individual cruises when the subset is small. CCHDO citation guidance is at https://cchdo.ucsd.edu/citation.</p>
-        <p>Suggested wording for this derived layer: White, D. (2027). WOCE hydrography analysis copies, stage 1. Derived from CCHDO bottle and CTD files for the 1,320 cruise index. oceandata.org. Original files remain at CCHDO.</p>
+        <p>Cite the original cruise files for any measurement you use. I follow the CCHDO citation guidance at <a href="https://learning.cchdo.io/policies_and_procedures/how_to_cite">https://learning.cchdo.io/policies_and_procedures/how_to_cite</a>. The requested citation is in the data file. Five cruises use a CC BY credit: 29AJ20160818, 06AQ20161216, 06M220180302, 58JH20190515, and 58JH20220524.</p>
+        <p>Suggested wording for this derived layer: White, D. (2 January 2027). WOCE hydrography analysis copies, stage 1. Derived from CCHDO bottle and CTD files for the 1,320 cruise index. https://www.oceandata.org/woce-data/hydrography/methods/. Accessed 2 January 2027. Original files remain at CCHDO.</p>
         <p>The cruise index citation stays on the cite page for the index. This changelog covers the hydrography copies only.</p>
       </section>
       <section class="woce-panel" aria-labelledby="log-title">
@@ -52,10 +52,10 @@
           <li>1 January 2027: I downloaded preferred bottle and CTD files, one request at a time, and cached them locally. I checked each file hash against the CCHDO file list when a hash was present. Those original files stay in the local cache only.</li>
           <li>1 January 2027: I built derived Parquet and Zarr copies, partitioned by WOCE line and start year, with an unassigned partition. Original values and flags stay in columns whose names start with orig_.</li>
           <li>1 January 2027: I wrote 1,320 STAC records, example notebooks, this methods page, and this changelog. Each STAC record links the original files at CCHDO. I did not publish these pages on the live site.</li>
-          <li>2 January 2027: I recorded that the derived Parquet, Zarr, and STAC files were uploaded to the public woce-hydro bucket. Original CCHDO files were not uploaded.</li>
+          <li>2 January 2027: I corrected quality flags, units, depth, stations, positions, and missing codes after an independent review. The earlier host copy still holds the previous rebuild until a new upload.</li>
         </ol>
-        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: 2205959250 bytes and 63377 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
-        <p>Derived copies are hosted at <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/stac/collection.json">the STAC collection</a>, <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/parquet/">Parquet</a>, and <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/zarr/">Zarr</a>.</p>
+        <p>The host copy includes only the derived Parquet, Zarr, and STAC files. Original CCHDO files are linked at CCHDO and are not part of that upload. Derived upload measured after the public rebuild: 3384063436 bytes and 95703 files. Missing cruise records: 113. Odd cruise notes: 29.</p>
+        <p>I host the derived copies under one public base URL. Start from <a href="https://pub-32bf906b68f940ad8d2487cb9ffa1377.r2.dev/stac/collection.json">the STAC collection</a>. Parquet keys look like parquet/line=LINE/year=YEAR/bottle.parquet. Zarr keys look like zarr/line=LINE/year=YEAR/ctd.zarr. The bucket does not list folders, so those folder addresses are not links.</p>
       </section>
 
       <p class="index-foot">Stage 1 draft. Source snapshot date 1 January 2027. These pages are not linked from the public menu.</p>
