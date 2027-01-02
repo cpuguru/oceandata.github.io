@@ -20,9 +20,23 @@ SHIP_DIR = SITE / "ship"
 CORRECTIONS = TOOLS / "date_corrections_final.csv"
 RELATED = TOOLS / "related_lines.json"
 RELATED_SHIPS = TOOLS / "related_ships.json"
-NCEI_ACCESSION = "https://www.ncei.noaa.gov/archive/accession/0000841"
+NCEI_ACCESSION = "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0000841"
 NCEI_ARCHIVE = "https://www.nodc.noaa.gov/archive/arc0116/0000841/"
-CCHDO_CITATION = "https://cchdo.ucsd.edu/citation"
+CCHDO_CITATION = "https://learning.cchdo.io/policies_and_procedures/how_to_cite"
+ACCESS_DATE = "1 January 2027"
+GROUPED_RECORDS = {
+    "IrmingerSea",
+    "IcelandSea",
+    "OMEX1NA",
+    "OMEX1NS",
+    "OMEX2",
+}
+ODD_DATE_NOTES = {
+    "06AQ19970625": "The CCHDO listed start is 1996-06-25, while the expocode date is 1997-06-25. The listed dates stay as CCHDO recorded them.",
+    "316N158_5": "The CCHDO listed dates run from 1998-07-18 to 2000-07-29. The listed dates stay as CCHDO recorded them.",
+    "18HU20070510": "The CCHDO listed dates run from 2007-05-10 to 2010-05-27. The listed dates stay as CCHDO recorded them.",
+    "41SS19940301": "The CCHDO listed dates run from 1994-03-01 to 1995-05-03. The listed dates stay as CCHDO recorded them.",
+}
 VESSEL_RE = re.compile(r"^https://researchvessels\.org/vessels/MV-\d+\.html$")
 SOURCE_DATE = "1 January 2027"
 INDEX_NOTE = "Index of 1,320 cruises from the 1 January 2027 snapshot."
@@ -184,6 +198,24 @@ def see_also_html(name: str, related: dict, ship_slugs: dict) -> str:
     )
 
 
+def date_note_html(cruise: dict) -> str:
+    code = cruise["expocode"]
+    notes = []
+    if code in GROUPED_RECORDS:
+        notes.append(
+            "This CCHDO record is a grouped series. The listed start and end cover more than one year."
+        )
+    if code in ODD_DATE_NOTES:
+        notes.append(ODD_DATE_NOTES[code])
+    if not notes:
+        return ""
+    items = "".join(f"<li>{esc(note)}</li>" for note in notes)
+    return (
+        '<div class="warn-box" role="note"><p class="warn">Date note. The CCHDO listed dates stay as recorded.</p>'
+        f"<ul>{items}</ul></div>"
+    )
+
+
 def flags_html(cruise: dict) -> str:
     flags = cruise.get("quality_flags") or []
     if not flags:
@@ -289,7 +321,7 @@ def dvd_html(cruise: dict) -> str:
         f"Working archive directory: {ext_link(NCEI_ARCHIVE, 'NOAA archive of accession 0000841')}.</p>",
     ]
     if not dvd:
-        bits.append("<p>2002 DVD hydrography details: unknown. This cruise has no matched 2002 inventory record in the index.</p>")
+        bits.append("<p>I found no match in the 2002 inventory.</p>")
         bits.append("</section>")
         return "\n".join(bits)
     bits.append("<p>These values are the historical 2002 release. They are not filled from current CCHDO files.</p>")
@@ -332,39 +364,55 @@ def cite_html(cruise: dict) -> str:
     year = (cruise.get("start") or "")[:4] or "unknown"
     ship = ship_name(cruise) or "unknown ship"
     cite = (
-        f"CCHDO. {year}. Hydrographic data from cruise {cruise['expocode']}, {ship}. "
-        f"Accessed from CCHDO {url}. "
+        f"CLIVAR and Carbon Hydrographic Data Office (CCHDO). {year}. "
+        f"Hydrographic data from cruise {cruise['expocode']}, {ship}. "
+        f"Accessed from CCHDO {url} on {ACCESS_DATE}. "
         f"See CCHDO citation guidance at {CCHDO_CITATION}."
     )
     ncei = (
         "NOAA National Centers for Environmental Information. WOCE Global Data, Version 3.0. "
         "NCEI Accession 0000841. "
-        f"{NCEI_ACCESSION}"
+        f"{NCEI_ACCESSION}. Accessed {ACCESS_DATE}."
     )
     bib = (
         "@misc{cchdo_" + re.sub(r"[^A-Za-z0-9]+", "_", cruise["expocode"]) + ",\n"
         f"  title = {{Hydrographic data from cruise {cruise['expocode']}}},\n"
-        "  author = {{CCHDO Hydrographic Data Office}},\n"
+        "  author = {{CLIVAR and Carbon Hydrographic Data Office (CCHDO)}},\n"
         f"  year = {{{year}}},\n"
-        f"  url = {{{url}}}\n"
+        f"  url = {{{url}}},\n"
+        f"  note = {{Accessed {ACCESS_DATE}}}\n"
         "}"
     )
-    return "\n".join(
+    bits = [
+        '<section class="woce-panel" aria-labelledby="cite-title">',
+        '<h2 id="cite-title">Cite this cruise</h2>',
+        "<p>Cite the cruise as recorded by CCHDO, and follow CCHDO citation guidance.",
+    ]
+    if cruise.get("dvd_2002"):
+        bits[-1] += " If you use the 2002 DVD release, also cite NCEI accession 0000841."
+    bits[-1] += "</p>"
+    bits.extend(
         [
-            '<section class="woce-panel" aria-labelledby="cite-title">',
-            '<h2 id="cite-title">Cite this cruise</h2>',
-            "<p>Cite the cruise as recorded by CCHDO, and follow CCHDO citation guidance. "
-            "If you use the 2002 DVD release, also cite NCEI accession 0000841.</p>",
             f"<p>{ext_link(CCHDO_CITATION, 'CCHDO citation guidance')}</p>",
             "<h3>Cruise citation</h3>",
             f"<pre class=\"cite-box\"><code>{esc(cite)}</code></pre>",
-            "<h3>2002 release citation</h3>",
-            f"<pre class=\"cite-box\"><code>{esc(ncei)}</code></pre>",
+        ]
+    )
+    if cruise.get("dvd_2002"):
+        bits.extend(
+            [
+                "<h3>2002 release citation</h3>",
+                f"<pre class=\"cite-box\"><code>{esc(ncei)}</code></pre>",
+            ]
+        )
+    bits.extend(
+        [
             "<h3>BibTeX</h3>",
             f"<pre class=\"cite-box\"><code>{esc(bib)}</code></pre>",
             "</section>",
         ]
     )
+    return "\n".join(bits)
 
 
 def json_ld(cruise: dict) -> str:
@@ -501,7 +549,7 @@ def chrome(title: str, description: str, canonical: str, current: str, body: str
         <div class="col-md-5">
           <p class="footer-meta"><a href="mailto:info@oceandata.org">info@oceandata.org</a></p>
           <p class="footer-meta"><a href="https://paypal.me/theCPUGuru" target="_blank" rel="noopener">Support this work (PayPal)<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026 to 2027</p>
         </div>
       </div>
     </div>
@@ -549,6 +597,7 @@ def cruise_page(cruise: dict, parameters: dict, corrections: dict, line_slugs: d
     </header>
     <div class="container section">
       {flags_html(cruise)}
+      {date_note_html(cruise)}
       {correction_html(cruise, corrections.get(code))}
       <section class="woce-panel" aria-labelledby="record-title">
         <h2 id="record-title">Cruise record</h2>
@@ -576,7 +625,7 @@ def cruise_page(cruise: dict, parameters: dict, corrections: dict, line_slugs: d
       {current_html(cruise, parameters)}
       {dvd_html(cruise)}
       {cite_html(cruise)}
-      <p class="index-foot">{INDEX_NOTE} Source snapshot date {SOURCE_DATE}. This page works without scripts.</p>
+      <p class="index-foot">{INDEX_NOTE} Source snapshot date {SOURCE_DATE}.</p>
     </div>
 """
     extra = f'<script type="application/ld+json">{json_ld(cruise)}</script>'
@@ -674,7 +723,8 @@ def line_page(label: str, cruises: list[dict], later: list[dict], related: dict,
                 + "</li>"
             )
         later_html = (
-            "<p>These later CCHDO cruises use the same exact line label. They are linked to CCHDO and are not added to the 1,320 cruise search index.</p>"
+            "<p>Later programs repeated many of these lines. "
+            "These later CCHDO cruises use the same exact line label. They are linked to CCHDO and are not added to the 1,320 cruise search index.</p>"
             f"<ul class=\"later-list\">{''.join(items)}</ul>"
         )
     body = f"""
@@ -698,7 +748,7 @@ def line_page(label: str, cruises: list[dict], later: list[dict], related: dict,
         <h2 id="later-title">Later CCHDO cruises on this exact line</h2>
         {later_html}
       </section>
-      <p class="index-foot">{INDEX_NOTE} This page works without scripts.</p>
+      <p class="index-foot">{INDEX_NOTE}</p>
     </div>
 """
     slug = line_slugs[label]
@@ -711,19 +761,48 @@ def line_page(label: str, cruises: list[dict], later: list[dict], related: dict,
     )
 
 
-def line_index(labels: list[str], counts: dict, line_slugs: dict) -> str:
+def indexed_count_text(count: int) -> str:
+    return "1 indexed cruise" if count == 1 else f"{count} indexed cruises"
+
+
+def cruise_count_text(count: int) -> str:
+    return "1 cruise" if count == 1 else f"{count} cruises"
+
+
+def is_other_cchdo_label(label: str, expocodes: set[str]) -> bool:
+    return label in expocodes or label == "26AA0009"
+
+
+def line_index(labels: list[str], counts: dict, line_slugs: dict, expocodes: set[str] | None = None) -> str:
+    expocodes = expocodes or set()
     groups = defaultdict(list)
+    other = []
     for label in labels:
-        groups[label[0].upper() if label else "?"].append(label)
+        if is_other_cchdo_label(label, expocodes):
+            other.append(label)
+        else:
+            groups[label[0].upper() if label else "?"].append(label)
     sections = []
     for key in sorted(groups):
         items = []
         for label in groups[key]:
             items.append(
                 f'<li><a href="/woce-data/line/{esc(line_slugs[label])}/">{esc(label)}</a> '
-                f"({counts.get(label, 0)} indexed cruises)</li>"
+                f"({indexed_count_text(counts.get(label, 0))})</li>"
             )
         sections.append(f"<h2>{esc(key)}</h2><ul class=\"browse-list\">{''.join(items)}</ul>")
+    if other:
+        items = []
+        for label in other:
+            items.append(
+                f'<li><a href="/woce-data/line/{esc(line_slugs[label])}/">{esc(label)}</a> '
+                f"({indexed_count_text(counts.get(label, 0))})</li>"
+            )
+        sections.append(
+            "<h2>Other labels at CCHDO</h2>"
+            "<p>CCHDO recorded these labels. I keep them as listed.</p>"
+            f"<ul class=\"browse-list\">{''.join(items)}</ul>"
+        )
     body = f"""
     <header class="page-mast">
       <div class="container">
@@ -735,7 +814,7 @@ def line_index(labels: list[str], counts: dict, line_slugs: dict) -> str:
     <div class="container section">
       <p>A, P, I and S lines are one-time survey sections. AR, PR, IR and SR lines are repeat sections. Slash labels stay as recorded.</p>
       {''.join(sections)}
-      <p class="index-foot">{INDEX_NOTE} {len(labels)} line labels. This page works without scripts.</p>
+      <p class="index-foot">{INDEX_NOTE} {len(labels)} line labels.</p>
     </div>
 """
     return chrome(
@@ -749,14 +828,14 @@ def line_index(labels: list[str], counts: dict, line_slugs: dict) -> str:
 
 def year_index(years: list[str], counts: dict) -> str:
     items = "".join(
-        f'<li><a href="/woce-data/year/{esc(year)}/">{esc(year)}</a> ({counts[year]} cruises)</li>' for year in years
+        f'<li><a href="/woce-data/year/{esc(year)}/">{esc(year)}</a> ({cruise_count_text(counts[year])})</li>' for year in years
     )
     body = f"""
     <header class="page-mast">
       <div class="container">
         <p class="kicker"><a href="/woce-data/">WOCE data</a></p>
         <h1>Cruises by start year</h1>
-        <p class="lede">Plain lists by CCHDO listed start year. These pages work without scripts.</p>
+        <p class="lede">Plain lists by CCHDO listed start year.</p>
       </div>
     </header>
     <div class="container section">
@@ -784,7 +863,7 @@ def year_page(year: str, cruises: list[dict]) -> str:
     </header>
     <div class="container section">
       {occupation_table(cruises, f"Indexed cruises with start year {year}")}
-      <p class="index-foot">{INDEX_NOTE} This page works without scripts.</p>
+      <p class="index-foot">{INDEX_NOTE}</p>
     </div>
 """
     return chrome(
@@ -810,7 +889,7 @@ def ship_index(ships: list[tuple[str, str, int, dict]]) -> str:
             if reason:
                 vessel += f" {esc(reason)}"
         items.append(
-            f'<li><a href="/woce-data/ship/{esc(slug)}/">{esc(name)}</a> ({count} cruises){vessel}</li>'
+            f'<li><a href="/woce-data/ship/{esc(slug)}/">{esc(name)}</a> ({cruise_count_text(count)}){vessel}</li>'
         )
     body = f"""
     <header class="page-mast">
@@ -867,7 +946,7 @@ def ship_page(name: str, slug: str, cruises: list[dict], info: dict, related: di
         {see_also}
       </section>
       {occupation_table(cruises, f"Indexed cruises for {name}", link_vessels=True)}
-      <p class="index-foot">{INDEX_NOTE} This page works without scripts.</p>
+      <p class="index-foot">{INDEX_NOTE}</p>
     </div>
 """
     return chrome(
@@ -926,7 +1005,15 @@ def build() -> dict:
         for key in group:
             group[key].sort(key=lambda row: (row.get("start") or "", row["expocode"]))
 
-    write(LINE_DIR / "index.html", line_index(labels, {label: len(by_line[label]) for label in labels}, line_slugs))
+    write(
+        LINE_DIR / "index.html",
+        line_index(
+            labels,
+            {label: len(by_line[label]) for label in labels},
+            line_slugs,
+            {cruise["expocode"] for cruise in cruises},
+        ),
+    )
     for label in labels:
         write(
             LINE_DIR / line_slugs[label] / "index.html",

@@ -12,7 +12,7 @@ from woce_common import DATA_OUT, ROOT, TOOLS
 SITE = ROOT / "woce-data"
 N1 = "https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata_1/"
 N2 = "https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata_2/"
-NCEI = "https://www.ncei.noaa.gov/archive/accession/0000841"
+NCEI = "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0000841"
 NCEI_GDR = "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:NODC-WOCE-GDR"
 DAC = N1 + "dac_table.htm"
 SEARCH_SHA = "50280eacb7c26424a480a9693d7e3b2e63383c91f9e76fed76438ac197a03b47"
@@ -142,7 +142,7 @@ def chrome(title: str, description: str, canonical: str, current: str, body: str
         <div class="col-md-5">
           <p class="footer-meta"><a href="mailto:info@oceandata.org">info@oceandata.org</a></p>
           <p class="footer-meta"><a href="https://paypal.me/theCPUGuru" target="_blank" rel="noopener">Support this work (PayPal)<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026</p>
+          <p class="footer-meta">Copyright <a href="https://cpu-guru.com" target="_blank" rel="noopener">CPU Guru LLC<span class="visually-hidden"> (opens in a new tab)</span></a> 2026 to 2027</p>
         </div>
       </div>
     </div>
@@ -167,18 +167,18 @@ STREAMS = [
         "center": "The WHP Office and DAC assembled CTD and water sample data. The office was at Woods Hole Oceanographic Institution from 1989 and later at Scripps Institution of Oceanography. The WHP Special Analysis Center at BSH in Germany produced a globally consistent hydrographic data set.",
         "copy_2002": [(N1 + "whp/welcome.htm", "WHP welcome and data organization"), (N1 + "whp/whp_inventory.txt", "2002 DVD hydrography inventory"), (N1 + "diu/whp/index.htm", "DIU hydrography summary")],
         "today": [( "https://cchdo.ucsd.edu/", "CCHDO"), ("https://woceatlas.ucsd.edu/", "WHP atlases")],
-        "limits": "This cruise index covers hydrography. Current bottle and CTD files are at CCHDO. The 2002 DVD files are a fixed historical release. Related today does not mean the same data, updated.",
+        "limits": "This cruise index covers hydrography. Current bottle and CTD files are at CCHDO. The 2002 DVD files are a fixed historical release.",
         "cite": "Cite the CCHDO cruise record for current files, and NCEI accession 0000841 for the 2002 release. Follow CCHDO citation guidance.",
         "search": True,
     },
     {
         "slug": "upper-ocean-thermal",
         "title": "Upper ocean thermal",
-        "measured": "XBT and other upper ocean temperature profiles. Version 3 lists 914,951 profiles.",
+        "measured": "Upper ocean temperature profiles. The Version 3 code table names BATHY, TESAC, CTD and bottle records among the data types. Version 3 lists 914,951 profiles.",
         "center": "The Upper Ocean Thermal DAC was NODC in the USA, MEDS in Canada, and Brest in France. Science quality control was at AOML, Scripps and CSIRO, within GTSPP.",
         "copy_2002": [(N1 + "woce-uot/overview.htm", "Upper Ocean Thermal overview")],
         "today": [("https://www.ncei.noaa.gov/products/global-temperature-and-salinity-profile-programme", "GTSPP at NCEI")],
-        "limits": "XBT depths needed fall rate corrections. The cruise search on this site does not search XBT records. Related today does not mean the same data, updated.",
+        "limits": "XBT depths needed fall rate corrections. The cruise search on this site does not search XBT records.",
         "cite": "Cite the originators and the Version 3 DVD booklet for the 2002 copy. Cite GTSPP or the current provider for later profiles.",
         "search": False,
     },
@@ -189,7 +189,7 @@ STREAMS = [
         "center": "MEDS in Canada assembled the Version 3 profiling float set. Those data were checked only by the originators.",
         "copy_2002": [(N1 + "pfloat/welcome.htm", "Profiling float data, Version 3.0")],
         "today": [("https://argo.ucsd.edu/", "Argo")],
-        "limits": "Originator only checks. Argo is the related float program today. Related today does not mean the same data, updated. This site does not search float records.",
+        "limits": "Originator only checks. Argo is the related float program today. This site does not search float records.",
         "cite": "Cite the Version 3 profiling float documentation for the 2002 copy, and Argo for current float data.",
         "search": False,
     },
@@ -200,7 +200,7 @@ STREAMS = [
         "center": "The Subsurface Float DAC was at Woods Hole Oceanographic Institution.",
         "copy_2002": [(N1 + "woce-ssf/bigindex.htm", "Subsurface float index on the Version 3 DVD")],
         "today": [("https://argo.ucsd.edu/about/history-of-argo/", "Argo history")],
-        "limits": "The Version 3 folder includes historical floats. About 1,000 ALACE type floats were deployed by WOCE, according to Argo's history. Related today does not mean the same data, updated.",
+        "limits": "The Version 3 folder includes historical floats. About 1,000 ALACE type floats were deployed by WOCE, according to Argo's history.",
         "cite": "Cite the Version 3 subsurface float documentation for the 2002 copy.",
         "search": False,
     },
@@ -211,7 +211,7 @@ STREAMS = [
         "center": "The Surface Drifter DAC was NOAA AOML and MEDS. AOML assembled and quality controlled drifter data. MEDS archived and distributed it.",
         "copy_2002": [(N1 + "svp/welcome.htm", "WOCE Surface Velocity Program Data, Version 3.0")],
         "today": [("https://web.archive.org/web/20261010235745/https://www.aoml.noaa.gov/phod/gdp/", "Global Drifter Program, archived copy, loaded on 1 January 2027")],
-        "limits": "The drifter folder covers 1979 to 2000, so it includes older data. The live AOML page returned HTTP 403 to a check on 1 January 2027, so this page cites the Wayback copy. Related today does not mean the same data, updated.",
+        "limits": "The drifter folder covers 1979 to 2000, so it includes older data. The live AOML page returned HTTP 403 to a check on 1 January 2027, so this page cites the Wayback copy.",
         "cite": "Cite the Version 3 SVP documentation for the 2002 copy, and the Global Drifter Program for later drifter data.",
         "search": False,
     },
@@ -222,7 +222,7 @@ STREAMS = [
         "center": "The Current Meter DAC was at Oregon State University. Arrays were named ACM, PCM, ICM and SCM by ocean.",
         "copy_2002": [(N1 + "cmdac/welcome.htm", "Current Meter DAC welcome")],
         "today": [],
-        "limits": "This site does not search current meter records. No single successor service is named in the history report used for this rebuild. Related today, where a later holding exists, does not mean the same data, updated.",
+        "limits": "This site does not search current meter records. I do not know of one current service that replaces this data set.",
         "cite": "Cite the Version 3 current meter documentation and the originators.",
         "search": False,
     },
@@ -233,18 +233,18 @@ STREAMS = [
         "center": "The Shipboard ADCP DAC was the Japan Oceanographic Data Center and the University of Hawaii.",
         "copy_2002": [(N1 + "sadcp/welcome.htm", "Shipboard ADCP welcome")],
         "today": [],
-        "limits": "The Version 3 folder includes all available cruises from the Joint Archive for SADCP, not only WOCE cruises. One sampled Version 3 ADCP file had EXPOCODE and WOCE_ID set to none. The history report used for this rebuild does not name one current replacement service. Related today does not mean the same data, updated.",
+        "limits": "The Version 3 folder includes all available cruises from the Joint Archive for SADCP, not only WOCE cruises. One sampled Version 3 ADCP file had EXPOCODE and WOCE_ID set to none. I do not know of one current service that replaces this data set.",
         "cite": "Cite the Version 3 shipboard ADCP documentation and the originators.",
         "search": False,
     },
     {
         "slug": "surface-meteorology",
         "title": "Surface meteorology and fluxes",
-        "measured": "Weather observations on WOCE cruises and gridded flux fields. Version 3 lists 6,479 cruise days of surface meteorology.",
+        "measured": "Weather observations on WOCE cruises and gridded flux fields. Version 3 has 6,479 surface meteorology files. Many hold more than one day.",
         "center": "The Surface Meteorology DAC and Surface Flux SAC were at COAPS, Florida State University.",
         "copy_2002": [(N1 + "wocemet/welcome.html", "Surface meteorology welcome"), (N1 + "woceflux/welcome.html", "Surface flux welcome")],
         "today": [],
-        "limits": "This site does not search meteorology records. The history report does not name one current replacement service. Related today does not mean the same data, updated.",
+        "limits": "This site does not search meteorology records. I do not know of one current service that replaces this data set.",
         "cite": "Cite the Version 3 meteorology and flux documentation and COAPS.",
         "search": False,
     },
@@ -255,7 +255,7 @@ STREAMS = [
         "center": "The Sea Level DAC for fast delivery was the University of Hawaii Sea Level Center.",
         "copy_2002": [(N2 + "sl_fast/welcome.htm", "Fast delivery sea level welcome")],
         "today": [("https://uhslc.soest.hawaii.edu/", "University of Hawaii Sea Level Center")],
-        "limits": "The fast delivery folder holds 390 stations, while the WOCE fast delivery set was about 125 sites. Sea level data had no restrictions under the WOCE data policy. Related today does not mean the same data, updated.",
+        "limits": "The fast delivery folder holds 390 stations, while the WOCE fast delivery set was about 125 sites. Sea level data had no restrictions under the WOCE data policy.",
         "cite": "Cite the Version 3 fast delivery documentation for the 2002 copy, and UHSLC for later holdings.",
         "search": False,
     },
@@ -266,7 +266,7 @@ STREAMS = [
         "center": "The Sea Level DAC for delayed mode was the British Oceanographic Data Centre.",
         "copy_2002": [(N2 + "slevel_dm/welcome.htm", "Delayed mode sea level welcome")],
         "today": [("https://www.bodc.ac.uk/", "British Oceanographic Data Centre")],
-        "limits": "This site does not search sea level records. Related today does not mean the same data, updated.",
+        "limits": "This site does not search sea level records.",
         "cite": "Cite the Version 3 delayed mode documentation for the 2002 copy, and BODC for later holdings.",
         "search": False,
     },
@@ -277,7 +277,7 @@ STREAMS = [
         "center": "The Bathymetry DAC was NOAA National Geophysical Data Center, with the WOCE Data Information Unit at the University of Delaware. The Version 3 product credits NGDC and the DIU, with help from BODC.",
         "copy_2002": [(N2 + "bathymetry/index.htm", "WOCE bathymetry data set, Version 3.0")],
         "today": [],
-        "limits": "Bathymetry was added to the data system later. Credit the DIU together with NGDC and BODC. Related today does not mean the same data, updated.",
+        "limits": "Bathymetry was added to the data system later. Credit the DIU together with NGDC and BODC.",
         "cite": "Cite NGDC, the WOCE DIU at the University of Delaware, and BODC for the Version 3 bathymetry product.",
         "search": False,
     },
@@ -288,18 +288,18 @@ STREAMS = [
         "center": "The Sea Surface Salinity DAC was IRD and IFREMER in Brest, France.",
         "copy_2002": [(N1 + "sss/data_access.htm", "Sea surface salinity data access")],
         "today": [],
-        "limits": "The surface salinity data were only checked by the originators. The two cruise counts disagree, so both figures stay visible. Related today does not mean the same data, updated.",
+        "limits": "The surface salinity data were only checked by the originators. The two cruise counts disagree, so both figures stay visible.",
         "cite": "Cite the Version 3 surface salinity documentation and the originators.",
         "search": False,
     },
     {
         "slug": "satellite-winds",
         "title": "Satellite surface winds",
-        "measured": "Surface wind stress from satellite scatterometers. Version 3 lists 890 global weekly 100 km grids.",
-        "center": "There were no WOCE satellite DACs. Space agencies and their centers handled satellite data, including CERSAT at IFREMER.",
+        "measured": "Surface wind and wind stress from satellite scatterometers, in weekly and monthly grids. Version 3 lists 890 global weekly 100 km grids.",
+        "center": "The WOCE Data Assembly Center for satellite winds was CERSAT at IFREMER, in France.",
         "copy_2002": [(N2 + "sat_mwf/", "Satellite wind folder on disc 2")],
         "today": [],
-        "limits": "The sat_mwf folder listing on 1 January 2027 showed sat_mwf1 and sat_mwf2, with no welcome page at the folder root. This site does not search satellite records. Related today does not mean the same data, updated.",
+        "limits": "The sat_mwf folder listing on 1 January 2027 showed sat_mwf1 and sat_mwf2, with no welcome page at the folder root. This site does not search satellite records.",
         "cite": "Cite the Version 3 satellite wind documentation and the originating space agency centers.",
         "search": False,
     },
@@ -307,10 +307,10 @@ STREAMS = [
         "slug": "satellite-sst",
         "title": "Satellite sea surface temperature",
         "measured": "Sea surface temperature from satellites, including AVHRR. Version 3 lists 1,442 global 5 day 50 km grids.",
-        "center": "There were no WOCE satellite DACs. Space agencies and their centers handled satellite data.",
+        "center": "NASA's PO.DAAC produced this data set.",
         "copy_2002": [(N2 + "sat_sst/welcome.htm", "Satellite SST welcome")],
         "today": [],
-        "limits": "This site does not search satellite records. Related today does not mean the same data, updated.",
+        "limits": "This site does not search satellite records.",
         "cite": "Cite the Version 3 satellite SST documentation and the originating centers.",
         "search": False,
     },
@@ -318,10 +318,10 @@ STREAMS = [
         "slug": "satellite-sea-level",
         "title": "Satellite sea level",
         "measured": "Sea surface height from satellite altimetry. Version 3 lists 985 global 10 day 50 km grids. TOPEX/Poseidon flew from August 1992. ERS-1 launched in July 1991.",
-        "center": "There were no WOCE satellite DACs. PO.DAAC at JPL and AVISO in France handled altimetry products.",
+        "center": "NASA's PO.DAAC produced the long series. CLS and AVISO produced a small higher resolution sample.",
         "copy_2002": [(N2 + "sat_sl/welcome.htm", "Satellite sea level welcome")],
         "today": [("https://ecco-group.org/", "ECCO")],
-        "limits": "TOPEX/Poseidon altimetry continued through later altimeter missions and ocean state estimation. ECCO traces its origins to WOCE. Related today does not mean the same data, updated.",
+        "limits": "TOPEX/Poseidon altimetry continued through later altimeter missions and ocean state estimation. ECCO traces its origins to WOCE.",
         "cite": "Cite the Version 3 satellite sea level documentation for the 2002 copy, and the current altimeter or ECCO product you use.",
         "search": False,
     },
@@ -334,7 +334,7 @@ def stream_page(stream: dict) -> str:
         today = "".join(f"<li>{ext_link(url, label)}</li>" for url, label in stream["today"])
         today_html = f"<ul class=\"browse-list\">{today}</ul>"
     else:
-        today_html = "<p>The history report used for this rebuild does not name one current replacement service for this stream. Use the 2002 NOAA copy and the originating center.</p>"
+        today_html = "<p>I do not know of one current service that replaces this data set. Use the 2002 NOAA copy and the originating center.</p>"
     search_note = (
         '<p>Hydrographic cruises can be found in <a href="/woce-data/search/">the cruise search</a>.</p>'
         if stream["search"]
@@ -345,7 +345,7 @@ def stream_page(stream: dict) -> str:
       <div class="container">
         <p class="kicker"><a href="/woce-data/streams/">Data streams</a></p>
         <h1>{esc(stream["title"])}</h1>
-        <p class="lede">What was measured, which center assembled it, the 2002 copy at NOAA, the related service today, known limits, and how to cite it. Related today does not mean the same data, updated.</p>
+        <p class="lede">What was measured, which center assembled it, the 2002 copy at NOAA, the related service today, known limits, and how to cite it.</p>
       </div>
     </header>
     <div class="container section">
@@ -366,7 +366,7 @@ def stream_page(stream: dict) -> str:
       <section class="woce-panel">
         <h2>Related today</h2>
         {today_html}
-        <p>Related today does not mean the same data, updated.</p>
+        <p>Today's service is related, but it is not an updated copy of the WOCE data.</p>
       </section>
       <section class="woce-panel">
         <h2>Known limits</h2>
@@ -378,12 +378,12 @@ def stream_page(stream: dict) -> str:
         <p>{esc(stream["cite"])}</p>
         <p>See <a href="/woce-data/about/#cite">Cite this index</a> for the cruise index citation. Cite the original data for any measurements you use.</p>
       </section>
-      <p class="index-foot">History text follows the WOCE history report. This page works without scripts. Source check date {SOURCE_DATE}.</p>
+      <p class="index-foot">History text follows the WOCE history report. Source check date {SOURCE_DATE}.</p>
     </div>
 """
     return chrome(
         f"{stream['title']} | WOCE data streams | oceandata.org",
-        f"{stream['title']}: 2002 NOAA copy, related service today, limits, and citation. Related today does not mean the same data, updated.",
+        f"{stream['title']}: 2002 NOAA copy, related service today, limits, and citation.",
         f"https://www.oceandata.org/woce-data/streams/{stream['slug']}/",
         "/woce-data/streams/",
         body,
@@ -406,11 +406,11 @@ def streams_index() -> str:
     </header>
     <div class="container section">
       <section class="woce-panel">
-        <p>Related today does not mean the same data, updated. The cruise search on this site covers hydrography only. Other streams are described here and linked out.</p>
+        <p>Today's service is related, but it is not an updated copy of the WOCE data. The cruise search on this site covers hydrography only. Other streams are described here and linked out.</p>
         <p>The {ext_link(DAC, "Version 3 summary table")} lists the DVD holdings. Counts on the stream pages are those DVD holdings.</p>
         <ul class="browse-list">{''.join(items)}</ul>
       </section>
-      <p class="index-foot">This page works without scripts. Source check date {SOURCE_DATE}.</p>
+      <p class="index-foot">Source check date {SOURCE_DATE}.</p>
     </div>
 """
     return chrome(
@@ -428,7 +428,7 @@ def became_page() -> str:
       <div class="container">
         <p class="kicker"><a href="/woce-data/">WOCE data</a></p>
         <h1>What WOCE became</h1>
-        <p class="lede">WOCE ended in 2002. Repeat hydrography, floats, drifters, and the hydrographic office continued in later programs. Related today does not mean the same data, updated.</p>
+        <p class="lede">WOCE ended in 2002. Repeat hydrography, floats, drifters, and the hydrographic office continued in later programs.</p>
       </div>
     </header>
     <div class="container section">
@@ -452,7 +452,7 @@ def became_page() -> str:
         <p>CLIVAR started in 1995 and overlapped WOCE. <a href="https://www.clivar.org/" target="_blank" rel="noopener">CLIVAR<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         <p>The existing history page remains the story of the Data Information Unit: <a href="/woce.html">The WOCE story</a>.</p>
       </section>
-      <p class="index-foot">This page works without scripts. History text follows the WOCE history report.</p>
+      <p class="index-foot">History text follows the WOCE history report.</p>
     </div>
 """
     return chrome(
@@ -477,13 +477,12 @@ def wist_page() -> str:
       <section class="woce-panel" aria-labelledby="credit-title">
         <h2 id="credit-title">Poster credit and roles</h2>
         <p>The November 2002 DIU poster credits four authors: Katherine A Bouton, James Crease, Ferris Webster and Douglas White.</p>
-        <p>Katherine A Bouton, James Crease and Ferris Webster were involved in the Version 3 search tool work with me. I designed and developed WIST and its backend. An undergraduate intern, Patrick Conlon, completed assigned implementation tasks, mainly wiring in the searches. On February 12, 2001, I asked Conlon whether he was interested in helping with Java query routines for the various WOCE datasets for the Version 3 discs, and Conlon accepted. On January 7, 2002, I wrote that Conlon would work full time on the Java search engine before the March meeting.</p>
-        <p>The original About box is left out of this site.</p>
+        <p>Katherine A Bouton, James Crease and Ferris Webster were involved in the Version 3 search tool work with me. I designed and developed WIST and its backend. Patrick Conlon, an undergraduate intern, wired in many of the searches.</p>
       </section>
       <section class="woce-panel" aria-labelledby="what-title">
         <h2 id="what-title">What WIST did</h2>
         <p>Its purpose was to return the full path names of netCDF files that met the search criteria, so that analysis programs could pull those files from the DVDs, with links to online copies on DODS servers. Searches could use oceanographic parameters, measurement type, dates, depth, and a geographic box entered as coordinates or drawn on a map. WIST required at least one parameter. It offered salinity, temperature, velocity, sea level, wind and bathymetry. It had one hydrography source for salinity and could not separate bottle from CTD. It had no line filter. A DVD help page listed expocodes by WOCE line.</p>
-        <p>Development ran mainly from 2001 through September 2002. On September 11, 2002, I wrote that NODC had moved the WIST deadline to September 23, and that September 20 should be Conlon's last day with the DIU. WIST was delivered on the Version 3 DVDs. On November 26, 2002, James Crease wrote that, after the work of getting WIST onto the DVD, it had run without crashes when demonstrated at the WOCE Conference.</p>
+        <p>Development ran mainly from 2001 through September 2002. WIST was delivered on the Version 3 DVDs.</p>
         <p>The DVD help is still in the NOAA archive: <a href="https://www.nodc.noaa.gov/archive/arc0116/0000841/1.1/data/0-data/wocedata_1/utils/search_tool/index.htm" target="_blank" rel="noopener">WOCE Integrated Search Tool<span class="visually-hidden"> (opens in a new tab)</span></a>. This site does not run or redistribute the old WIST program. The summer 2002 redesign drafts are hosted on <a href="/woce-data/documents/#host-title">the documents page</a>.</p>
       </section>
       <section class="woce-panel provenance-box" aria-labelledby="poster-title">
@@ -507,15 +506,7 @@ def wist_page() -> str:
           <figcaption>Poster page 2. Hosted as a historical record.</figcaption>
         </figure>
       </section>
-      <section class="woce-panel" aria-labelledby="held-title">
-        <h2 id="held-title">Items held, not published</h2>
-        <ul class="browse-list">
-          <li>WIST 2.0 screenshot, <code>GUI2.TIF</code>: held. The 1 January 2027 hosting decision covers the poster and the summer 2002 redesign drafts.</li>
-          <li>Beta install notes, <code>install_parameter_tool.htm</code>: held for the same reason.</li>
-          <li>HSQLDB inventory export, <code>woce_trans.script</code>: used as a pipeline reference only. Not published as a database.</li>
-        </ul>
-      </section>
-      <p class="index-foot">This page works without scripts. Sources: the WOCE history report, Doug White's account of 31 December 2026, and the Version 3 DVD help in the NOAA archive. The OCEANIC mail archive is private and is not linked.</p>
+      <p class="index-foot">Sources: the WOCE history report, my own account, and the Version 3 DVD help in the NOAA archive.</p>
     </div>
 """
     return chrome(
@@ -582,14 +573,13 @@ def lost_rows() -> str:
             url = row["wayback_url"].strip()
             note = row["what_the_capture_shows"].strip()
             origin = lost_origin(url)
-            rights = "Link out to the Wayback capture. Do not rehost. Credit the origin named here."
+            rights = "Rights unclear. This link goes to the archived copy."
             if item == "28":
-                rights = "Not linked. No usable archived copy. Credit the origin named here."
+                rights = "Not linked. No usable archived copy."
             if item == "5":
                 url = ITEM5_URL
-                note = "Best capture is the redirected 19980208 URL. " + note
             if item == "4":
-                note = "tar.gz download. Linked here and not unpacked or committed. " + note
+                note = "This is a compressed file (tar.gz). " + note
             if item == "9":
                 note = "Original site error: the archived page is titled Bathymetry Updates, but its content is about drifters. " + note
             if item == "28":
@@ -665,7 +655,7 @@ def documents_page() -> str:
       </section>
       <section class="woce-panel" aria-labelledby="lost-title">
         <h2 id="lost-title">Otherwise lost documents</h2>
-        <p>These Wayback captures were checked in a real browser on January 1, 2027. Working captures are labeled Archived copy, checked January 1, 2027. Item 28, WOCE committees, is an archived 404 and is listed as no usable archived copy. These captures are linked, not rehosted.</p>
+        <p>These Wayback captures were checked in a real browser on January 1, 2027. Working captures are labeled Archived copy, checked January 1, 2027. Item 28, WOCE committees, is an archived 404 and is listed as no usable archived copy. Item numbers follow the source catalog. Item 31 is not listed.</p>
         <div class="browse-table-wrap">
           <table class="results-table doc-table">
             <caption>Lost WOCE documents linked to checked Wayback captures</caption>
@@ -699,7 +689,7 @@ def documents_page() -> str:
         </article>
         <article>
           <h3>Summer 2002 redesign drafts</h3>
-          <p>I host these redesign drafts as a historical record. They were never published. The contact pages <code>about2.htm</code> and <code>offices2.htm</code> were left out. This site does not create a <code>woce/</code> folder, because <code>/woce</code> already serves the history page.</p>
+          <p>I host these redesign drafts as a historical record. They were never published. I left out two contact pages.</p>
           <p>Who made it: the WOCE Data Information Unit at the University of Delaware. When: summer 2002. For what: a planned redesign of the DIU site. Hosted as a historical record. Credit the WOCE DIU and the University of Delaware.</p>
           <p>The home page photo is credited on the redesign page to the NOAA Corps Collection (Commander John Bortniak).</p>
           <p><a href="/woce-data/documents/files/redesign-2002/redesign-2002-drafts.pdf">Redesign drafts PDF</a></p>
@@ -720,19 +710,8 @@ def documents_page() -> str:
           </figure>
         </article>
       </section>
-      <section class="woce-panel">
-        <h2>Held, not published</h2>
-        <ul class="browse-list">
-          <li>WIST 2.0 screenshot, <code>GUI2.TIF</code></li>
-          <li>Beta install notes, <code>install_parameter_tool.htm</code></li>
-          <li>HSQLDB inventory export, <code>woce_trans.script</code></li>
-          <li>Spring 2002 Version 3 working copy, <code>diudvd.zip</code></li>
-          <li>Float position maps</li>
-          <li>OCEANIC splash image</li>
-        </ul>
-        <p>See also <a href="/woce-data/wist/">the WIST page</a>.</p>
-      </section>
-      <p class="index-foot">This page works without scripts. Living NOAA and successor links were checked on {SOURCE_DATE}.</p>
+      <p>See also <a href="/woce-data/wist/">the WIST page</a>.</p>
+      <p class="index-foot">Living NOAA and successor links were checked on {SOURCE_DATE}.</p>
     </div>
 """
     return chrome(
@@ -761,7 +740,7 @@ def about_page() -> str:
           <li>1,210 cruises have tracks. 110 have no positions.</li>
           <li>1,005 cruises have aliases. 180 have DOIs. 14 have ports. 9 have a license value.</li>
           <li>289 cruises have 2002 DVD hydrography details.</li>
-          <li>363 cruises have no ship name.</li>
+          <li>CCHDO gives no ship name for 363 cruises. I show a probable ship for 340 of them.</li>
           <li>Unknown stays unknown. A missing license is not CC0.</li>
         </ul>
         <p>This index does not search mooring, float, drifter, sea level or satellite records. Those streams are described on the <a href="/woce-data/streams/">data streams</a> pages.</p>
@@ -770,7 +749,7 @@ def about_page() -> str:
         <h2 id="method-title">Method</h2>
         <p>I built this cruise index so a researcher can find a WOCE or successor hydrographic cruise and then open the current files at CCHDO or the 2002 release at NCEI. I started from the CCHDO cruise list retrieved on 1 January 2027. I kept the 1,320 cruise set described above.</p>
         <p>I read each selected public CCHDO cruise page, no faster than one page per second, and I stored current bottle and CTD parameters from those pages. I matched 2002 hydrography details from the NOAA DVD inventory. I did not build 2002 links from line names. Pressure stays pressure in dbar. I did not convert pressure to depth.</p>
-        <p>CCHDO listed dates stay in the index. Six verified date corrections are shown beside the listed values on the cruise pages. Those corrections were reported to CCHDO on 1 January 2027. Related line names come from a checked table. Only SR1B and SR01B are linked as a checked spelling pair.</p>
+        <p>CCHDO listed dates stay in the index. Six verified date corrections are shown beside the listed values on the cruise pages. Those corrections were reported to CCHDO on 1 January 2027. Related line names come from a checked table. SR1B and SR01B are linked as a checked spelling pair. A9.5, A09.5 and A095 are linked as related labels recorded together at CCHDO.</p>
         <p>I designed and developed WIST and its backend for the Version 3 DVDs. This search is a separate tool. It is not the old WIST program. I do not run or redistribute WIST on this site.</p>
         <p>The cruise records release on this site follows a version, date and checksum pattern. This index uses the same pattern. No DOI is minted for the index in this release.</p>
       </section>
@@ -786,7 +765,7 @@ def about_page() -> str:
       </section>
       <section class="woce-panel" id="cite" aria-labelledby="cite-title">
         <h2 id="cite-title">Cite this version</h2>
-        <p>Cite this index for the cruise list and the pages on this site. Cite the original records for any measurements you use. Current cruise files: <a href="https://cchdo.ucsd.edu/citation" target="_blank" rel="noopener">CCHDO citation guidance<span class="visually-hidden"> (opens in a new tab)</span></a>. The 2002 release: NCEI accession 0000841.</p>
+        <p>Cite this index for the cruise list and the pages on this site. Cite the original records for any measurements you use. Current cruise files: <a href="https://learning.cchdo.io/policies_and_procedures/how_to_cite" target="_blank" rel="noopener">CCHDO citation guidance<span class="visually-hidden"> (opens in a new tab)</span></a>. The 2002 release: NCEI accession 0000841.</p>
         <h3>APA</h3>
         <pre class="cite-box">White, D. (2027, January 1). WOCE cruise index (Version 1.0.0) [Data set]. CPU Guru LLC. https://www.oceandata.org/woce-data/about/</pre>
         <h3>BibTeX</h3>
@@ -814,7 +793,7 @@ url: "https://www.oceandata.org/woce-data/about/"
 abstract: "Index of 1,320 WOCE and successor hydrographic cruises. Current files are at CCHDO. The 2002 release is NCEI accession 0000841."
 </pre>
       </section>
-      <p class="index-foot">This page works without scripts. Index of 1,320 cruises. Source snapshot date {SOURCE_DATE}.</p>
+      <p class="index-foot">Index of 1,320 cruises. Source snapshot date {SOURCE_DATE}.</p>
     </div>
 """
     return chrome(
@@ -876,6 +855,41 @@ def patch_landing() -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def write_woce_sitemap() -> None:
+    urls = []
+    for path in sorted(SITE.rglob("index.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel == "woce-data/index.html":
+            loc = "https://www.oceandata.org/woce-data/"
+        else:
+            loc = "https://www.oceandata.org/" + rel[: -len("index.html")]
+        urls.append(loc)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append("    <lastmod>2027-01-02</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (ROOT / "woce-sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    sitemap_line = "Sitemap: https://www.oceandata.org/woce-sitemap.xml"
+    if sitemap_line not in robots:
+        robots = robots.rstrip() + "\n" + sitemap_line + "\n"
+        (ROOT / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
+
+
+def patch_section_copyright(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    old = "CPU Guru LLC<span class=\"visually-hidden\"> (opens in a new tab)</span></a> 2026</p>"
+    new = "CPU Guru LLC<span class=\"visually-hidden\"> (opens in a new tab)</span></a> 2026 to 2027</p>"
+    if old in text:
+        path.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     digest = hashlib.sha256((DATA_OUT / "search.json").read_bytes()).hexdigest()
     if digest != SEARCH_SHA:
@@ -889,6 +903,9 @@ def main() -> None:
     write(SITE / "about" / "index.html", about_page())
     patch_landing()
     patch_nav(SITE / "search" / "index.html", "/woce-data/search/")
+    patch_section_copyright(SITE / "index.html")
+    patch_section_copyright(SITE / "search" / "index.html")
+    write_woce_sitemap()
     print("wrote milestone 4 pages")
 
 
